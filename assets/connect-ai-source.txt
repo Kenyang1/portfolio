@@ -1,0 +1,2 @@
+Monochrome brand marks from Lobe Icons: https://github.com/lobehub/lobe-icons/tree/05260484d9f4de68f90cc87a634ae68fa4043efd/packages/static-svg/icons
+Marks belong to their respective owners. Used to identify outbound services.
