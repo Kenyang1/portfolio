@@ -9,7 +9,7 @@ button,a,button *,a *{cursor:pointer}button,a{-webkit-tap-highlight-color:transp
 .skip-link{position:fixed;z-index:3000;top:.65rem;left:.65rem;background:#fff;padding:.55rem .85rem;border-radius:8px;transform:translateY(-200%)}.skip-link:focus{transform:none}
 .header{position:fixed;z-index:1200;top:0;left:50%;right:auto;transform:translateX(-50%);margin:.8rem 0 0;padding:.52rem .62rem .52rem .95rem;width:min(calc(100% - 2rem),1130px);max-width:none;min-height:61px;display:flex;gap:.7rem;justify-content:space-between;align-items:center;border:var(--nav-edge);border-radius:20px;background:#fff;box-shadow:var(--nav-shadow)}
 .header .logo{font-size:1.15rem;max-width:none;white-space:nowrap;line-height:1.1}.header .logo:hover{transform:none}.header .logo span{font-weight:400;color:var(--ink)}
-.header .nav-links{display:flex;gap:.2rem}.nav-links li a,.mobile-menu li a{display:flex;align-items:center;min-height:42px;padding:.38rem .72rem;border-radius:11px;color:var(--copy)!important;font-size:.93rem;font-weight:650;white-space:nowrap;text-decoration:none}.nav-links li a:hover,.mobile-menu li a:hover{background:#f1e5ff;transform:none}.nav-links li a[aria-current],.mobile-menu li a[aria-current]{color:#452879!important;background:#e7d9fd;font-weight:760}.header .visit-btn{display:inline-flex;align-items:center;justify-content:center;background:#fffdfb;color:var(--ink)!important;box-shadow:none;border:1px solid var(--edge);border-radius:10px;min-height:40px;padding:.4rem .7rem;font-size:.875rem;font-weight:700;white-space:nowrap}.header .visit-btn:hover{background:#e7d9fd;transform:none}
+.header .nav-links{display:flex;gap:.2rem}.nav-links li a,.mobile-menu li a{display:flex;align-items:center;min-height:42px;padding:.38rem .72rem;border-radius:11px;color:var(--copy)!important;font-size:.93rem;font-weight:650;white-space:nowrap;text-decoration:none}.nav-links li a:hover{background:#f1e5ff;transform:none}.mobile-menu li a:hover{background:transparent;transform:none}.nav-links li a[aria-current]{color:#452879!important;background:#e7d9fd;font-weight:760}.header .visit-btn{display:inline-flex;align-items:center;justify-content:center;background:#fffdfb;color:var(--ink)!important;box-shadow:none;border:1px solid var(--edge);border-radius:10px;min-height:40px;padding:.4rem .7rem;font-size:.875rem;font-weight:700;white-space:nowrap}.header .visit-btn:hover{background:#e7d9fd;transform:none}
 .header #menu-icon{display:none;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid var(--edge);border-radius:10px;background:#fffdfb}
 .mobile-menu,.mobile-menu.closing{display:none}.mobile-menu.active{display:none}
 .hero-section{margin:7.4rem auto 0;width:min(calc(100% - 2rem),1130px);max-width:none;padding:0;overflow:visible;text-align:left;background:#fffaf8;border:2px solid var(--stroke);border-radius:23px;box-shadow:5px 6px 0 #5c466378,0 22px 42px #54395722;animation:none;transition:none}.hero-section:hover{transform:none;box-shadow:5px 6px 0 #5c466378,0 22px 42px #54395722;z-index:auto}
@@ -53,7 +53,7 @@ button,a,button *,a *{cursor:pointer}button,a{-webkit-tap-highlight-color:transp
 
 .mac-titlebar{background:linear-gradient(100deg,#fff3ed,#9381ff4a)}
 .hero-portrait{background:linear-gradient(145deg,#9381ff52,#f9f0ff)}
-.nav-links li a[aria-current],.mobile-menu li a[aria-current],.projects .filter-btn.active{background:#9381ff48}
+.nav-links li a[aria-current],.projects .filter-btn.active{background:#9381ff48}
 #contact{margin:clamp(3.5rem,8vw,6.5rem) auto 0;width:min(calc(100% - 2rem),1130px);padding:0 0 3.5rem;text-align:center}
 #contact .section-title h3{color:#664597;font-weight:800;font-size:.875rem;letter-spacing:.075em;text-transform:uppercase;padding:0;opacity:1}
 #contact .section-title h2{margin:.3rem 0 .7rem;padding:0;font-weight:400;font-size:clamp(2rem,5vw,3.2rem);color:var(--ink)}
@@ -115,7 +115,7 @@ button,a,button *,a *{cursor:pointer}button,a{-webkit-tap-highlight-color:transp
 .portfolio-btn,.header .visit-btn,.nav-links li a,.mobile-menu li a,.header #menu-icon,.projects .filter-btn,.project-body .btn a,#contact .email-btn,#contact .contact-mascot{
   transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s cubic-bezier(.2,.65,.32,1);
 }
-.nav-links li a[aria-current],.mobile-menu li a[aria-current]{font-weight:650;box-shadow:inset 0 0 0 1px #9381ff75}
+.nav-links li a[aria-current]{font-weight:650;box-shadow:inset 0 0 0 1px #9381ff75}
 .menu-glyph{width:21px;height:18px;display:grid;align-content:space-between;position:relative}
 .menu-glyph i{display:block;width:100%;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s ease,opacity .16s ease}
 #menu-icon[aria-expanded=true] .menu-glyph i:first-child{transform:translateY(8px) rotate(45deg)}
@@ -305,16 +305,33 @@ button,a,button *,a *{cursor:pointer}button,a{-webkit-tap-highlight-color:transp
 .hero-links a:hover{background:#e8d8ff}
 .hero-links svg{width:24px;height:24px;pointer-events:none}
 
-@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+/* A small zoom replaces the vertical lift, keeping the comic offset shadow. */
+@media (hover:hover) and (pointer:fine){
+  #project-carousel{padding-block:8px 18px}
   .about-panel .about-card,.skills-grid .skill-tile,
-  .experience-grid .career-entry .experience-card,#project-carousel .project-card{
-    transition:translate .18s ease,box-shadow .18s ease;
+  .experience-grid .career-entry .experience-card,#project-carousel .project-card,
+  .online-grid .social-box,.online-grid .social-title{
+    position:relative;
+    transition:scale .2s cubic-bezier(.4,0,.2,1),box-shadow .2s cubic-bezier(.4,0,.2,1),background-color .2s ease,color .2s ease;
   }
   .about-panel .about-card:hover,.skills-grid .skill-tile:hover,
   .experience-grid .career-entry .experience-card:hover,#project-carousel .project-card:hover{
-    translate:0 -3px;
-    box-shadow:4px 8px 0 var(--comic-ink);
+    z-index:1;
+    box-shadow:6px 7px 0 var(--comic-ink);
   }
+  .online-grid .social-box:hover,.online-grid .social-title:hover{
+    z-index:1;
+    box-shadow:7px 7px 0 #1b1620;
+  }
+  .online-grid #social-photos:hover{
+    background-color:#e1306c;
+    color:#080609;
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .about-panel .about-card:hover,.skills-grid .skill-tile:hover,
+  .experience-grid .career-entry .experience-card:hover,#project-carousel .project-card:hover,
+  .online-grid .social-box:hover,.online-grid .social-title:hover{scale:1.02}
 }
 
 /* A looping row has no useful scrollbar endpoints; arrows and native swipes stay available. */
