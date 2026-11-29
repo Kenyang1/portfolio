@@ -1,0 +1,47 @@
+/* Real project captures in responsive device frames, sized like the original covers. */
+.project-grid .project-mockup{
+  width:calc(100% - 1.4rem);aspect-ratio:1;margin:.7rem .7rem 0;
+  border:1.5px solid var(--comic-ink);border-radius:10px;overflow:hidden;
+  position:relative;isolation:isolate;display:grid;place-items:center;
+  container-type:inline-size;
+  background:radial-gradient(ellipse at 38% 21%,var(--cover-glow),transparent 68%),
+             linear-gradient(148deg,var(--cover-light),var(--cover-dark));
+}
+.project-mockup--meow{--cover-light:#eee7d9;--cover-dark:#b4caba;--cover-glow:#fdf8ee;--screen:#f5f2e9}
+.project-mockup--buzzup{--cover-light:#fff0bc;--cover-dark:#efb95e;--cover-glow:#fff9e9;--screen:#fbf7dd}
+.project-mockup--guardian{--cover-light:#c8e4d8;--cover-dark:#529480;--cover-glow:#e9f6eb;--screen:#071611}
+.project-mockup--pokedex{--cover-light:#bcd5ed;--cover-dark:#516eae;--cover-glow:#e8f3ff;--screen:#203c74}
+.project-mockup--pacman{--cover-light:#bfc9f1;--cover-dark:#655b9c;--cover-glow:#e4dcff;--screen:#080810}
+.project-mockup::before{content:"";position:absolute;inset:10%;z-index:-1;border-radius:50%;border:1px solid #ffffff7d;transform:scale(1.04)}
+.project-device{background:#151920;border:1px solid #1a2029;box-shadow:0 3cqw 6cqw #17262d45,inset 0 0 0 1px #74808c;position:relative;box-sizing:border-box}
+.project-device-screen{background:var(--screen);display:grid;place-items:center;overflow:hidden;width:100%;height:100%}
+.project-grid .project-mockup img{display:block;margin:0;max-width:none;border:0;border-radius:0;width:100%;height:100%;object-fit:contain}
+.project-mockup--phone .project-device{width:43%;height:83%;padding:1.35cqw;border-radius:7cqw}
+.project-mockup--phone .project-device-screen{border-radius:5.4cqw}
+.project-mockup--phone .project-device::after{content:"";position:absolute;top:2.55cqw;left:50%;width:8cqw;height:1.15cqw;border-radius:1cqw;transform:translateX(-50%);background:#151920;pointer-events:none}
+.project-mockup--guardian .project-device-screen{padding-top:2cqw;box-sizing:border-box}
+.project-mockup--meow .project-device,.project-mockup--buzzup .project-device{width:48%;height:83%;transform:translateX(-13%)}
+.project-mockup--meow .project-device-screen img{width:94%;height:auto;max-height:82%}
+.project-mockup--buzzup .project-device-screen img{width:96%;height:auto}
+.project-grid .project-mockup img.project-mockup-mascot{position:absolute;bottom:12%;right:6%;width:36%;height:39%;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 1.5cqw 1cqw #17262d47)}
+.project-mockup--desktop .project-device{width:88%;height:70%;transform:translateY(-7%);border-radius:3.25cqw;padding:2.1cqw 2.1cqw 4.5cqw;box-shadow:0 2.1cqw 5cqw #17262d51,inset 0 0 0 1px #74808c}
+.project-mockup--desktop .project-device-screen{border-radius:1cqw}
+.project-mockup--desktop .project-device::before{content:"";position:absolute;left:39%;top:100%;height:12%;width:22%;background:linear-gradient(90deg,#7c8592,#c8cdd4,#89919e);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.project-mockup--desktop .project-device::after{content:"";position:absolute;left:34%;top:112%;height:3%;width:32%;border-radius:70% 70% 25% 25%;background:#b1b7c1;box-shadow:0 1.2cqw 2cqw #17262d45}
+
+/* Device-and-mascot covers share the existing square carousel footprint. */
+.project-mockup--aspire{--cover-light:#c5d9f9;--cover-dark:#6475b6;--cover-glow:#eef3ff;--screen:#101d38}
+.project-mockup--arcade{--cover-light:#486a93;--cover-dark:#222547;--cover-glow:#7285b8;--screen:#0b1722}
+.project-mockup--aspire .project-device,.project-mockup--guardian .project-device{width:44%;transform:translateX(-20%)}
+.project-mockup--aspire .project-device-screen{padding-top:1.45cqw;box-sizing:border-box}
+.project-grid .project-mockup--aspire img.project-mockup-mascot,
+.project-grid .project-mockup--guardian img.project-mockup-mascot{width:38%;height:46%;right:8%;bottom:10%}
+.project-mockup--laptop .project-device{width:84%;aspect-ratio:1.55;transform:translate(-2%,-9%);border-radius:3.1cqw 3.1cqw 1cqw 1cqw;padding:2.5cqw 1.55cqw 1.4cqw}
+.project-mockup--laptop .project-device-screen{border-radius:1.35cqw;aspect-ratio:1.6;height:auto}
+.project-mockup--laptop .project-device::before{content:"";position:absolute;left:-7%;right:-7%;top:99%;height:3.55cqw;border-radius:.6cqw .6cqw 45% 45%;background:linear-gradient(#d4d9e2 0 42%,#8592a3 45%,#b1bac7 100%);box-shadow:0 1.3cqw 2.5cqw #15192077}
+.project-mockup--laptop .project-device::after{content:"";position:absolute;left:45%;width:10%;top:100%;height:1cqw;border-radius:0 0 1cqw 1cqw;background:#a0a9b6}
+.project-grid .project-mockup--arcade img.project-mockup-mascot{width:35%;height:39%;right:5%;bottom:8%;filter:drop-shadow(0 1.4cqw 1cqw #10152290)}
+
+/* Let the maze read clearly, with Pac-Man sitting beside the monitor. */
+.project-mockup--pacman .project-device{width:74%;transform:translate(-10%,-7%)}
+.project-grid .project-mockup--pacman img.project-mockup-mascot{width:37%;height:40%;right:4%;bottom:10%;filter:drop-shadow(0 1.4cqw 1cqw #16143775)}
