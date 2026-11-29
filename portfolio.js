@@ -218,10 +218,22 @@ if (fYear) {
   fYear.querySelector('.year-display').textContent = Number(year) >= 2023 ? year.replace(/^20/, '2X') : year;
 }
 const pika = document.getElementById('pikachu-play');
+const pikaImage = document.getElementById('pikachu-img');
 const pikaSound = document.getElementById('pikachu-sound');
-if (pika && pikaSound) pika.addEventListener('click', () => {
-  pikaSound.currentTime = 0;
-  pikaSound.play().catch(() => {});
+let pikaHop;
+pika?.addEventListener('click', () => {
+  if (!reduced.matches && pikaImage?.animate) {
+    pikaHop?.cancel();
+    pikaHop = pikaImage.animate([
+      { translate: '0 0', easing: 'ease-out' },
+      { translate: '0 -14px', offset: .46, easing: 'ease-in' },
+      { translate: '0 0' }
+    ], { duration: 290 });
+  }
+  if (pikaSound) {
+    pikaSound.currentTime = 0;
+    pikaSound.play().catch(() => {});
+  }
 });
 const loader = document.getElementById('loader');
 if (loader && !loader.hidden) {
