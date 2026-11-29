@@ -1,53 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kenyang Lual | Software Engineer & Full-Stack Developer</title>
-  <meta name="description" content="Portfolio of Kenyang Lual, a Computer Science student at SNHU and Software Engineering Intern at Fidelity Investments. Explore full-stack, mobile, and AI projects including AspireAI, Guardian, and Meow Management.">
+  <title>Kenyang Lual | Software Engineer &amp; Full-Stack Developer</title>
   <meta name="author" content="Kenyang Lual">
-  <link rel="canonical" href="https://www.klual.com/">
-
   <!-- Open Graph / Facebook, LinkedIn -->
+  <meta name="description" content="Kenyang Lual is a computer science student at SNHU and a former Fidelity Investments software engineering intern. Explore his mobile, full-stack, and AI projects.">
+  <link rel="canonical" href="https://www.klual.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.klual.com/">
-  <meta property="og:title" content="Kenyang Lual | Software Engineer & Full-Stack Developer">
-  <meta property="og:description" content="Computer Science student at SNHU and Software Engineering Intern at Fidelity Investments. Explore my projects, case studies, and experience.">
+  <meta property="og:title" content="Kenyang Lual | Software Engineer &amp; Full-Stack Developer">
+  <meta property="og:description" content="Kenyang Lual is a computer science student at SNHU and a former Fidelity Investments software engineering intern. Explore his mobile, full-stack, and AI projects.">
   <meta property="og:image" content="https://www.klual.com/images/profile/about-collage.png">
   <meta property="og:site_name" content="Kenyang Lual">
-
   <link rel="stylesheet" href="styles.css">
 
-  <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="icon" type="image/png" href="images/branding/portfolio-mark.png">
-  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <link href="portfolio-cards.css" rel="stylesheet">
+  <script src="portfolio.js" defer></script>
 </head>
 <body>
-  <div class="white-fade" id="white-fade"></div>
-  <div id="loader">
-    <div class="loader-bar-container">
-      <img src="images/ui/loading-pikachu.gif" alt="Loading..." class="loader-gif" id="pikachu-loader-gif">
-      <div class="loader-bar-bg">
-        <div class="loader-bar-fill" id="loader-bar-fill"></div>
-      </div>
-    </div>
-  </div>
-  <header class="header">
+  <div id="loader" hidden aria-hidden="true"><div class="loader-bar-container"><div class="loader-lane"><img src="assets/loading-pikachu.gif" alt="" id="pikachu-loader-gif" width="480" height="342"></div><div class="loader-bar-bg"><div class="loader-bar-fill"></div></div></div></div><script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('loader').hidden=false;</script><a class="skip-link" href="#home">Skip to content</a><header class="header">
     <a href="#" class="logo"><span>Kenyang Lual</span></a>
-    <ul id="nav-links" class="nav-links">
+    <nav class="desktop-navigation" aria-label="Portfolio sections"><ul id="nav-links" class="nav-links">
       <li><a href="#about-section">About</a></li>
       <li><a href="#skills-section">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
-    </ul>
-    <img src="images/ui/menu-icon.png" id="menu-icon" alt="Menu Icon">
-    <button class="visit-btn"><a href="https://github.com/Kenyang1" target="_blank" rel="noopener noreferrer">Visit Github!</a></button>
-  </header>
+    </ul></nav>
+    <button type="button" id="menu-icon" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation"><span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <a href="https://github.com/Kenyang1" target="_blank" rel="noopener noreferrer" class="visit-btn">GitHub</a></header>
   
   <!-- Mobile Menu Overlay -->
-  <div class="mobile-menu" id="mobile-menu">
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Portfolio sections on mobile" inert="">
     <ul>
       <li>
         <a href="#about-section">
@@ -80,535 +68,269 @@
         </a>
       </li>
     </ul>
-  </div>
+  </nav>
   
-  <section class="hero-section">
-    <div class="dot red"></div>
-    <div class="dot amber"></div>
-    <div class="dot green"></div>
-    <br>
-    <img src="images/profile/profile-portrait.png" alt="pfp" id="pfp">
-    <div class="info-box">
-      <div class="text">
-        <h3>Hello I'm</h3>
-        <h1>Kenyang</h1>
-        <div class="typing-container">
-          <span class="static-text"></span>
-          <span id="typing-text"></span>
-        </div>
-        <p>Driven by an unwavering passion for technology, I am on a mission to reshape the world's landscape, one innovation at a time. Join me in harnessing the boundless potential of technology to create a brighter, more connected future for all.</p>
-      </div>
-    </div>
-    
+  <section class="hero-section" aria-labelledby="hero-title" id="home">
+<div class="mac-titlebar"><span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span><span>kenyanglual · portfolio</span><span class="mac-balance" aria-hidden="true"></span></div>
+<div class="mac-body">
+<div class="hero-portrait hero-illustration"><img src="assets/hero-chibi.webp" width="960" height="960" alt="Chibi Kenyang in a green sweater flashing a peace sign, with the Fidelity frog and Pikachu."></div>
+<div class="hero-copy"><p class="eyebrow">MOBILE &amp; FULL-STACK ENGINEER</p><h1 id="hero-title">Hey, I’m Kenyang<span>.</span></h1><p class="hero-description">I build mobile and web apps that make everyday tasks easier.</p><div class="hero-actions"><a class="portfolio-btn primary" href="documents/kenyang-lual-resume.pdf">View résumé</a><a class="portfolio-btn" href="#projects">See my work</a></div><div class="hero-links"><a href="https://github.com/Kenyang1" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54l-.02-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.23 3.27.94.1-.73.39-1.23.71-1.51-2.5-.29-5.12-1.25-5.12-5.57 0-1.23.44-2.24 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.76 10.76 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.69.11 2.98.72.78 1.16 1.79 1.16 3.02 0 4.34-2.63 5.28-5.14 5.56.41.35.77 1.03.77 2.08l-.01 3.09c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a><a href="https://www.linkedin.com/in/kenyanglual/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.4 2H3.6C2.72 2 2 2.7 2 3.56v16.88C2 21.3 2.72 22 3.6 22h16.8c.88 0 1.6-.7 1.6-1.56V3.56C22 2.7 21.28 2 20.4 2ZM7.9 19H4.94V9.46H7.9ZM6.42 8.15a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42ZM19 19h-2.96v-4.64c0-1.11-.02-2.53-1.55-2.53-1.55 0-1.78 1.21-1.78 2.45V19H9.75V9.46h2.84v1.3h.04c.4-.75 1.37-1.54 2.81-1.54 3.01 0 3.56 1.98 3.56 4.55Z"/></svg></a><a href="mailto:kenyanglual05@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2.2"/><path d="m3.5 6 7.2 6a2 2 0 0 0 2.6 0l7.2-6"/></svg></a></div></div>
+</div></section>
 
-    <div class="divider">
-      <button class="visit-btn" id="resume-btn"><a href="documents/kenyang-lual-resume.pdf" target="_blank" rel="noopener noreferrer">Download Resume</a></button>
-      <button class="visit-btn">
-        <a href="mailto:kenyanglual05@gmail.com">Contact Me</a></button>
-    </div>
-    
-    <div class="socials">
-      <a href="https://github.com/Kenyang1" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-github"></i>
-      </a>
-      <a href="https://www.linkedin.com/in/kenyanglual/" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-linkedin"></i>
-      </a>
-    </div>
-    
-  </section>
+  <section class="about-section update-section" id="about-section" aria-labelledby="about-title">
+<div class="update-heading"><p class="eyebrow">THE PERSON BEHIND THE CODE</p><h2 id="about-title">About me</h2></div>
+<div class="about-panel"><img src="assets/about-collage.webp" width="920" height="920" alt="Collage of Kenyang’s interests and projects" loading="lazy"><div class="about-card"><h3>Engineer, mentor, musician.</h3><p>I’m a first-generation CS student at SNHU, minoring in robotics. Outside of class, I mentor students and play piano, guitar, and drums.</p><ul class="compact-tags"><li>SNHU · Class of <span class="year-readable">2027</span><span class="year-display" aria-hidden="true">2X27</span></li><li>Manchester, NH</li></ul></div></div></section>
+  <section class="skills-section update-section" id="skills-section" aria-labelledby="skills-title"><div class="update-heading"><p class="eyebrow">TOOLS I USE</p><h2 id="skills-title">Skills</h2></div><div class="skills-grid">
+<article class="skill-tile"><h3>Mobile</h3><ul class="compact-tags">
+  <li>React Native</li>
+  <li>Expo</li>
+  <li>Ionic</li>
+</ul></article>
+<article class="skill-tile"><h3>Web &amp; UI</h3><ul class="compact-tags">
+  <li>React</li>
+  <li>Angular</li>
+  <li>Next.js</li>
+  <li><img class="skill-brand-icon" src="assets/skill-icons/html5.svg" alt="" width="18" height="18" decoding="async">HTML</li>
+  <li><img class="skill-brand-icon" src="assets/skill-icons/css3.svg" alt="" width="18" height="18" decoding="async">CSS</li>
+  <li>Tailwind CSS</li>
+  <li>Vite</li>
+  <li>EmulatorJS</li>
+</ul></article>
+<article class="skill-tile"><h3>Languages</h3><ul class="compact-tags">
+  <li><img class="skill-brand-icon" src="assets/skill-icons/typescript.svg" alt="" width="18" height="18" decoding="async">TypeScript</li>
+  <li><img class="skill-brand-icon" src="assets/skill-icons/javascript.svg" alt="" width="18" height="18" decoding="async">JavaScript</li>
+  <li><img class="skill-brand-icon" src="assets/skill-icons/python.svg" alt="" width="18" height="18" decoding="async">Python</li>
+  <li><img class="skill-brand-icon" src="assets/skill-icons/java.svg" alt="" width="18" height="18" decoding="async">Java</li>
+  <li><img class="skill-brand-icon" src="assets/skill-icons/c.svg" alt="" width="18" height="18" decoding="async">C</li>
+  <li><img class="skill-brand-icon" src="assets/skill-icons/csharp.svg" alt="" width="18" height="18" decoding="async">C#</li>
+  <li><img class="skill-brand-icon" src="assets/skill-icons/cplusplus.svg" alt="" width="18" height="18" decoding="async">C++</li>
+</ul></article>
+<article class="skill-tile"><h3>Data &amp; state</h3><ul class="compact-tags">
+  <li>MongoDB</li>
+  <li>PostgreSQL</li>
+  <li>Supabase</li>
+  <li>Firebase</li>
+  <li>NgRx</li>
+</ul></article>
+<article class="skill-tile"><h3>Backend &amp; APIs</h3><ul class="compact-tags">
+  <li>Node.js</li>
+  <li>Express</li>
+  <li>Zod</li>
+  <li>Gemini API</li>
+</ul></article>
+<article class="skill-tile"><h3>Infrastructure &amp; CI</h3><ul class="compact-tags">
+  <li>Docker</li>
+  <li>Kubernetes</li>
+  <li>GitHub Actions</li>
+  <li>Git</li>
+</ul></article>
+</div></section>
 
-  <section class="about-section" id="about-section">
-    <div class="section-title">
-      <h3>Get to Know All</h3>
-      <h1>About Me</h1>
-    </div>
-    <div class="container">
-      <img src="images/profile/about-collage.png" alt="about-pic">
-
-    <div class="about-card">
-      <div class="about-info">
-        <p>I'm Kenyang Lual, a first-generation African American student majoring in Computer Science at Southern New Hampshire University. As a creative problem-solver and tech enthusiast, I strive to harness the power of technology to make a positive impact on the world, inspired by my dream of becoming a modern-day Iron Man.  
-        </p>
-        <br>
-        <p>
-          Outside of coding and learning, I enjoy playing the piano, guitar, and drums. Music is one of my favorite ways to unwind and express myself creatively. When I'm not immersed in technology or music, I'm often brainstorming new ideas, working on personal projects, or exploring ways to use tech to solve real-world problems. </p>
-      </div>
-    </div>
-  </div>
-
-  <section class="skills-section" id="skills-section">
-      <h3>Know My</h3>
-      <h1>Skills</h1>
-      <p>Explore the programming languages and tools I've mastered, showcasing the foundation of my technical expertise. Discover the technologies that power my projects!</p>
-    </div>
-    <div class="cells">
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="html logo" />
-        <span>HTML</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="css logo" />
-        <span>CSS</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="javascript logo" />
-        <span>JavaScript</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="typescript logo" />
-        <span>TypeScript</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" />
-        <span>Java</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" />
-        <span>Python</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" alt="angular logo" />
-        <span>Angular</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ionic/ionic-original.svg" alt="ionic logo" />
-        <span>Ionic</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ngrx/ngrx-original.svg" alt="ngrx logo" />
-        <span>NgRx</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="react native logo" />
-        <span>React Native</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/expo/expo-original.svg" alt="expo logo" />
-        <span>Expo</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="next.js logo" />
-        <span>Next.js</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" alt="firebase logo" />
-        <span>Firebase</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" alt="supabase logo" />
-        <span>Supabase</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="postgresql logo" />
-        <span>PostgreSQL</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="git logo" />
-        <span>Git</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="tailwind css logo" />
-        <span>Tailwind CSS</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" />
-        <span>C</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" />
-        <span>C#</span>
-      </div>
-
-      <div class="cell">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" />
-        <span>C++</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="experience-section" id="experience">
-    <h3>Know my</h3>
-    <h1>Experiences & Education</h1>
-    <div class="timeline">
-      <div class="timeline-bar"></div>
-      
-      <!-- Education Section Header -->
-      <div class="timeline-section-header">
-        <h2>Education</h2>
-      </div>
-
-      <!-- Education Section -->
-      <div class="timeline-item left">
-        <div class="timeline-node"><i class="fa-solid fa-graduation-cap"></i></div>
-        <div class="experience-card">
+  <section class="experience-section update-section" id="experience" aria-labelledby="experience-title"><div class="update-heading"><p class="eyebrow">WORK &amp; EDUCATION</p><h2 id="experience-title">Experience</h2></div><ol class="experience-grid experience-timeline" role="list" aria-label="Experience timeline">
+<li class="career-entry"><article class="experience-card">
           <div class="exp-header">
-            <div class="exp-logo" style="background:#012350;"><img src="images/organizations/snhu-logo.jpg" alt="SNHU logo"></div>
+            <div class="exp-logo" style="background:#368727;"><img src="assets/fidelity-logo.png" alt=""></div>
             <div class="exp-title-group">
-              <span class="exp-title">Bachelor of Science in Computer Science</span>
+              <h3 class="exp-title">Software Engineering Intern</h3>
+              <span class="exp-company">Fidelity Investments</span>
+            </div>
+          </div>
+          <div class="exp-badges">
+            <span class="exp-badge">Summer <span class="year-readable">2026</span><span class="year-display" aria-hidden="true">2X26</span></span>
+            <span class="exp-badge location">Merrimack, NH</span>
+          </div>
+          <div class="exp-description">Built a trusted-contact flow with Angular and Ionic, wired it to typed APIs, and added 27 unit tests.</div>
+        </article></li>
+<li class="career-entry"><article class="experience-card">
+          <div class="exp-header">
+            <div class="exp-logo" style="background:#368727;"><img src="assets/fidelity-logo.png" alt=""></div>
+            <div class="exp-title-group">
+              <h3 class="exp-title">Software Engineering Intern</h3>
+              <span class="exp-company">Fidelity Investments</span>
+            </div>
+          </div>
+          <div class="exp-badges">
+            <span class="exp-badge">Summer <span class="year-readable">2025</span><span class="year-display" aria-hidden="true">2X25</span></span>
+            <span class="exp-badge location">Merrimack, NH</span>
+          </div>
+          <div class="exp-description">Redesigned the Discovery page and side menu in Angular and Ionic, and built reusable components.</div>
+        </article></li>
+<li class="career-entry"><article class="experience-card">
+          <div class="exp-header">
+            <div class="exp-logo" style="background:#012350;"><img src="assets/snhu-logo.jpg" alt=""></div>
+            <div class="exp-title-group">
+              <h3 class="exp-title">Bachelor of Science in Computer Science</h3>
               <span class="exp-company">Southern New Hampshire University</span>
             </div>
           </div>
           <div class="exp-badges">
-            <span class="exp-badge">2023 - 2027</span>
+            <span class="exp-badge"><span class="year-readable">2023</span><span class="year-display" aria-hidden="true">2X23</span>–<span class="year-readable">2027</span><span class="year-display" aria-hidden="true">2X27</span></span>
             <span class="exp-badge location">Manchester, NH</span>
           </div>
-        </div>
+        <p class="exp-description">B.S. in Computer Science with a minor in Robotics.</p></article></li>
+</ol></section><section class="projects update-section" id="projects" aria-labelledby="projects-title">
+    <div class="update-heading"><p class="eyebrow">THINGS I’VE BUILT</p><h2 id="projects-title">Projects</h2></div><!-- Filter Buttons -->
+    <div class="project-carousel-tools">
+      <p id="project-carousel-position">9 projects</p>
+      <div class="project-carousel-controls" hidden>
+        <button type="button" class="project-carousel-button" id="project-prev" aria-label="Previous project" aria-controls="project-carousel" aria-disabled="true">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="project-carousel-button" id="project-next" aria-label="Next project" aria-controls="project-carousel" aria-disabled="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
       </div>
-
-      <!-- Timeline Separator -->
-      <div class="timeline-separator">
-        <div class="separator-line"></div>
-        <div class="separator-icon"><i class="fa-solid fa-briefcase"></i></div>
-        <div class="separator-line"></div>
-      </div>
-
-      <!-- Experience Section Header -->
-      <div class="timeline-section-header">
-        <h2>Work Experience</h2>
-      </div>
-
-      <!-- Fidelity Investments Experience -->
-      <div class="timeline-item left">
-        <div class="timeline-node"><i class="fa-solid fa-briefcase"></i></div>
-        <div class="experience-card">
-          <div class="exp-header">
-            <div class="exp-logo" style="background:#368727;"><img src="images/organizations/fidelity-logo.png" alt="Fidelity logo"></div>
-            <div class="exp-title-group">
-              <span class="exp-title">Software Engineering Intern</span>
-              <span class="exp-company">Fidelity Investments</span>
-            </div>
-          </div>
-          <div class="exp-badges">
-            <span class="exp-badge">Jun 2026 - Present</span>
-            <span class="exp-badge location">Merrimack, NH</span>
-          </div>
-          <div class="exp-description">
-            Owned the end-to-end delivery of an enterprise-grade user-management capability within a complex Angular/Ionic codebase, from a LaunchDarkly-controlled rollout through a rigorous five-layer data pipeline spanning the UI, NgRx SignalStore, repository, typed API wrapper, and Orval-generated OpenAPI services. Designed UI-agnostic state orchestration and strongly typed data boundaries to decouple presentation, business logic, and transport concerns, improving testability, scalability, and long-term maintainability. Implemented context-aware Angular route guards to protect sensitive client-side navigation, complemented by backend authorization boundaries, and validated production readiness through deterministic mock-driven scenarios and comprehensive automated testing.
-          </div>
-        </div>
-      </div>
-
-      <!-- Fidelity Investments Experience -->
-      <div class="timeline-item right">
-        <div class="timeline-node"><i class="fa-solid fa-briefcase"></i></div>
-        <div class="experience-card">
-          <div class="exp-header">
-            <div class="exp-logo" style="background:#368727;"><img src="images/organizations/fidelity-logo.png" alt="Fidelity logo"></div>
-            <div class="exp-title-group">
-              <span class="exp-title">Software Engineering Intern</span>
-              <span class="exp-company">Fidelity Investments</span>
-            </div>
-          </div>
-          <div class="exp-badges">
-            <span class="exp-badge">Jun 2025 - Aug 2025</span>
-            <span class="exp-badge location">Merrimack, NH</span>
-          </div>
-          <div class="exp-description">
-            Delivered redesigned Discovery Page and Sidebar Menu experiences using Angular, Ionic, and NgRx, improving page-load speed and reducing UI bugs by 40%. Built reusable services and components while resolving routing, module-export, and state-management issues across mobile app libraries.
-          </div>
-        </div>
-      </div>
-  </section>
-  
-
-  
-
-
-  <section class="projects" id="projects">
-    <h3>Check Out My</h3>
-    <h1>Projects</h1>
-    
-    <!-- Filter Buttons -->
-    <div class="filter-container">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="web">Web Development</button>
-      <button class="filter-btn" data-filter="mobile">Mobile</button>
-      <button class="filter-btn" data-filter="game">Game Development</button>
-      <button class="filter-btn" data-filter="ai">AI/ML</button>
-      <button class="filter-btn" data-filter="desktop">Desktop</button>
-      <button class="filter-btn" data-filter="hardware">Hardware</button>
     </div>
-
-    <div class="project-grid">
-      <!-- AspireAI Project -->
-      <div class="project-card" data-category="ai web">
-        <img src="images/projects/thumbnails/aspire-ai-thumbnail.png" alt="AspireAI cartoon project thumbnail">
-        <h3 class="section-title">AspireAI</h3>
-        <p>AI-powered career path discovery tool. Built with JavaScript and Next.js.</p>
-        <div class="tech-stack">
-          <span class="tech-tag">Next.js</span>
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag">AI</span>
-        </div>
+    <div class="project-grid" id="project-carousel" role="group" aria-label="Project carousel" tabindex="0">
+      <!-- Arcade Hub Project -->
+      <article class="project-card">
+        <img class="arcade-hub-art" src="assets/arcade-hub-thumbnail.webp" alt="Kiko, the Arcade Hub mascot, above the title on a neon arcade grid" loading="lazy" width="960" height="960">
+        <div class="project-body">
+          <h3 class="project-title">Arcade Hub</h3>
+          <p>A team-built web arcade for retro homebrew games. Play in your browser, save your progress, and pick up where you left off.</p>
+          <ul class="tech-stack" aria-label="Technologies"><li class="tech-tag">React</li><li class="tech-tag">Express</li><li class="tech-tag">MongoDB</li><li class="tech-tag">Kubernetes</li><li class="tech-tag">EmulatorJS</li></ul>
         <div class="btn-group">
-          <div class="btn" id="live-demo">
-            <a href="https://aspire-ai-rho.vercel.app/auth/signup" target="_blank">Live Demo</a>
-          </div>
-          <div class="btn" id="git-btn">
-            <a href="https://github.com/Kenyang1/aspireAI" target="_blank">Github</a>
+            <div class="btn">
+              <a href="https://github.com/Kenyang1/arcade-hub" target="_blank" rel="noopener noreferrer" aria-label="GitHub for Arcade Hub">GitHub</a>
+            </div>
           </div>
         </div>
-      </div>
+      </article>
+
+      <!-- AspireAI Project -->
+      <article class="project-card">
+        <img src="assets/aspire-ai-thumbnail.webp" alt="" loading="lazy" width="760" height="760">
+        <div class="project-body"><h3 class="project-title">AspireAI</h3>
+        <p>Explore career paths with AI-generated suggestions.</p>
+        <ul class="tech-stack" aria-label="Technologies"><li class="tech-tag">Next.js</li><li class="tech-tag">JavaScript</li></ul>
+        <div class="btn-group">
+          <div class="btn">
+            <a href="https://aspire-ai-rho.vercel.app/auth/signup" target="_blank" rel="noopener noreferrer" aria-label="Live Demo for AspireAI">Live Demo</a>
+          </div>
+          <div class="btn">
+            <a href="https://github.com/Kenyang1/aspireAI" target="_blank" rel="noopener noreferrer" aria-label="GitHub for AspireAI">GitHub</a>
+          </div>
+        </div>
+      </div></article>
 
       <!-- Meow Management Project -->
-      <div class="project-card" data-category="mobile">
-        <img src="images/projects/thumbnails/meow-management-thumbnail.png" alt="Meow Management cartoon project thumbnail">
-        <h3 class="section-title">Meow Management</h3>
-        <p>A chatbot-based restaurant operations app that centralizes inventory, notes, and finances in a live mobile dashboard. Includes full CRUD, low-stock alerts, chatbot search, Supabase row-level security, and Firebase Authentication.</p>
-        <div class="tech-stack">
-          <span class="tech-tag">React Native</span>
-          <span class="tech-tag">Expo</span>
-          <span class="tech-tag">Supabase</span>
-          <span class="tech-tag">Firebase</span>
-        </div>
+      <article class="project-card">
+        <img src="assets/meow-management-thumbnail.webp" alt="" loading="lazy" width="760" height="760">
+        <div class="project-body"><h3 class="project-title">Meow Management</h3>
+        <p>Track restaurant inventory, notes, and finances from one mobile dashboard.</p>
+        <ul class="tech-stack" aria-label="Technologies"><li class="tech-tag">React Native</li><li class="tech-tag">Expo</li><li class="tech-tag">Supabase</li><li class="tech-tag">Firebase</li></ul>
         <div class="btn-group">
-          <div class="btn" id="git-btn">
-            <a href="https://github.com/Kenyang1/resturant-management-app" target="_blank">Github</a>
+          <div class="btn">
+            <a href="https://github.com/Kenyang1/resturant-management-app" target="_blank" rel="noopener noreferrer" aria-label="GitHub for Meow Management">GitHub</a>
           </div>
         </div>
-      </div>
+      </div></article>
 
       <!-- BuzzUp: Campus Event Notifier Application Project -->
-      <div class="project-card" data-category="mobile">
-        <img src="images/projects/thumbnails/buzz-up-thumbnail.png" alt="BuzzUp cartoon project thumbnail">
-        <h3 class="section-title">BuzzUp - Campus Events Notifier App</h3>
-        <p>A cross-platform mobile app that centralizes SNHU campus events, club browsing, RSVPs, and event notifications. Built by a two-person team with club-leader verification, Firebase Authentication, an 8-table Supabase schema, and adoption by 20+ students.</p>
-        <div class="tech-stack">
-          <span class="tech-tag">React Native</span>
-          <span class="tech-tag">Expo</span>
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag">Supabase</span>
-          <span class="tech-tag">Firebase</span>
-        </div>
+      <article class="project-card">
+        <img src="assets/buzz-up-thumbnail.webp" alt="" loading="lazy" width="760" height="760">
+        <div class="project-body"><h3 class="project-title">BuzzUp</h3>
+        <p>Find SNHU campus events, RSVP, and get reminders.</p>
+        <ul class="tech-stack" aria-label="Technologies"><li class="tech-tag">React Native</li><li class="tech-tag">Expo</li><li class="tech-tag">TypeScript</li><li class="tech-tag">Supabase</li><li class="tech-tag">Firebase</li></ul>
         <div class="btn-group">
-          <div class="btn" id="git-btn">
-            <a href="https://github.com/3lenavan/Campus-event-notifier-app" target="_blank">Github</a>
+          <div class="btn">
+            <a href="https://github.com/3lenavan/Campus-event-notifier-app" target="_blank" rel="noopener noreferrer" aria-label="GitHub for BuzzUp">GitHub</a>
           </div>
         </div>
-      </div>
+      </div></article>
 
       <!-- Guardian Project -->
-      <div class="project-card" data-category="mobile web">
-        <img src="images/projects/thumbnails/guardian-thumbnail.png" alt="Guardian personal finance app cartoon project thumbnail">
-        <h3 class="section-title">Guardian</h3>
-        <p>A responsive personal-finance app that makes monthly budgets easier to manage with safe-to-spend insights, transaction categorization, and trusted read-only sharing.</p>
-        <div class="tech-stack">
-          <span class="tech-tag">React Native</span>
-          <span class="tech-tag">Expo</span>
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag">Firebase</span>
-          <span class="tech-tag">Zod</span>
-        </div>
+      <article class="project-card">
+        <img src="assets/guardian-thumbnail.webp" alt="" loading="lazy" width="760" height="760">
+        <div class="project-body"><h3 class="project-title">Guardian</h3>
+        <p>Plan monthly budgets with safe-to-spend estimates and read-only sharing.</p>
+        <ul class="tech-stack" aria-label="Technologies"><li class="tech-tag">React Native</li><li class="tech-tag">Expo</li><li class="tech-tag">TypeScript</li><li class="tech-tag">Firebase</li><li class="tech-tag">Zod</li></ul>
         <div class="btn-group">
-          <div class="btn" id="git-btn">
-            <a href="https://github.com/Kenyang1/guardian-app" target="_blank" rel="noopener noreferrer">Github</a>
+          <div class="btn">
+            <a href="https://github.com/Kenyang1/guardian-app" target="_blank" rel="noopener noreferrer" aria-label="GitHub for Guardian">GitHub</a>
           </div>
         </div>
-      </div>
+      </div></article>
 
-      <!-- To-Do List Application Project -->
-      <div class="project-card" data-category="web">
-        <img src="images/projects/thumbnails/todo-list-thumbnail.png" alt="To-Do List Application cartoon project thumbnail">
-        <h3 class="section-title">To-Do List Application</h3>
-        <p>A playful, aesthetic, and responsive to-do list application built with React.js. Features task management with a clean UI and a fun design.</p>
-        <div class="tech-stack">
-          <span class="tech-tag">React.js</span>
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag">CSS</span>
-        </div>
-        <div class="btn-group">
-          <div class="btn" id="live-demo">
-            <a href="https://official-to-do.vercel.app/" target="_blank">Live Demo</a>
-          </div>
-          <div class="btn" id="git-btn">
-            <a href="https://github.com/Kenyang1/official-to-do" target="_blank">Github</a>
-          </div>
-        </div>
-      </div>
   
       <!-- Pokedex Project -->
-      <div class="project-card" data-category="web">
-        <img src="images/projects/thumbnails/pokedex-thumbnail.png" alt="Pokedex cartoon project thumbnail">
-        <h3 class="section-title">Pokedex</h3>
-        <p>A simple Pokedex application built with JavaScript. View all Pokemon details!</p>
-        <div class="tech-stack">
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag">HTML</span>
-          <span class="tech-tag">CSS</span>
-        </div>
+      <article class="project-card">
+        <img src="assets/pokedex-thumbnail.webp" alt="" loading="lazy" width="760" height="760">
+        <div class="project-body"><h3 class="project-title">Pokedex</h3>
+        <p>A JavaScript Pokédex for browsing Pokémon and their details.</p>
+        <ul class="tech-stack" aria-label="Technologies"><li class="tech-tag">JavaScript</li><li class="tech-tag">HTML</li><li class="tech-tag">CSS</li></ul>
         <div class="btn-group">
-          <div class="btn" id="live-demo"><a href="https://pokedex-one-blue.vercel.app/" target="_blank">Live Demo</a></div>
-          <div class="btn" id="git-btn">
-            <a href="https://github.com/Kenyang1/pokedex" target="_blank">Github</a>
+          <div class="btn"><a href="https://pokedex-one-blue.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Live Demo for Pokedex">Live Demo</a></div>
+          <div class="btn">
+            <a href="https://github.com/Kenyang1/pokedex" target="_blank" rel="noopener noreferrer" aria-label="GitHub for Pokedex">GitHub</a>
           </div>
         </div>
-      </div>
+      </div></article>
   
       <!-- Sports Management Project -->
-      <div class="project-card" data-category="web">
-        <img src="images/projects/thumbnails/sports-management-thumbnail.png" alt="Sports Management Project cartoon thumbnail">
-        <h3 class="section-title">Sports Management Project</h3>
-        <p>Manage sports teams and events. A dynamic web app built with JavaScript.</p>
-        <div class="tech-stack">
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag">HTML</span>
-          <span class="tech-tag">CSS</span>
-        </div>
+      <article class="project-card">
+        <img src="assets/sports-management-thumbnail.webp" alt="" loading="lazy" width="760" height="760">
+        <div class="project-body"><h3 class="project-title">Sports Management Project</h3>
+        <p>A web app for managing sports teams and events.</p>
+        <ul class="tech-stack" aria-label="Technologies"><li class="tech-tag">JavaScript</li><li class="tech-tag">HTML</li><li class="tech-tag">CSS</li></ul>
         <div class="btn-group">
-          <div class="btn" id="git-btn">
-            <a href="https://github.com/Kenyang1/Sports-Management-Project" target="_blank">Github</a>
+          <div class="btn">
+            <a href="https://github.com/Kenyang1/Sports-Management-Project" target="_blank" rel="noopener noreferrer" aria-label="GitHub for Sports Management Project">GitHub</a>
           </div>
         </div>
-      </div>
-
-      <!-- Grocery Tracking Program -->
-      <div class="project-card" data-category="desktop">
-        <img src="images/projects/thumbnails/grocery-tracking-thumbnail.png" alt="Grocery Tracking Program cartoon thumbnail">
-        <h3 class="section-title">Grocery Tracking Program</h3>
-        <p>A C++ application for tracking grocery expenses and inventory.</p>
-        <div class="tech-stack">
-          <span class="tech-tag">C++</span>
-          <span class="tech-tag">OOP</span>
-        </div>
-        <div class="btn-group">
-          <div class="btn" id="git-btn">
-            <a href="https://github.com/Kenyang1/Grocery-Tracking-Program" target="_blank">Github</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PulseWire Project -->
-      <div class="project-card" data-category="web">
-        <img src="images/projects/thumbnails/pulsewire-thumbnail.png" alt="PulseWire news website project thumbnail">
-        <h3 class="section-title">PulseWire</h3>
-        <p>A branded news website project built with JavaScript.</p>
-        <div class="tech-stack">
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag">HTML</span>
-          <span class="tech-tag">CSS</span>
-        </div>
-        <div class="btn-group">
-          <div class="btn" id="git-btn">
-            <a href="https://github.com/Kenyang1/news-website" target="_blank">Github</a>
-          </div>
-        </div>
-      </div>
+      </div></article>
 
       <!-- PacMan Game Project -->
-      <div class="project-card" data-category="game">
-        <img src="images/projects/thumbnails/pacman-game-thumbnail.png" alt="PacMan Game cartoon project thumbnail">
-        <h3 class="section-title">PacMan Game</h3>
-        <p>A simple PacMan game built in Java using basic game mechanics.</p>
-        <div class="tech-stack">
-          <span class="tech-tag">Java</span>
-          <span class="tech-tag">Game Dev</span>
-        </div>
+      <article class="project-card">
+        <img src="assets/pacman-game-thumbnail.webp" alt="" loading="lazy" width="760" height="760">
+        <div class="project-body"><h3 class="project-title">PacMan Game</h3>
+        <p>A Java recreation of Pac-Man.</p>
+        <ul class="tech-stack" aria-label="Technologies"><li class="tech-tag">Java</li></ul>
         <div class="btn-group">
-          <div class="btn" id="git-btn">
-            <a href="https://github.com/Kenyang1/PacMan" target="_blank">Github</a>
+          <div class="btn">
+            <a href="https://github.com/Kenyang1/PacMan" target="_blank" rel="noopener noreferrer" aria-label="GitHub for PacMan Game">GitHub</a>
           </div>
         </div>
-      </div>
-
-      <!-- Arduino Alien Communication Device Project -->
-      <div class="project-card" data-category="hardware">
-        <img src="images/projects/thumbnails/arduino-alien-device-thumbnail.png" alt="Arduino Alien Communication Device cartoon thumbnail">
-        <h3 class="section-title">Arduino Alien Communication Device</h3>
-        <p>An Arduino-based project for creating an alien communication device.</p>
-        <div class="tech-stack">
-          <span class="tech-tag">Arduino</span>
-          <span class="tech-tag">C++</span>
-          <span class="tech-tag">Hardware</span>
-        </div>
-        <div class="btn-group">
-          <div class="btn" id="git-btn">
-            <a href="https://github.com/Kenyang1/Arduino-Alien-Communication-Device" target="_blank">Github</a>
-          </div>
-        </div>
-      </div>
+      </div></article>
 
       <!-- WebFitness Project -->
-      <div class="project-card" data-category="desktop">
-        <img src="images/projects/thumbnails/webfitness-thumbnail.png" alt="WebFitness cartoon project thumbnail">
-        <h3 class="section-title">WebFitness</h3>
-        <p>A fitness tracker app built in C# to monitor daily health activities.</p>
-        <div class="tech-stack">
-          <span class="tech-tag">C#</span>
-          <span class="tech-tag">.NET</span>
-        </div>
+      <article class="project-card">
+        <img src="assets/webfitness-thumbnail.webp" alt="" loading="lazy" width="760" height="760">
+        <div class="project-body"><h3 class="project-title">WebFitness</h3>
+        <p>A C# fitness tracker for logging daily activities.</p>
+        <ul class="tech-stack" aria-label="Technologies"><li class="tech-tag">C#</li><li class="tech-tag">.NET</li></ul>
         <div class="btn-group">
-          <div class="btn" id="git-btn">
-            <a href="https://github.com/Kenyang1/WebFitness" target="_blank">Github</a>
+          <div class="btn">
+            <a href="https://github.com/Kenyang1/WebFitness" target="_blank" rel="noopener noreferrer" aria-label="GitHub for WebFitness">GitHub</a>
           </div>
         </div>
-      </div>
+      </div></article>
     </div>
   </section>
   
-  <section class="contact" id="contact">
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="section-title">
     <h3>Don't be a Stranger</h3>
-    <h1>Contact Me</h1>
+    <h2 id="contact-title">Contact Me</h2></div>
     <div class="parent-container">
-      <img src="images/ui/contact-pikachu.png" alt="pikachu" id="pikachu-img">
-      <audio id="pikachu-sound" src="audio/pikachu-sound.mp3" preload="auto"></audio>
-      <div class="email-btn">
-        <i class="fa-solid fa-envelope fa-2xl"></i>
-        <span id="email"><a href="mailto:kenyanglual05@gmail.com">kenyanglual05@gmail.com</a></span>
-      </div>
-    </div>
-    <div class="socials">
-      <a href="https://github.com/Kenyang1" target="_blank" rel="noopener noreferrer">
+<button id="pikachu-play" class="contact-mascot" type="button" aria-label="Play Pikachu sound"><img src="assets/contact-pikachu.png" alt="" id="pikachu-img" width="846" height="832" loading="lazy"></button>
+<a class="email-btn" href="mailto:kenyanglual05@gmail.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m4 7 8 6 8-6"></path></svg><span id="email">kenyanglual05@gmail.com</span></a>
+<audio id="pikachu-sound" src="assets/pikachu-sound.mp3" preload="none"></audio>
+</div><div class="socials">
+      <a href="https://github.com/Kenyang1" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <i class="fa-brands fa-github"></i>
       </a>
-      <a href="https://www.linkedin.com/in/kenyanglual/" target="_blank" rel="noopener noreferrer">
+      <a href="https://www.linkedin.com/in/kenyanglual/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
         <i class="fa-brands fa-linkedin"></i>
       </a>
     </div>
     
   </section>
   <footer class="footer">
-    © <span id="footer-year">2025</span> Kenyang Lual. All rights reserved.
+    © <time id="footer-year" datetime="2026"><span class="year-readable">2026</span><span class="year-display" aria-hidden="true">2X26</span></time> Kenyang Lual. All rights reserved.
   </footer>
   <button id="back-to-top" class="back-to-top" aria-label="Back to top">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
-  <script src="index.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const typed = new Typed('#typing-text', {
-        strings: [
-          'Software Engineer',
-          'Problem Solver',
-          'Tech Innovator',
-          'Creative Developer'
-        ],
-        typeSpeed: 50,
-        backSpeed: 30,
-        backDelay: 2000,
-        startDelay: 1000,
-        loop: true,
-        showCursor: false
-      });
-    });
-  </script>
-</body>
+  </body>
 </html>
