@@ -50,3 +50,17 @@
 .project-mockup--webfitness{--cover-light:#dcebb9;--cover-dark:#80985a;--cover-glow:#f2f9d6;--screen:#222722}
 .project-mockup--webfitness .project-device{width:83%;height:52%;transform:translate(-2%,-17%)}
 .project-grid .project-mockup--webfitness img.project-mockup-mascot{width:36%;height:32%;right:4%;bottom:7%}
+
+/* Two real screens and a freestanding mascot, in the original WebFitness colors. */
+.project-mockup--webfitness-dual .project-device{position:absolute;transform:none}
+.project-mockup--webfitness-dual .webfitness-monitor{
+  left:6%;top:21%;width:61%;height:42%;border-radius:2.7cqw;
+  padding:1.5cqw 1.5cqw 3.5cqw;box-shadow:0 2.1cqw 5cqw #17262d51,inset 0 0 0 1px #74808c
+}
+.webfitness-monitor .project-device-screen{border-radius:1cqw}
+.webfitness-monitor::before,.webfitness-monitor::after{content:"";position:absolute}
+.webfitness-monitor::before{left:39%;top:100%;height:14%;width:22%;background:linear-gradient(90deg,#7c8592,#c8cdd4,#89919e);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.webfitness-monitor::after{left:34%;top:114%;height:4%;width:32%;border-radius:70% 70% 25% 25%;background:#b1b7c1;box-shadow:0 1.2cqw 2cqw #17262d45}
+.project-mockup--webfitness-dual .webfitness-phone{right:6%;top:19%;width:25%;height:56%;padding:.9cqw;border-radius:4.5cqw;--screen:#0e1512}
+.webfitness-phone .project-device-screen{border-radius:3.4cqw}
+.project-grid .project-mockup--webfitness-dual img.project-mockup-mascot{width:30%;height:25%;right:42%;bottom:3%;z-index:1;pointer-events:none}
