@@ -337,3 +337,25 @@ button,a,button *,a *{cursor:pointer}button,a{-webkit-tap-highlight-color:transp
 /* A looping row has no useful scrollbar endpoints; arrows and native swipes stay available. */
 #project-carousel.is-looping{scrollbar-width:none;overflow-anchor:none}
 #project-carousel.is-looping::-webkit-scrollbar{display:none}
+
+/* Lift and settle on hover without reintroducing the old press animation.
+   Use transform for cards so their independent scroll-reveal translate stays intact. */
+@media (any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference){
+  #skills-section .skill-tile{
+    transition:transform .22s cubic-bezier(.4,0,.2,1),scale .2s cubic-bezier(.4,0,.2,1),
+      box-shadow .2s ease,background-color .2s ease,color .2s ease,
+      opacity .38s ease,translate .5s cubic-bezier(.2,.7,.25,1);
+  }
+  #skills-section .skill-tile:hover{transform:translateY(-3px)}
+  :is(#skills-section .compact-tags li,.hero-actions .portfolio-btn,.header .visit-btn,
+      .hero-links a,.ai-links a,.project-carousel-controls button,
+      #project-carousel .project-body .btn a,#contact .email-btn,.back-to-top){
+    transition:translate .22s cubic-bezier(.4,0,.2,1),background-color .2s ease,
+      color .2s ease,box-shadow .2s ease,opacity .2s ease;
+  }
+  :is(#skills-section .compact-tags li,.hero-actions .portfolio-btn,.header .visit-btn,
+      .hero-links a,.ai-links a,.project-carousel-controls button,
+      #project-carousel .project-body .btn a,#contact .email-btn,.back-to-top):hover{
+    translate:0 -3px;
+  }
+}
