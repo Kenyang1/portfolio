@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 192" width="224" height="192">
+  <defs>
+    <linearGradient id="plate" x2="0.24" y2="1">
+      <stop stop-color="#eeffb2"/>
+      <stop offset=".57" stop-color="#b7dd63"/>
+      <stop offset="1" stop-color="#73a838"/>
+    </linearGradient>
+    <linearGradient id="bar" x2="0" y2="1">
+      <stop stop-color="#e9eeeb"/>
+      <stop offset="1" stop-color="#8a9b95"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="114" cy="175" rx="86" ry="10" fill="#18321d" opacity=".23"/>
+  <g fill="none" stroke="#263222" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m91 122-12 36-15 7m66-43 12 36 15 7"/>
+    <path d="m56 101-22 24-15-3m149-21 25 22 14-6"/>
+  </g>
+  <g fill="#effcb8" stroke="#263222" stroke-width="4">
+    <ellipse cx="63" cy="164" rx="16" ry="8"/>
+    <ellipse cx="158" cy="164" rx="16" ry="8"/>
+    <circle cx="20" cy="122" r="7"/>
+    <circle cx="206" cy="117" r="7"/>
+  </g>
+  <rect x="47" y="68" width="129" height="43" rx="19" fill="url(#bar)" stroke="#263222" stroke-width="5"/>
+  <g fill="url(#plate)" stroke="#263222" stroke-width="5">
+    <rect x="29" y="54" width="30" height="70" rx="13"/>
+    <rect x="49" y="34" width="32" height="110" rx="15"/>
+    <rect x="166" y="54" width="29" height="70" rx="13"/>
+    <rect x="142" y="34" width="33" height="110" rx="15"/>
+  </g>
+  <path d="M57 52c0-5 3-9 7-10m86 10c0-5 3-9 7-10" stroke="#f6ffd0" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <g fill="#263222"><ellipse cx="98" cy="85" rx="4.1" ry="5.1"/><ellipse cx="125" cy="85" rx="4.1" ry="5.1"/></g>
+  <path d="M105 94q7 9 14 0" stroke="#263222" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="m184 19 3 7 7 3-7 3-3 7-3-7-7-3 7-3Zm-153 7 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#f1ffb0" stroke="#586f3c" stroke-width="1.5"/>
+</svg>
