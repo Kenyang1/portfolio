@@ -45,3 +45,8 @@
 /* Let the maze read clearly, with Pac-Man sitting beside the monitor. */
 .project-mockup--pacman .project-device{width:74%;transform:translate(-10%,-7%)}
 .project-grid .project-mockup--pacman img.project-mockup-mascot{width:37%;height:40%;right:4%;bottom:10%;filter:drop-shadow(0 1.4cqw 1cqw #16143775)}
+
+/* Archive project: show the team's original slide in the desktop frame. */
+.project-mockup--webfitness{--cover-light:#dcebb9;--cover-dark:#80985a;--cover-glow:#f2f9d6;--screen:#222722}
+.project-mockup--webfitness .project-device{width:83%;height:52%;transform:translate(-2%,-17%)}
+.project-grid .project-mockup--webfitness img.project-mockup-mascot{width:36%;height:32%;right:4%;bottom:7%}
