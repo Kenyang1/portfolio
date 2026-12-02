@@ -21,8 +21,6 @@
 .project-mockup--phone .project-device::after{content:"";position:absolute;top:2.55cqw;left:50%;width:8cqw;height:1.15cqw;border-radius:1cqw;transform:translateX(-50%);background:#151920;pointer-events:none}
 .project-mockup--guardian .project-device-screen{padding-top:2cqw;box-sizing:border-box}
 .project-mockup--meow .project-device,.project-mockup--buzzup .project-device{width:48%;height:83%;transform:translateX(-13%)}
-.project-mockup--meow .project-device-screen img{width:94%;height:auto;max-height:82%}
-.project-mockup--buzzup .project-device-screen img{width:96%;height:auto}
 .project-grid .project-mockup img.project-mockup-mascot{position:absolute;bottom:12%;right:6%;width:36%;height:39%;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 1.5cqw 1cqw #17262d47)}
 .project-mockup--desktop .project-device{width:88%;height:70%;transform:translateY(-7%);border-radius:3.25cqw;padding:2.1cqw 2.1cqw 4.5cqw;box-shadow:0 2.1cqw 5cqw #17262d51,inset 0 0 0 1px #74808c}
 .project-mockup--desktop .project-device-screen{border-radius:1cqw}
@@ -98,4 +96,22 @@
 .project-grid .project-mockup--pacman-cabinet img.project-mockup-mascot{
  width:36%;height:56%;right:3.5%;bottom:8%;object-position:bottom center;
  filter:drop-shadow(0 1.6cqw 1.1cqw #1c123d88);pointer-events:none;
+}
+
+/* Let the main app view fill the device, with room for the camera island. */
+.project-mockup--meow .project-device,.project-mockup--buzzup .project-device{width:44.5%}
+.project-mockup--meow .project-device-screen,.project-mockup--buzzup .project-device-screen{
+ padding-top:4.5cqw;box-sizing:border-box;min-height:0
+}
+.project-grid :is(.project-mockup--meow,.project-mockup--buzzup) .project-device-screen img{
+ width:100%;height:100%;min-height:0;object-fit:cover;object-position:center top
+}
+/* Angle the bee toward the feed without covering the event names. */
+.project-grid .project-mockup--buzzup img.project-mockup-mascot{width:38%;height:37%;right:3%;bottom:17%}
+.project-grid .project-mockup--meow img.project-mockup-mascot{width:34%;height:44%;right:4%;bottom:10%}
+
+.project-mockup--meow .project-device::after,.project-mockup--buzzup .project-device::after{
+ z-index:2;left:50%;top:2.05cqw;width:10.2cqw;height:2.55cqw;border-radius:100cqw;
+ background:radial-gradient(circle at 83% 50%,#25304f 0 7%,#0a0910 8% 100%);
+ box-shadow:0 0 0 .2cqw #1f1c2d,0 .25cqw .38cqw #100d2038;
 }

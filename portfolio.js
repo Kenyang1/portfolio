@@ -137,6 +137,17 @@ topButton.addEventListener('click', () => {
   window.scrollTo({top:0,behavior:reduced.matches ? 'instant' : 'smooth'});
 });
 
+// Preserve bookmarks made before the Connect section got its own anchor.
+function restoreConnectBookmark() {
+  const section = document.getElementById('connect');
+  if (!section || location.hash !== '#around-the-web') return;
+  history.replaceState(history.state, '', location.pathname + location.search + '#connect');
+  window.scrollTo({top:sectionY(section), behavior:'instant'});
+  queueScroll();
+}
+restoreConnectBookmark();
+window.addEventListener('hashchange', restoreConnectBookmark);
+
 const projectTrack = document.getElementById('project-carousel');
 if (projectTrack) {
   const items = [...projectTrack.querySelectorAll('.project-card')];
