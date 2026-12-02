@@ -56,12 +56,30 @@ function syncScroll() {
     setTab('#' + currentTarget.id);
     if(Math.abs(scrollY - sectionY(currentTarget)) < 3) clearDestination();
   } else {
+    const viewport = document.documentElement.clientHeight;
+    const ceiling = Math.round(header.getBoundingClientRect().bottom) + 10;
+    const readingLine = ceiling + Math.min(240, (viewport - ceiling) * .32);
     let current = '';
-    const headerEdge = header.getBoundingClientRect().bottom + 36;
-    for(const section of sections) {
-      if (section && section.getBoundingClientRect().top <= headerEdge) current = '#' + section.id;
+    let preceding = '';
+    let bestVisible = 0;
+    for (const section of sections) {
+      if (!section) continue;
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= readingLine) preceding = '#' + section.id;
+      if (rect.top <= readingLine && rect.bottom > readingLine) {
+        current = '#' + section.id;
+        bestVisible = Infinity;
+        continue;
+      }
+      const visible = Math.max(0, Math.min(rect.bottom, viewport) - Math.max(rect.top, ceiling));
+      if ((preceding || visible >= (viewport - ceiling) * .45) && visible > bestVisible) {
+        current = '#' + section.id;
+        bestVisible = visible;
+      }
     }
-    if (scrollY > 300 && scrollY >= document.documentElement.scrollHeight - document.documentElement.clientHeight - 4) current = '#contact';
+    if (!current) current = preceding;
+    const maxScroll = document.documentElement.scrollHeight - viewport;
+    if (maxScroll > 300 && scrollY >= maxScroll - 4) current = '#contact';
     setTab(current);
   }
   topButton.classList.toggle('visible', scrollY > 300 && !returning);
@@ -132,7 +150,7 @@ if (projectTrack) {
   function copyCard(card) {
     const copy = card.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
-    for (const link of copy.querySelectorAll('a')) {
+    for (const link of copy.querySelectorAll('a, button')) {
       link.tabIndex = -1;
       link.addEventListener('focus', () => {
         if (document.activeElement === link) projectTrack.focus({preventScroll:true});
@@ -179,8 +197,11 @@ if (projectTrack) {
     go(pending, true);
   }
 
-  go(pad, false);
-  showPosition(pad);
+  const preferred = new URLSearchParams(location.search).get('project');
+  const preferredIndex = preferred ? items.findIndex(card => card.dataset.projectSlug === preferred) : -1;
+  const startingIndex = pad + Math.max(0, preferredIndex);
+  go(startingIndex, false);
+  showPosition(startingIndex);
   for (const button of [previous, next]) button.removeAttribute('aria-disabled');
   previous.parentElement.hidden = false;
   previous.addEventListener('click', () => move(-1));
