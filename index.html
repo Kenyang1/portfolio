@@ -19,11 +19,13 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="icon" type="image/png" href="images/branding/portfolio-mark.png">
   <link href="portfolio-cards.css?v=48" rel="stylesheet">
-  <script src="portfolio.js" defer></script>
+  <script src="portfolio.js?v=demo-release1" defer></script>
   <link rel="stylesheet" href="portfolio-social.css?v=46">
-  <link rel="stylesheet" href="portfolio-project-screens.css?v=webfitness-dual">
+  <link rel="stylesheet" href="portfolio-project-screens.css?v=demo-release1">
   <script src="portfolio-social.js?v=37" defer></script>
 
+  <link rel="stylesheet" href="portfolio-demo.css?v=5">
+  <script src="portfolio-demo.js?v=5" defer></script>
 </head>
 <body>
   <div id="loader" hidden aria-hidden="true"><div class="loader-bar-container"><div class="loader-lane"><img src="assets/loading-pikachu.gif" alt="" id="pikachu-loader-gif" width="480" height="342"></div><div class="loader-bar-bg"><div class="loader-bar-fill"></div></div></div></div><script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('loader').hidden=false;</script><a class="skip-link" href="#home">Skip to content</a><header class="header">
@@ -193,7 +195,7 @@
     </div>
     <div class="project-grid" id="project-carousel" role="group" aria-label="Project carousel" tabindex="0">
       <!-- Arcade Hub Project -->
-      <article class="project-card">
+      <article class="project-card" data-project-slug="arcade-hub">
         <figure class="project-mockup project-mockup--laptop project-mockup--arcade"><div class="project-device"><div class="project-device-screen"><img src="assets/project-screen-arcade-library.webp" alt="Arcade Hub’s actual library with its recent games and featured game tiles" width="960" height="600" loading="lazy" decoding="async"></div></div><img class="project-mockup-mascot" src="assets/project-screen-arcade-kiko.svg" alt="Kiko, the Arcade Hub mascot" width="200" height="208" loading="lazy" decoding="async"></figure>
         <div class="project-body">
           <h3 class="project-title">Arcade Hub</h3>
@@ -203,28 +205,27 @@
             <div class="btn">
               <a href="https://github.com/Kenyang1/arcade-hub" target="_blank" rel="noopener noreferrer" aria-label="GitHub for Arcade Hub">GitHub</a>
             </div>
+            <button class="demo-trigger" type="button" aria-haspopup="dialog" aria-controls="arcade-hub-demo" data-watch-arcade><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Watch Demo</button>
           </div>
         </div>
       </article>
 
       <!-- AspireAI Project -->
-      <article class="project-card">
+      <article class="project-card" data-project-slug="aspire-ai">
         <figure class="project-mockup project-mockup--phone project-mockup--aspire"><div class="project-device"><div class="project-device-screen"><img src="assets/project-screen-aspire-dashboard.webp" alt="AspireAI’s mobile dashboard with the next interview practice task" width="390" height="840" loading="lazy" decoding="async"></div></div><img class="project-mockup-mascot" src="assets/project-screen-aspire-mascot.webp" alt="AspireAI’s cream and blue robot mascot" width="579" height="960" loading="lazy" decoding="async"></figure>
         <div class="project-body"><h3 class="project-title">AspireAI</h3>
         <p>Explore career paths with AI-generated suggestions.</p>
         <ul class="tech-stack" aria-label="Technologies"><li class="tech-tag">Next.js</li><li class="tech-tag">JavaScript</li></ul>
         <div class="btn-group">
           <div class="btn">
-            <a href="https://github.com/Kenyang1/aspireAI#product-showcase" target="_blank" rel="noopener noreferrer" aria-label="Product Showcase for AspireAI">Product Showcase</a>
-          </div>
-          <div class="btn">
             <a href="https://github.com/Kenyang1/aspireAI" target="_blank" rel="noopener noreferrer" aria-label="GitHub for AspireAI">GitHub</a>
           </div>
+            <button class="demo-trigger" type="button" aria-haspopup="dialog" aria-controls="aspire-ai-demo" data-watch-aspire><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Watch Demo</button>
         </div>
       </div></article>
 
       <!-- Meow Management Project -->
-      <article class="project-card">
+      <article class="project-card" data-project-slug="meow-management">
         <figure class="project-mockup project-mockup--phone project-mockup--meow"><div class="project-device"><div class="project-device-screen"><img src="assets/project-screen-meow.webp" alt="Meow Management’s public Today’s shift preview with stock count, logging, expenses and Ask Miso" width="342" height="253" loading="lazy" decoding="async"></div></div><img class="project-mockup-mascot" src="assets/project-screen-meow-mascot.webp" alt="Miso, the chef cat" width="712" height="900" loading="lazy" decoding="async"></figure>
         <div class="project-body"><h3 class="project-title">Meow Management</h3>
         <p>Track restaurant inventory, notes, and finances from one mobile dashboard.</p>
@@ -233,11 +234,12 @@
           <div class="btn">
             <a href="https://github.com/Kenyang1/resturant-management-app" target="_blank" rel="noopener noreferrer" aria-label="GitHub for Meow Management">GitHub</a>
           </div>
+            <button class="demo-trigger" type="button" aria-haspopup="dialog" aria-controls="meow-management-demo"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Watch Demo</button>
         </div>
       </div></article>
 
       <!-- BuzzUp: Campus Event Notifier Application Project -->
-      <article class="project-card">
+      <article class="project-card" data-project-slug="buzzup">
         <figure class="project-mockup project-mockup--phone project-mockup--buzzup"><div class="project-device"><div class="project-device-screen"><img src="assets/project-screen-buzzup.webp" alt="BuzzUp’s public sign-in screen" width="425" height="470" loading="lazy" decoding="async"></div></div><img class="project-mockup-mascot" src="assets/project-screen-buzzup-mascot.webp" alt="BuzzUp bee mascot" width="892" height="900" loading="lazy" decoding="async"></figure>
         <div class="project-body"><h3 class="project-title">BuzzUp</h3>
         <p>Find SNHU campus events, RSVP, and get reminders.</p>
@@ -246,11 +248,12 @@
           <div class="btn">
             <a href="https://github.com/3lenavan/Campus-event-notifier-app" target="_blank" rel="noopener noreferrer" aria-label="GitHub for BuzzUp">GitHub</a>
           </div>
+            <button class="demo-trigger" type="button" aria-haspopup="dialog" aria-controls="buzzup-demo"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Watch Demo</button>
         </div>
       </div></article>
 
       <!-- Guardian Project -->
-      <article class="project-card">
+      <article class="project-card" data-project-slug="guardian">
         <figure class="project-mockup project-mockup--phone project-mockup--guardian"><div class="project-device"><div class="project-device-screen"><img src="assets/project-screen-guardian.webp" alt="Guardian’s mobile budget overview with its demo balances and spending categories" width="390" height="844" loading="lazy" decoding="async"></div></div><img class="project-mockup-mascot" src="assets/project-screen-guardian-mascot.webp" alt="Aegis, Guardian’s green armored mascot" width="482" height="960" loading="lazy" decoding="async"></figure>
         <div class="project-body"><h3 class="project-title">Guardian</h3>
         <p>Plan monthly budgets with safe-to-spend estimates and read-only sharing.</p>
@@ -259,12 +262,21 @@
           <div class="btn">
             <a href="https://github.com/Kenyang1/guardian-app" target="_blank" rel="noopener noreferrer" aria-label="GitHub for Guardian">GitHub</a>
           </div>
+            <button class="demo-trigger" type="button" aria-haspopup="dialog" aria-controls="guardian-demo"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Watch Demo</button>
         </div>
       </div></article>
 
       <!-- PacMan Game Project -->
-      <article class="project-card">
-        <figure class="project-mockup project-mockup--desktop project-mockup--pacman"><div class="project-device"><div class="project-device-screen"><img src="assets/project-screen-pacman.webp" alt="The running Java Pac-Man game showing its maze, characters and score" width="608" height="672" loading="lazy" decoding="async"></div></div><img class="project-mockup-mascot" src="assets/project-screen-pacman-mascot.svg" alt="Pac-Man, the yellow arcade mascot" width="220" height="220" loading="lazy" decoding="async"></figure>
+      <article class="project-card" data-project-slug="pacman">
+        <figure class="project-mockup project-mockup--pacman project-mockup--pacman-cabinet">
+          <div class="pacman-cabinet">
+            <div class="pacman-cabinet-marquee" aria-hidden="true">PAC-MAN</div>
+            <div class="project-device-screen pacman-cabinet-display"><img src="assets/project-screen-pacman.webp" alt="The running Java Pac-Man game showing its maze, characters and score" width="608" height="672" loading="lazy" decoding="async"></div>
+            <div class="pacman-cabinet-deck" aria-hidden="true"><i></i><b></b><b></b></div>
+            <div class="pacman-cabinet-front" aria-hidden="true"><i></i></div>
+          </div>
+          <img class="project-mockup-mascot" src="assets/project-screen-pacman-cartoon-hero.webp" alt="Cartoon Pac-Man raises a red glove beside the arcade cabinet" width="820" height="820" loading="lazy" decoding="async">
+        </figure>
         <div class="project-body"><h3 class="project-title">PacMan Game</h3>
         <p>A Java recreation of Pac-Man.</p>
         <ul class="tech-stack" aria-label="Technologies"><li class="tech-tag">Java</li></ul>
@@ -272,10 +284,11 @@
           <div class="btn">
             <a href="https://github.com/Kenyang1/PacMan" target="_blank" rel="noopener noreferrer" aria-label="GitHub for PacMan Game">GitHub</a>
           </div>
+            <button class="demo-trigger" type="button" aria-haspopup="dialog" aria-controls="pacman-demo"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Watch Demo</button>
         </div>
       </div></article>
       <!-- WebFitness Project -->
-      <article class="project-card">
+      <article class="project-card" data-project-slug="webfitness">
         <figure class="project-mockup project-mockup--webfitness project-mockup--webfitness-dual">
           <div class="project-device webfitness-monitor">
             <div class="project-device-screen"><img src="webfitness-winforms-dashboard.webp" alt="The original WebFitness goals dashboard designed in C# WinForms" width="1033" height="650" loading="lazy" decoding="async"></div>
@@ -288,7 +301,8 @@
         <div class="project-body"><h3 class="project-title">WebFitness</h3>
           <p>WebFitness was my first class project using C#. I built the original in WinForms, then used what I’d learned since that class to redesign it as a mobile-friendly web app: WebFitness 2.0.</p>
           <ul class="tech-stack" aria-label="Technologies"><li class="tech-tag">C#</li><li class="tech-tag">.NET</li><li class="tech-tag">WinForms</li></ul>
-          <div class="btn-group"><div class="btn"><a href="https://github.com/Kenyang1/WebFitness" target="_blank" rel="noopener noreferrer" aria-label="GitHub for WebFitness">GitHub</a></div></div>
+          <div class="btn-group"><div class="btn"><a href="https://github.com/Kenyang1/WebFitness" target="_blank" rel="noopener noreferrer" aria-label="GitHub for WebFitness">GitHub</a></div>
+            <button class="demo-trigger" type="button" aria-haspopup="dialog" aria-controls="webfitness-demo" data-watch-webfitness><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Watch Demo</button></div>
         </div>
       </article>
     </div>
@@ -327,9 +341,10 @@
         <div class="photo-box">
           <div class="photo-gallery" role="group" aria-label="Kenyang’s photo cards">
         <div class="photo-deck" tabindex="0" role="group" aria-label="Swipeable photo stack" aria-describedby="photo-deck-help">
-          <figure class="photo-card" style="--card-width:90.00%" data-depth="0"><img draggable="false" src="assets/connect-gallery-photo-01.webp" width="1080" height="1440" alt="Two people pose in blue-lit virtual reality arcade seats" loading="lazy" decoding="async"></figure>
-          <figure class="photo-card" style="--card-width:100.00%" data-depth="1" aria-hidden="true"><img draggable="false" src="assets/connect-gallery-photo-02.webp" width="1440" height="960" alt="Front-row attendees pose at the Stacked Up Summit" loading="lazy" decoding="async"></figure>
-          <figure class="photo-card" style="--card-width:90.00%" data-depth="2" aria-hidden="true"><img draggable="false" src="assets/connect-gallery-photo-03.webp" width="1080" height="1440" alt="Four people in suits pose in front of a LinkedIn backdrop" loading="lazy" decoding="async"></figure>
+          <figure class="photo-card" style="--card-width:100.00%" data-depth="0"><img draggable="false" src="assets/connect-gallery-mascot-family.webp" width="1440" height="960" alt="Chibi Kenyang sits cross-legged with seven project mascots; Pac-Man leans in with his red gloves lowered" loading="lazy" decoding="async"></figure>
+          <figure class="photo-card" style="--card-width:90.00%" data-depth="1" aria-hidden="true"><img draggable="false" src="assets/connect-gallery-photo-01.webp" width="1080" height="1440" alt="Two people pose in blue-lit virtual reality arcade seats" loading="lazy" decoding="async"></figure>
+          <figure class="photo-card" style="--card-width:100.00%" data-depth="2" aria-hidden="true"><img draggable="false" src="assets/connect-gallery-photo-02.webp" width="1440" height="960" alt="Front-row attendees pose at the Stacked Up Summit" loading="lazy" decoding="async"></figure>
+          <figure class="photo-card" style="--card-width:90.00%" hidden aria-hidden="true"><img draggable="false" src="assets/connect-gallery-photo-03.webp" width="1080" height="1440" alt="Four people in suits pose in front of a LinkedIn backdrop" loading="lazy" decoding="async"></figure>
           <figure class="photo-card" style="--card-width:90.00%" hidden aria-hidden="true"><img draggable="false" src="assets/connect-gallery-photo-04.webp" width="1080" height="1440" alt="Two people pose together in a bright cafeteria" loading="lazy" decoding="async"></figure>
           <figure class="photo-card" style="--card-width:100.00%" hidden aria-hidden="true"><img draggable="false" src="assets/connect-gallery-photo-05.webp" width="1440" height="960" alt="Fidelity Careers photo booth collage" loading="lazy" decoding="async"></figure>
           <figure class="photo-card" style="--card-width:100.00%" hidden aria-hidden="true"><img draggable="false" src="assets/connect-gallery-photo-06.webp" width="1298" height="1440" alt="Two people pose together indoors" loading="lazy" decoding="async"></figure>
@@ -342,7 +357,7 @@
           <figure class="photo-card" style="--card-width:100.00%" hidden aria-hidden="true"><img draggable="false" src="assets/connect-gallery-photo-13.webp" width="1440" height="1080" alt="A group poses with a robot in the center" loading="lazy" decoding="async"></figure>
         </div>
         <p class="social-sr" id="photo-deck-help">Swipe or drag the front card to the back. With the stack focused, use either arrow key.</p>
-        <span class="social-sr" role="status" aria-live="polite">Photo 1 of 13</span>
+        <span class="social-sr" role="status" aria-live="polite">Photo 1 of 14</span>
       </div>
         </div>
       </article>
@@ -373,5 +388,76 @@
   <button id="back-to-top" class="back-to-top" aria-label="Back to top">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
+
+<dialog id="arcade-hub-demo" class="demo-dialog" aria-labelledby="arcade-demo-title">
+  <div class="demo-shell">
+    <div class="demo-header">
+      <div><h2 id="arcade-demo-title">Arcade Hub with Kiko</h2><p>Project demo · 2 min 27 sec</p></div>
+      <button class="demo-close" type="button" aria-label="Close demo" autofocus>×</button>
+    </div>
+    <video controls playsinline preload="none" poster="assets/portfolio-demo-arcade-hub-poster.webp" data-video-src="assets/portfolio-demo-arcade-hub.mp4" aria-label="Arcade Hub with Kiko project demo">Your browser does not support embedded video.</video>
+    <p class="demo-fallback" role="status" hidden>The video couldn’t load. <a href="assets/portfolio-demo-arcade-hub.mp4">Open the video directly</a>.</p>
+  </div>
+</dialog>
+<dialog id="aspire-ai-demo" class="demo-dialog" aria-labelledby="aspire-ai-demo-title">
+  <div class="demo-shell">
+    <div class="demo-header">
+      <div><h2 id="aspire-ai-demo-title">AspireAI</h2><p>Project demo · 40 seconds</p></div>
+      <button class="demo-close" type="button" aria-label="Close demo" autofocus>×</button>
+    </div>
+    <video controls playsinline preload="none" poster="assets/portfolio-demo-aspire-ai-connected-arms-poster.webp" data-video-src="assets/portfolio-demo-aspire-ai-connected-arms.mp4" aria-label="AspireAI project demo">Your browser does not support embedded video.</video>
+    <p class="demo-fallback" role="status" hidden>The video couldn’t load. <a href="assets/portfolio-demo-aspire-ai-connected-arms.mp4">Open the video directly</a>.</p>
+  </div>
+</dialog>
+<dialog id="meow-management-demo" class="demo-dialog" aria-labelledby="meow-management-demo-title">
+  <div class="demo-shell">
+    <div class="demo-header">
+      <div><h2 id="meow-management-demo-title">Meow Management</h2><p>Project demo · 37 seconds</p></div>
+      <button class="demo-close" type="button" aria-label="Close demo" autofocus>×</button>
+    </div>
+    <video controls playsinline preload="none" poster="assets/portfolio-demo-meow-management-poster.webp" data-video-src="assets/portfolio-demo-meow-management.mp4" aria-label="Meow Management project demo">Your browser does not support embedded video.</video>
+    <p class="demo-fallback" role="status" hidden>The video couldn’t load. <a href="assets/portfolio-demo-meow-management.mp4">Open the video directly</a>.</p>
+  </div>
+</dialog>
+<dialog id="buzzup-demo" class="demo-dialog" aria-labelledby="buzzup-demo-title">
+  <div class="demo-shell">
+    <div class="demo-header">
+      <div><h2 id="buzzup-demo-title">BuzzUp</h2><p>Project demo · 40 seconds</p></div>
+      <button class="demo-close" type="button" aria-label="Close demo" autofocus>×</button>
+    </div>
+    <video controls playsinline preload="none" poster="assets/portfolio-demo-buzzup-poster.webp" data-video-src="assets/portfolio-demo-buzzup.mp4" aria-label="BuzzUp project demo">Your browser does not support embedded video.</video>
+    <p class="demo-fallback" role="status" hidden>The video couldn’t load. <a href="assets/portfolio-demo-buzzup.mp4">Open the video directly</a>.</p>
+  </div>
+</dialog>
+<dialog id="guardian-demo" class="demo-dialog" aria-labelledby="guardian-demo-title">
+  <div class="demo-shell">
+    <div class="demo-header">
+      <div><h2 id="guardian-demo-title">Guardian</h2><p>Project demo · 43 seconds</p></div>
+      <button class="demo-close" type="button" aria-label="Close demo" autofocus>×</button>
+    </div>
+    <video controls playsinline preload="none" poster="assets/portfolio-demo-guardian-poster.webp" data-video-src="assets/portfolio-demo-guardian.mp4" aria-label="Guardian project demo">Your browser does not support embedded video.</video>
+    <p class="demo-fallback" role="status" hidden>The video couldn’t load. <a href="assets/portfolio-demo-guardian.mp4">Open the video directly</a>.</p>
+  </div>
+</dialog>
+<dialog id="pacman-demo" class="demo-dialog" aria-labelledby="pacman-demo-title">
+  <div class="demo-shell">
+    <div class="demo-header">
+      <div><h2 id="pacman-demo-title">Pac-Man</h2><p>Project demo · 40 seconds</p></div>
+      <button class="demo-close" type="button" aria-label="Close demo" autofocus>×</button>
+    </div>
+    <video controls playsinline preload="none" poster="assets/portfolio-demo-pacman-crystal-free-poster.webp" data-video-src="assets/portfolio-demo-pacman-crystal-free.mp4" aria-label="Pac-Man project demo">Your browser does not support embedded video.</video>
+    <p class="demo-fallback" role="status" hidden>The video couldn’t load. <a href="assets/portfolio-demo-pacman-crystal-free.mp4">Open the video directly</a>.</p>
+  </div>
+</dialog>
+<dialog id="webfitness-demo" class="demo-dialog" aria-labelledby="webfitness-demo-title">
+  <div class="demo-shell">
+    <div class="demo-header">
+      <div><h2 id="webfitness-demo-title">WebFitness 2.0</h2><p>Project demo · 40 seconds</p></div>
+      <button class="demo-close" type="button" aria-label="Close demo" autofocus>×</button>
+    </div>
+    <video controls playsinline preload="none" poster="assets/portfolio-demo-webfitness-poster.webp" data-video-src="assets/portfolio-demo-webfitness.mp4?v=dumbbell3" aria-label="WebFitness 2.0 project demo">Your browser does not support embedded video.</video>
+    <p class="demo-fallback" role="status" hidden>The video couldn’t load. <a href="assets/portfolio-demo-webfitness.mp4?v=dumbbell3">Open the video directly</a>.</p>
+  </div>
+</dialog>
   </body>
 </html>

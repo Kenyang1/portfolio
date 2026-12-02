@@ -50,7 +50,6 @@
 .project-mockup--webfitness{--cover-light:#dcebb9;--cover-dark:#80985a;--cover-glow:#f2f9d6;--screen:#222722}
 .project-mockup--webfitness .project-device{width:83%;height:52%;transform:translate(-2%,-17%)}
 .project-grid .project-mockup--webfitness img.project-mockup-mascot{width:36%;height:32%;right:4%;bottom:7%}
-
 /* Two real screens and a freestanding mascot, in the original WebFitness colors. */
 .project-mockup--webfitness-dual .project-device{position:absolute;transform:none}
 .project-mockup--webfitness-dual .webfitness-monitor{
@@ -64,3 +63,39 @@
 .project-mockup--webfitness-dual .webfitness-phone{right:6%;top:19%;width:25%;height:56%;padding:.9cqw;border-radius:4.5cqw;--screen:#0e1512}
 .webfitness-phone .project-device-screen{border-radius:3.4cqw}
 .project-grid .project-mockup--webfitness-dual img.project-mockup-mascot{width:30%;height:25%;right:42%;bottom:3%;z-index:1;pointer-events:none}
+
+/* Pac-Man upright arcade cabinet */
+.project-grid .project-mockup--pacman-cabinet{
+ --cover-light:#b1b3eb;--cover-dark:#4b437f;--cover-glow:#d9d6ff;--screen:#050511;
+}
+.pacman-cabinet{
+ position:absolute;top:8%;left:12%;width:49%;height:84%;padding:2.3cqw;
+ box-sizing:border-box;display:grid;grid-template-rows:12% 55% 12% 1fr;gap:1.1cqw;
+ background:linear-gradient(115deg,#37315a,#15122d 49%,#24203b);
+ border:0.65cqw solid #241a40;border-radius:3.2cqw 3.2cqw 1.6cqw 1.6cqw;
+ box-shadow:1.8cqw 0 #302a50,2.3cqw 0 #26213e,0 3.1cqw 4cqw #221b5455,inset 0 0 0 .28cqw #7863aa;
+}
+.pacman-cabinet-marquee{
+ display:grid;place-items:center;border-radius:1.2cqw;
+ color:#2c1b37;background:linear-gradient(175deg,#ffeb9b,#f7b940);
+ font-family:ui-rounded,system-ui,sans-serif;font-size:5.4cqw;font-weight:950;
+ letter-spacing:.18cqw;line-height:1;white-space:nowrap;box-shadow:0 0 2cqw #eb9d426b;
+}
+.pacman-cabinet-display{border-radius:1.65cqw;outline:.45cqw solid #564878;}
+.pacman-cabinet-deck{
+ display:flex;align-items:center;gap:2.3cqw;padding:0 3cqw;
+ background:linear-gradient(#534578,#2d234a);border-radius:.8cqw .8cqw 1.6cqw 1.6cqw;
+ border-bottom:.7cqw solid #120e25;
+}
+.pacman-cabinet-deck i{
+ width:3.3cqw;height:3.3cqw;border-radius:50%;margin-right:auto;box-shadow:0 .9cqw 0 #14122d,0 1.65cqw 0 .68cqw #272041;
+ background:radial-gradient(circle at 38% 28%,#fff0b7,#ffd34c 39%,#aa6029 90%);
+}
+.pacman-cabinet-deck b{width:2.5cqw;height:2.5cqw;background:#ef6f63;border-radius:50%;box-shadow:0 .7cqw #291a3d}
+.pacman-cabinet-deck b:last-child{background:#82c7ff}
+.pacman-cabinet-front{display:grid;place-items:center;background:linear-gradient(115deg,#30264d,#18142d);border-radius:.8cqw;border-bottom:.55cqw solid #f0b94b}
+.pacman-cabinet-front i{width:3.6cqw;height:2.8cqw;border-radius:.4cqw;background:#0d0a1d;box-shadow:0 0 0 .2cqw #7c6a99,inset 0 .55cqw #2d253f}
+.project-grid .project-mockup--pacman-cabinet img.project-mockup-mascot{
+ width:36%;height:56%;right:3.5%;bottom:8%;object-position:bottom center;
+ filter:drop-shadow(0 1.6cqw 1.1cqw #1c123d88);pointer-events:none;
+}
