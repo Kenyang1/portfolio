@@ -77,3 +77,4 @@
 @media (prefers-reduced-motion:no-preference){
   .can-reveal .connect-section [data-reveal].is-out:not(:focus-within){opacity:.74}
 }
+
