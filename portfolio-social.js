@@ -128,3 +128,94 @@
   syncMotion();
   reduced.addEventListener('change', syncMotion);
 })();
+
+(() => {
+  'use strict';
+  const graph = document.querySelector('[data-live-contributions]');
+  if (!graph) return;
+  const total = graph.querySelector('.github-total strong');
+  const months = graph.querySelector('.github-months');
+  const svg = graph.querySelector('svg');
+  const status = graph.querySelector('.github-snapshot');
+  const ns = 'http://www.w3.org/2000/svg';
+  const monthShort = new Intl.DateTimeFormat('en-US',{month:'short',timeZone:'UTC'});
+  const monthLong = new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
+  const dateFull = new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'});
+  const DAY = 86_400_000;
+  const REFRESH = 60 * 60 * 1000;
+  const source = 'https://github-contributions-api.jogruber.de/v4/Kenyang1?y=last';
+  let pending = false;
+  let lastAttempt = 0;
+
+  function render(payload) {
+    const rows = payload?.contributions;
+    const count = payload?.total?.lastYear;
+    if (!Array.isArray(rows) || rows.length < 360 || rows.length > 380 || !Number.isSafeInteger(count) || count < 0) throw new Error('Invalid calendar');
+    const data = rows.map(({date,count:daily,level}) => {
+      if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isSafeInteger(daily) || daily < 0 || !Number.isInteger(level) || level < 0 || level > 4) throw new Error('Invalid day');
+      const day = new Date(date + 'T00:00:00Z');
+      if (!Number.isFinite(+day) || day.toISOString().slice(0,10) !== date) throw new Error('Invalid date');
+      return { day, daily, level };
+    }).sort((a,b) => a.day - b.day);
+    if (data.some((item,i) => i > 0 && item.day - data[i-1].day !== DAY)) throw new Error('Noncontiguous days');
+    const start = data[0].day;
+    const end = data.at(-1).day;
+    if (Math.abs(Date.now() - end.getTime()) > 4 * DAY) throw new Error('Outdated calendar');
+    const startOffset = start.getUTCDay();
+    const width = Math.ceil((data.length + startOffset)/7) * 12 - 2;
+    const dots = document.createDocumentFragment();
+    const labels = document.createDocumentFragment();
+    const group = new Map();
+    for (const [i,{day,daily,level}] of data.entries()) {
+      const dayIndex = i + startOffset;
+      const x = 12 * Math.floor(dayIndex / 7);
+      const cell = document.createElementNS(ns,'rect');
+      for (const [k,v] of Object.entries({x,y:12*(dayIndex%7),width:9,height:9,rx:2,class:'heat-'+level})) cell.setAttribute(k,v);
+      const description = document.createElementNS(ns,'title');
+      description.textContent = dateFull.format(day) + ': ' + daily + (daily === 1 ? ' contribution' : ' contributions');
+      cell.append(description);
+      dots.append(cell);
+      const key = day.toISOString().slice(0,7);
+      if (!group.has(key)) group.set(key,{day,x,i,total:0});
+      group.get(key).total += daily;
+    }
+    for (const {day,x,i,total:monthCount} of group.values()) {
+      if (i === 0 && day.getUTCDate() > 7 || x > width - 22) continue;
+      const label = document.createElement('span');
+      label.textContent = monthShort.format(day);
+      label.title = monthLong.format(day) + ': ' + monthCount + (monthCount === 1 ? ' contribution' : ' contributions');
+      label.style.setProperty('--month-x',((x/width)*100).toFixed(3)+'%');
+      labels.append(label);
+    }
+    svg.replaceChildren(dots);
+    svg.setAttribute('viewBox','0 0 '+width+' 82');
+    svg.setAttribute('aria-label','GitHub activity from '+dateFull.format(start)+' through '+dateFull.format(end));
+    months.replaceChildren(labels);
+    total.textContent = new Intl.NumberFormat('en-US').format(count) + (count === 1 ? ' contribution' : ' contributions');
+    status.textContent = 'Saved through ' + dateFull.format(end);
+    status.hidden = true;
+    graph.dataset.calendarState = 'live';
+  }
+
+  async function refresh() {
+    if (pending || (lastAttempt && Date.now() - lastAttempt < REFRESH)) return;
+    pending = true;
+    lastAttempt = Date.now();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(),8000);
+    try {
+      const response = await fetch(source,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
+      if (!response.ok) throw new Error('Calendar unavailable');
+      render(await response.json());
+    } catch {
+      graph.dataset.calendarState = 'snapshot';
+      status.hidden = false;
+    } finally {
+      clearTimeout(timeout);
+      pending = false;
+    }
+  }
+  void refresh();
+  setInterval(() => { if (!document.hidden) void refresh(); }, REFRESH);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });
+})();
