@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111b21"><title>Robot Playground · Kenyang Lual</title><link rel="stylesheet" href="assets/robot-playground-style.css?v=responsive2"><script>if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("embedded");</script><style>@media(min-width:950px){.modes{grid-template-columns:repeat(5,minmax(0,1fr))}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111b21"><title>Robot Playground · Kenyang Lual</title><link rel="stylesheet" href="assets/robot-playground-style.css?v=responsive2"><script>if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("embedded");</script><style>@media(min-width:950px){.modes{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(min-width:811px) and (max-width:949px){.modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 
@@ -7,17 +7,19 @@
 .car-track img{position:absolute;bottom:0;left:calc(var(--travel, 0%) * .61);width:clamp(126px,39%,270px);height:auto;filter:drop-shadow(0 6px 7px #060f18a0)}
 #car-poster p{color:#ade7ed;font:700 .68rem ui-monospace,monospace;letter-spacing:.1em;margin:.5rem auto 0}
 #car-view{position:absolute;right:12px;bottom:13px;z-index:3;min-height:38px;border:1px solid #88b7c1;border-radius:8px;background:#162833;color:#e6f7f7;padding:.42rem .66rem;cursor:pointer}
+.notes a{color:var(--mint)}
 .stage:has(#car-view:not([hidden])) .drag-hint,.car-flat .drag-hint,.car-flat .viewkeys,.car-flat canvas{visibility:hidden}
 </style></head><body>
 <main>
 <header class="top"><a href="/?project=robot-playground#projects" class="home" aria-label="Robot Playground home"><span class="brand">R<span>.</span></span><span>ROBOT PLAYGROUND</span></a><span class="status"><i></i>SIMULATION ONLY</span></header>
-<section class="intro"><p class="kicker">ROBOTICS / LAB PORTFOLIO</p><h1>From code <span>to motion.</span></h1><p>Explore the machines I worked with in class. Replay the linear Delta, three ABB labs, or an Arduino robot car.</p></section>
+<section class="intro"><p class="kicker">ROBOTICS / LAB PORTFOLIO</p><h1>From code <span>to motion.</span></h1><p>Explore the machines I worked with in class. Replay the linear Delta, three ABB labs, an Arduino robot car, or my alien communicator.</p></section>
 <div role="group" aria-label="Choose a lab replay" class="modes">
 <button class="mode" id="delta" aria-pressed="true"><small>01</small><span><strong>Linear Delta</strong><em>Circle drawing</em></span><b aria-hidden="true">↗</b></button>
 <button class="mode" id="abb" aria-pressed="false"><small>02</small><span><strong>ABB arm</strong><em>Palletizing</em></span><b aria-hidden="true">↗</b></button>
 <button class="mode" id="coin" aria-pressed="false"><small>03</small><span><strong>ABB arm</strong><em>Coin sorting</em></span><b aria-hidden="true">↗</b></button>
 <button class="mode" id="scrabble" aria-pressed="false"><small>04</small><span><strong>ABB arm</strong><em>Scrabble tiles</em></span><b aria-hidden="true">↗</b></button>
 <button class="mode" id="car" aria-pressed="false"><small>05</small><span><strong>Arduino Robot Car</strong><em>Sensor-guided driving</em></span></button>
+<button class="mode" id="alien" aria-pressed="false"><small>06</small><span><strong>Alien Communicator</strong><em>Faces, lights and a wave</em></span></button>
 </div>
 <section class="workbench" aria-label="Interactive robot viewer">
 <div class="stage" id="stage">
@@ -33,7 +35,7 @@
 <span id="clock">0:00 / 0:00</span><label class="sr" for="scrub">Replay position</label><input type="range" id="scrub" min="0" max="1000" value="0" step="1"><label class="sr" for="speed">Playback speed</label><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
 </div>
 </section>
-<section class="notes"><article><span>01 / SOURCE</span><h3>Three sliders. One circle.</h3><p>The Delta example uses a circular toolpath and a three-carriage inverse-kinematics solve. The line is drawn from the replayed tool positions.</p></article><article><span>02 / SOURCE</span><h3>Pick, move, release.</h3><p>The ABB replays follow the pallet, coin and tile workflows. The joint motion and transitions are illustrative, not controller-accurate.</p></article></section>
+<section class="notes"><article><span>01 / SOURCE</span><h3>Three sliders. One circle.</h3><p>The Delta example uses a circular toolpath and a three-carriage inverse-kinematics solve. The line is drawn from the replayed tool positions.</p></article><article><span>02 / SOURCE</span><h3>Pick, move, release.</h3><p>The ABB replays follow the pallet, coin and tile workflows. The joint motion and transitions are illustrative, not controller-accurate.</p></article><article style="grid-column:1/-1"><span>03 / SOURCE</span><h3>Say hello without words.</h3><p>My EG-110 alien communicator runs one Arduino sketch: an ultrasonic sensor picks the red, yellow or green light, three buttons put a face or an arrow on an 8×8 LED matrix, and a servo waves a hand. <a href="https://github.com/Kenyang1/Arduino-Alien-Communication-Device/blob/main/AlienCommunicator.ino" target="_blank" rel="noopener noreferrer">Read the sketch on GitHub</a></p></article></section>
 <footer><span>KENYANG LUAL / INDUSTRIAL ROBOTICS</span><span>Educational visualization · no hardware connection</span></footer>
 </main><script>
 (function(){
@@ -57,6 +59,71 @@ const setup = [
  [10,.55,'STOP',24,'With no accepted barcode, the sketch eventually halts. The timeout is shortened in this replay.']
 ].map(([t,z,phase,range,detail])=>({t,z,phase,range,detail}));
 export const carFrames=setup;
+// Alien communicator: sample inputs replayed through the EG-110 sketch's rules. No hardware APIs.
+const alienSetup = [
+ [0,250,null,'IDLE','No one is close. The sensor reads over 200 cm, so the green LED is on.'],
+ [1.2,250,null,'APPROACH','A visitor walks toward the device. The sensor pings every 300 ms.'],
+ [2.6,150,null,'NEAR','Between 100 and 200 cm the sketch switches to the yellow LED.'],
+ [3.6,150,null,'APPROACH','The visitor keeps coming closer.'],
+ [4.6,70,null,'CLOSE','Inside 100 cm the red LED turns on.'],
+ [5.6,70,'smile','HAPPY','Button 1 puts a smiley face on the 8×8 matrix and waves the hand between 100° and 140°.'],
+ [8.6,70,'sad','SAD','Button 2 swaps the matrix to the sad face.'],
+ [10.4,70,'arrow','ARROW','Button 3 shows the arrow.'],
+ [12.2,70,'arrow','LEAVE','The visitor walks away. The last pattern stays on the matrix.'],
+ [14.4,240,'arrow','IDLE','Past 200 cm the green LED is back on.'],
+ [15.6,240,'arrow','IDLE','Past 200 cm the green LED is back on.']
+].map(([t,distance,face,phase,detail])=>({t,distance,face,phase,detail}));
+const alienFaces={smile:[0x3C,0x42,0xA5,0x81,0xA5,0x99,0x42,0x3C],sad:[0x3C,0x42,0xA5,0x81,0x99,0xA5,0x42,0x3C],arrow:[0x08,0x1C,0xFE,0xFF,0xFF,0xFE,0x1C,0x08]};
+const alienLed=d=>d<100?'RED':d<=200?'YELLOW':'GREEN';
+const alienWave=q=>q.phase==='HAPPY'?100+40*(.5-.5*Math.cos((q.t-5.6)*Math.PI*2/1.5)):100;
+function alienModel(T){
+ const g=new T.Group(),mats=[];
+ const M2=(color,o={})=>{const x=new T.MeshStandardMaterial({color,roughness:.5,metalness:.05,...o});mats.push(x);return x;};
+ const geos=[];const G=x=>{geos.push(x);return x;};
+ function add(p,geo,mat,x,y,z){const o=new T.Mesh(geo,mat);o.position.set(x,y,z);p.add(o);return o;}
+ const bx=(p,mat,w,h,d,x,y,z)=>add(p,G(new T.BoxGeometry(w,h,d)),mat,x,y,z);
+ const desk=M2(0x9a7048,{roughness:.8}),shell=M2(0x4a3a8c),lid=M2(0x6b58b8),trim=M2(0x2a2150),steel=M2(0xb9ccd2,{metalness:.5,roughness:.3});
+ bx(g,desk,3.2,.16,2.2,0,-.08,0);
+ bx(g,shell,1.9,.86,1.3,0,.43,0);
+ bx(g,lid,1.98,.08,1.38,0,.9,0);
+ bx(g,trim,.86,.86,.03,-.42,.45,.666);
+ // 8x8 matrix on the front
+ const dotOff=M2(0x341616,{emissive:0x000000}),dotOn=M2(0xff4a3a,{emissive:0xff2a1a,emissiveIntensity:1.4});
+ const dotGeo=G(new T.BoxGeometry(.072,.072,.02)),dots=[];
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){const o=new T.Mesh(dotGeo,dotOff);o.position.set(-.42+(c-3.5)*.092,.45+(3.5-r)*.092,.685);g.add(o);dots.push(o);}
+ // ultrasonic sensor
+ bx(g,M2(0x1d5f9c),.6,.22,.04,.48,.66,.666);
+ for(const x of [.34,.62]){const e=add(g,G(new T.CylinderGeometry(.085,.085,.09,20)),steel,x,.66,.71);e.rotation.x=Math.PI/2;}
+ // three distance LEDs
+ const ledColors={RED:0xff3b30,YELLOW:0xffc928,GREEN:0x45e08a},leds={};
+ Object.entries(ledColors).forEach(([k,c],i)=>{const mat=M2(c,{emissive:c,emissiveIntensity:0,transparent:true,opacity:.95});leds[k]=mat;add(g,G(new T.SphereGeometry(.06,16,10)),mat,.33+i*.15,.3,.69);});
+ // buttons on the lid: happy, sad, arrow
+ const buttonMats=[M2(0xffd34d),M2(0x4f9cff),M2(0xf2f2f2)],buttons=[];
+ buttonMats.forEach((mat,i)=>{const b=add(g,G(new T.CylinderGeometry(.12,.12,.08,24)),mat,-.55+i*.42,.98,.32);buttons.push(b);});
+ // servo and waving hand on the right side
+ bx(g,M2(0x2b78d4),.16,.3,.34,1.03,.7,0);
+ const arm=new T.Group();arm.position.set(1.12,.82,0);g.add(arm);
+ const skin=M2(0x8fe3a8);
+ bx(arm,steel,.05,.7,.05,0,.35,0);
+ bx(arm,skin,.07,.32,.36,0,.84,0);
+ for(let k=0;k<3;k++)bx(arm,skin,.06,.2,.07,0,1.08,-.12+k*.12);
+ const thumb=bx(arm,skin,.06,.16,.07,0,.85,.24);thumb.rotation.x=-.7;
+ // a sample visitor
+ const visitor=new T.Group();g.add(visitor);
+ const coat=M2(0xd9c7a3),head=M2(0xf0d2b0);
+ add(visitor,G(new T.CylinderGeometry(.2,.24,.95,18)),coat,0,.26,0);
+ add(visitor,G(new T.SphereGeometry(.17,18,12)),head,0,.92,0);
+ const ring=new T.Mesh(G(new T.TorusGeometry(.32,.012,6,32)),M2(0x8bf2c9,{emissive:0x5ae0b0,emissiveIntensity:.6}));ring.rotation.x=-Math.PI/2;ring.position.y=-.2;visitor.add(ring);
+ return {g,target:new T.Vector3(.1,.55,1.25),radius:7.6,set(q){
+  visitor.position.set(.15,-.01,.66+.3+q.distance*.012);
+  const on=alienLed(q.distance);for(const k in leds)leds[k].emissiveIntensity=k===on?1.8:0;
+  const rows=q.face?alienFaces[q.face]:null;
+  dots.forEach((o,i)=>{const r=i>>3,c=i&7;o.material=rows&&((rows[r]>>(7-c))&1)?dotOn:dotOff;});
+  arm.rotation.x=-(alienWave(q)-120)*Math.PI/180*1.3;
+  const pressed={HAPPY:0,SAD:1,ARROW:2}[q.phase];
+  buttons.forEach((b,i)=>{b.position.y=i===pressed&&((q.t*2)%1)<.5?.95:.98;});
+ },dispose(){mats.forEach(x=>x.dispose());geos.forEach(x=>x.dispose());}};
+}
 export function carModel(T) {
  const g=new T.Group(),car=new T.Group(),sweep=new T.Group(); g.add(car);car.add(sweep);
  const material=c=>new T.MeshStandardMaterial({color:c,roughness:.55});
@@ -128,12 +195,13 @@ const poster=$('car-poster'), carView=$('car-view');
 function showMode(){const car=active==='car',show=car&&(car2d||!renderer||!model||contextLost);poster.hidden=!show;carView.hidden=!car||!renderer||!model||contextLost;carView.textContent=show?'Try 3D':'Switch to 2D';$('fallback').hidden=car||!!model;stage.classList.toggle('car-flat',show);}
 carView.addEventListener('click',()=>{car2d=!car2d;showMode();needsDraw=true;});
 const parsedPhase=s=>String(s||'Ready').replace(/[_-]/g,' ').replace(/^./,x=>x.toUpperCase());
-const modes=['delta','abb','coin','scrabble','car'];
+const modes=['delta','abb','coin','scrabble','car','alien'];
 const meta={
  car:{title:'Arduino Robot Car',summary:'An Arduino Mega sketch combines Bluetooth commands, a Pixy2 camera, range sensing, wheel encoders and an OLED readout.',method:'Photo-inspired model and sample readings, not hardware telemetry. This replay illustrates the controller logic, not a hardware test.',metrics:['SAMPLE RANGE','CONTROLLER MODE']},
  delta:{title:'Linear Delta',summary:'Three vertical carriages move paired linkages so the platform traces a circle.',method:'Circle and carriage positions derived from the Arduino sketch. Frame and pen are illustrative.',metrics:['TOOL X','TOOL Y']},
  abb:{title:'ABB arm',summary:'A suction tool moves four parts from the camera area to two columns with two layers.',method:'Pick sequence and taught slots come from the RAPID exercise. Pickup coordinates are examples and joint poses are illustrative.',metrics:['PARTS PLACED','TOOL YAW']},
  coin:{title:'ABB coin sorting',summary:'The suction cup picks sample coins and drops them in denomination-specific bins.',method:'This replay illustrates the lab’s camera-based classification. Coin detections are examples; joint poses are not controller telemetry.',metrics:['COINS SORTED','CURRENT COIN']},
+ alien:{title:'Alien Communicator',summary:'My EG-110 Arduino Mega project. An ultrasonic sensor picks a red, yellow or green LED by distance, three buttons put faces on an 8×8 LED matrix, and a servo waves a hand.',method:'Distances and button presses are sample inputs. The LED thresholds, matrix patterns and 100° to 140° hand range come from the sketch. The wave is sped up and the case is modeled from my CAD drawing.',metrics:['SAMPLE DISTANCE','LIT LED']},
  scrabble:{title:'ABB Scrabble tiles',summary:'The suction cup lifts letter tiles and places them in the layout from the class exercise.',method:'The layout follows the exercise data. Tile spread, robot body and interpolated joint poses are illustrative.',metrics:['TILES PLACED','CURRENT TILE']},
 
 };
@@ -145,6 +213,7 @@ function sample(t){
  const mix=(a,b)=>a+(b-a)*p;
  const blend=(x,y)=>x.map((q,i)=>mix(q,y[i]));
  const step=p>=.999999?b:a;
+ if(active==='alien')return {...step,t,distance:mix(a.distance,b.distance)};
  if(active==='car')return {...step,t,z:mix(a.z,b.z),range:step.phase==='DRIVE' ? mix(a.range??60,b.range??60) : step.range};
  if(active==='delta')return {...step,platform:blend(a.platform,b.platform),carriages:a.carriages.map((r,i)=>blend(r,b.carriages[i])),index:p>=.999999?high:low};
  return {...step,t,tcp:blend(a.tcp,b.tcp),yaw:mix(a.yaw||0,b.yaw||0)};
@@ -347,6 +416,8 @@ function drive(){
   text('phase-extra','Tool Z: '+q.platform[2].toFixed(1)+' mm · 3 carriages');
  }else if(active==='car'){
   text('metric1',q.range===null?'–':Math.round(q.range)+' cm');text('metric2',q.phase);text('phase-extra',q.detail);
+ }else if(active==='alien'){
+  text('metric1',Math.round(q.distance)+' cm');text('metric2',alienLed(q.distance));text('phase-extra',q.detail);
  }else{
   text('metric1',q.placed+' / '+spec.pickSites.length);
   const name=spec.partNames?.[q.part];
@@ -359,14 +430,14 @@ function setPlaying(flag){playing=flag;lastTime=undefined;text('toggle-text',fla
 function activate(name){
  active=name;for(const n of modes)$(n).setAttribute('aria-pressed',String(n===name));
  const d=meta[name];
- text('mode-label',({delta:'01 / DELTA',abb:'02 / ABB PALLET',coin:'03 / ABB COINS',scrabble:'04 / ABB TILES',car:'05 / ARDUINO CAR'})[name]);text('robot-title',d.title);text('robot-summary',d.summary);
+ text('mode-label',({delta:'01 / DELTA',abb:'02 / ABB PALLET',coin:'03 / ABB COINS',scrabble:'04 / ABB TILES',car:'05 / ARDUINO CAR',alien:'06 / ALIEN COMM'})[name]);text('robot-title',d.title);text('robot-summary',d.summary);
  text('method',d.method);text('metric1-name',d.metrics[0]);text('metric2-name',d.metrics[1]);
  if(model){scene.remove(model.g);model.dispose?.();model.g.traverse(o=>{ if(o.geometry&&![boxGeo,tubeGeo,ballGeo].includes(o.geometry))o.geometry.dispose(); });}
- spec=motion[name+'Spec'];frames=name==='car'?carFrames:(motion[name+'Frames']||[]); duration=frames.at(-1)?.t||0;cursor=0;
+ spec=motion[name+'Spec'];frames=name==='car'?carFrames:name==='alien'?alienSetup:(motion[name+'Frames']||[]); duration=frames.at(-1)?.t||0;cursor=0;
  model=null;
- if(renderer&&frames.length){try{model=name==='delta'?getDelta(spec,frames):name==='car'?carModel(T):getAbb(spec,frames);if(name==='car')scene.add(model.g);}catch(e){console.error(e);}}
+ if(renderer&&frames.length){try{model=name==='delta'?getDelta(spec,frames):name==='car'?carModel(T):name==='alien'?alienModel(T):getAbb(spec,frames);if(name==='car'||name==='alien')scene.add(model.g);}catch(e){console.error(e);}}
  if(!model){$('fallback').hidden=false;$('fallback').innerHTML=frames.length ? '<strong>3D graphics aren’t available here.</strong><p>You can still scrub through the replay and read each step.</p>' : '<strong>Replay data couldn’t load.</strong><p>Reload the page to try again.</p>';}else $('fallback').hidden=true;
- angle=name==='car'?1.12:name==='delta'?.72:.70;elev=name==='car'?.41:name==='delta'?.37:.48;dist=name==='car'?.73:1;showMode();
+ angle=name==='car'?1.12:name==='alien'?.62:name==='delta'?.72:.70;elev=name==='car'?.41:name==='alien'?.36:name==='delta'?.37:.48;dist=name==='car'?.73:name==='alien'?.86:1;showMode();
  setPlaying(false);needsDraw=true;
 }
 if(renderer){
@@ -404,7 +475,7 @@ $('toggle').addEventListener('click',()=>{if(!frames.length)return;if(!playing&&
 $('restart').addEventListener('click',()=>{cursor=0;setPlaying(false);drive();});
 $('scrub').addEventListener('input',e=>{cursor=Number(e.currentTarget.value)/1000*duration;setPlaying(false);});
 for(const [id,d] of [['rotate-left',-1],['rotate-right',1]])$(id).addEventListener('click',()=>{angle+=d*.35;needsDraw=true;});
-$('reset-camera').addEventListener('click',()=>{angle=active==='car'?1.12:active==='delta'?.72:.70;elev=active==='car'?.41:active==='delta'?.37:.48;dist=active==='car'?.73:1;needsDraw=true;});
+$('reset-camera').addEventListener('click',()=>{angle=active==='car'?1.12:active==='alien'?.62:active==='delta'?.72:.70;elev=active==='car'?.41:active==='alien'?.36:active==='delta'?.37:.48;dist=active==='car'?.73:active==='alien'?.86:1;needsDraw=true;});
 const initial=new URLSearchParams(location.search).get('lab')||location.hash.slice(1);activate(modes.includes(initial)?initial:'delta');document.documentElement.classList.add('replay-ready');
 requestAnimationFrame(loop);
 
