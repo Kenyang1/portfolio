@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="t d">
+<title id="t">Corner Grocer Item Tracker</title>
+<desc id="d">A terminal window showing the Corner Grocer menu and a text histogram of item purchases.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173a2c"/><stop offset="1" stop-color="#0f2420"/></linearGradient>
+<linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132029"/><stop offset="1" stop-color="#0c151b"/></linearGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<g opacity=".16" fill="#8bf2c9"><circle cx="1150" cy="110" r="150"/><circle cx="120" cy="640" r="120"/></g>
+<rect x="150" y="80" width="980" height="560" rx="22" fill="url(#win)" stroke="#3e6b5d" stroke-width="3"/>
+<rect x="150" y="80" width="980" height="56" rx="22" fill="#1d3340"/><rect x="150" y="114" width="980" height="22" fill="#1d3340"/>
+<g><circle cx="190" cy="108" r="9" fill="#ff6b5f"/><circle cx="220" cy="108" r="9" fill="#ffc645"/><circle cx="250" cy="108" r="9" fill="#3fd178"/></g>
+<text x="640" y="116" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="22" fill="#a9bdba">Project3CornerGrocerTracker.exe</text>
+<g font-family="ui-monospace,Consolas,monospace" font-size="27">
+<text x="195" y="190" fill="#8bf2c9">Data loaded successfully.</text>
+<text x="195" y="230" fill="#e6f2ee">3. Print Purchases in form of histogram</text>
+<text x="195" y="270" fill="#a9bdba">Printing Histogram...</text>
+<g fill="#e6f2ee">
+<text x="195" y="320">Cranberries</text><text x="420" y="320" fill="#ffc645">**********</text>
+<text x="195" y="360">Zucchini</text><text x="420" y="360" fill="#ffc645">**********</text>
+<text x="195" y="400">Cucumbers</text><text x="420" y="400" fill="#ffc645">*********</text>
+<text x="195" y="440">Garlic</text><text x="420" y="440" fill="#ffc645">********</text>
+<text x="195" y="480">Peas</text><text x="420" y="480" fill="#ffc645">********</text>
+<text x="195" y="520">Broccoli</text><text x="420" y="520" fill="#ffc645">*******</text>
+<text x="195" y="560">Celery</text><text x="420" y="560" fill="#ffc645">******</text>
+</g>
+<text x="195" y="605" fill="#8bf2c9">&gt; _</text>
+</g>
+<g transform="translate(860 300)">
+<rect x="0" y="40" width="190" height="150" rx="14" fill="#2f7d55" stroke="#8bf2c9" stroke-width="3"/>
+<path d="M-12 40h214l-24-44H12z" fill="#ffc645" stroke="#ffe08a" stroke-width="3"/>
+<circle cx="52" cy="22" r="26" fill="#ff6b5f"/><circle cx="104" cy="16" r="24" fill="#3fd178"/><circle cx="150" cy="24" r="22" fill="#ffab65"/>
+<text x="95" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="30" fill="#eafff4">C++</text>
+<text x="95" y="166" text-anchor="middle" font-family="ui-monospace,monospace" font-size="20" fill="#c8f5dd">map&lt;string,int&gt;</text>
+</g>
+</svg>
