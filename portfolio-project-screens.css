@@ -98,13 +98,20 @@
  filter:drop-shadow(0 1.6cqw 1.1cqw #1c123d88);pointer-events:none;
 }
 
-/* Let the main app view fill the device, with room for the camera island. */
-.project-mockup--meow .project-device,.project-mockup--buzzup .project-device{width:44.5%}
-.project-mockup--meow .project-device-screen,.project-mockup--buzzup .project-device-screen{
- padding-top:4.5cqw;box-sizing:border-box;min-height:0
+/* Keep the entire native phone capture between the camera and bottom safe area. */
+:is(.project-mockup--meow,.project-mockup--buzzup) .project-device{
+ height:83cqw;width:auto;aspect-ratio:1 / 1.97
 }
+:is(.project-mockup--meow,.project-mockup--buzzup) .project-device-screen{
+ box-sizing:border-box;
+ padding-block:4.35cqw 1.65cqw;
+ grid-template:minmax(0,1fr) / minmax(0,1fr);
+ min-height:0;min-width:0
+}
+.project-mockup--meow{--screen:#f6f8f2}
+.project-mockup--buzzup{--screen:#faf7e4}
 .project-grid :is(.project-mockup--meow,.project-mockup--buzzup) .project-device-screen img{
- width:100%;height:100%;min-height:0;object-fit:cover;object-position:center top
+ width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;object-position:center
 }
 /* Angle the bee toward the feed without covering the event names. */
 .project-grid .project-mockup--buzzup img.project-mockup-mascot{width:38%;height:37%;right:3%;bottom:17%}
