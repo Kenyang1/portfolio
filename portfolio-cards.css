@@ -288,8 +288,13 @@ button,a,button *,a *{cursor:pointer}button,a{-webkit-tap-highlight-color:transp
 .year-readable{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 /* Primary project links share the same comic offset as the hero actions. */
-#project-carousel .project-body .btn-group{gap:.65rem .75rem;padding:.5rem 3px 4px 0}
+#project-carousel .project-body .btn-group{gap:.65rem .6rem;padding:.5rem 3px 4px 0}
 #project-carousel .project-body .btn a{border:2px solid var(--comic-ink);box-shadow:2px 3px 0 var(--comic-ink)}
+/* Size each button to its label (the base .btn is a fixed 120px), so "Watch Demo"
+   stays on one line and three buttons share one row. Fewer wrapped rows keep the
+   tallest cards, which set the carousel row height, in line with the rest. */
+#project-carousel .project-body .btn{width:auto;min-width:5rem;flex:0 0 auto}
+#project-carousel .project-body :is(.btn a,.demo-trigger){white-space:nowrap}
 
 /* Local language logos, sized to sit inside the existing comic chips. */
 .skill-tile .compact-tags li:has(.skill-brand-icon){display:inline-flex;align-items:center;gap:.4rem}
