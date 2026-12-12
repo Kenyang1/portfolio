@@ -1,0 +1,30 @@
+{
+  "name": "kenyang-portfolio-react",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "render": "vite build --ssr src/server.jsx --outDir .render --emptyOutDir && node scripts/render.mjs",
+    "dev": "node scripts/stage-static.mjs && npm run render && vite --host 0.0.0.0",
+    "build": "node scripts/stage-static.mjs && npm run render && vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "motion": "^15.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "parse5": "^8.1.1",
+    "react-property": "^2.0.2",
+    "vite": "^8.4.2"
+  },
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  }
+}

@@ -137,3 +137,14 @@ I am always interested in learning from other developers, discussing new ideas, 
 - 📄 **Resume:** [View my resume](./documents/kenyang-lual-resume.pdf)
 
 <p align="center"><strong>Thanks for stopping by! ✨</strong></p>
+
+## Run the portfolio locally
+
+Use Node.js 24. Run `npm ci`, then `npm run dev`. The production build is
+`npm run build`; run `npm run preview` to check its output locally.
+
+The homepage is prerendered from React components in `src/` using
+`index.template.html`. Edit these sources rather than the generated
+`index.html`. The build keeps existing media, résumé and standalone
+Robot Playground URLs. The existing JavaScript still handles the carousel,
+dialogs, navigation, gallery and contribution calendar.

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenyang Lual | Software Engineer &amp; Full-Stack Developer</title>
+  <meta name="author" content="Kenyang Lual">
+  <!-- Open Graph / Facebook, LinkedIn -->
+  <meta name="description" content="Kenyang Lual is a computer science student at SNHU and a former Fidelity Investments software engineering intern. Explore his mobile, full-stack, and AI projects.">
+  <link rel="canonical" href="https://www.klual.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.klual.com/">
+  <meta property="og:title" content="Kenyang Lual | Software Engineer &amp; Full-Stack Developer">
+  <meta property="og:description" content="Kenyang Lual is a computer science student at SNHU and a former Fidelity Investments software engineering intern. Explore his mobile, full-stack, and AI projects.">
+  <meta property="og:image" content="https://www.klual.com/images/profile/about-collage.png">
+  <meta property="og:site_name" content="Kenyang Lual">
+  <link rel="stylesheet" href="styles.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="icon" type="image/png" href="images/branding/portfolio-mark.png">
+  <link href="portfolio-cards.css?v=49" rel="stylesheet">
+  <script src="portfolio.js?v=connect3" defer></script>
+  <link rel="stylesheet" href="portfolio-social.css?v=connect3">
+  <link rel="stylesheet" href="portfolio-project-screens.css?v=phone-fit1">
+  <script src="portfolio-social.js?v=github-live1" defer></script>
+
+  <link rel="stylesheet" href="portfolio-demo.css?v=5">
+  <script src="portfolio-demo.js?v=5" defer></script>
+  <link rel="stylesheet" href="portfolio-robot-modal.css?v=responsive2">
+  <style>
+    /* Keep keyboard focus visible without leaving a ring after taps. */
+    html[data-robot-input="pointer"] a[data-open-robot-replay]:focus,
+    html[data-robot-input="pointer"] .robot-replay-head button:focus {
+      outline: none;
+    }
+  </style>
+  <script>
+  (() => {
+    const root = document.documentElement;
+    const target = e => e.target instanceof Element &&
+      e.target.closest('a[data-open-robot-replay], .robot-replay-head button');
+    const pointer = e => { if (target(e)) root.dataset.robotInput = 'pointer'; };
+    const keyboard = e => {
+      if (['Tab', 'Enter', ' ', 'Escape', 'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+        delete root.dataset.robotInput;
+      }
+    };
+    document.addEventListener('pointerdown', pointer, true);
+    document.addEventListener('click', e => { if (e.detail > 0) pointer(e); }, true);
+    document.addEventListener('keydown', keyboard, true);
+    document.addEventListener('DOMContentLoaded', () => {
+      const frame = document.querySelector('#robot-replay-dialog iframe');
+      frame?.addEventListener('load', () => frame.contentDocument?.addEventListener('keydown', keyboard, true));
+    });
+  })();
+  </script>
+  <script src="portfolio-robot-modal.js?v=1" defer></script>
+</head>
+<body>
+<!-- PORTFOLIO_BODY -->
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
