@@ -5,6 +5,16 @@
       "source": "/case-studies/:path*",
       "destination": "/#projects",
       "permanent": false
+    },
+    {
+      "source": "/robot-playground",
+      "destination": "/robot-playground.html",
+      "permanent": false
     }
-  ]
+  ],
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": false
 }
