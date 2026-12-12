@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Robot Playground</title><desc id="desc">Three classroom robots: the linear Delta, an orange ABB arm with googly eyes, and a blue Arduino car with yellow wheels.</desc>
+<defs>
+  <linearGradient id="page" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#142730"/><stop offset="1" stop-color="#0b151c"/></linearGradient>
+  <radialGradient id="mint"><stop stop-color="#478b7c" stop-opacity=".55"/><stop offset="1" stop-color="#203842" stop-opacity="0"/></radialGradient>
+  <radialGradient id="warm"><stop stop-color="#ad6245" stop-opacity=".43"/><stop offset="1" stop-color="#2f3440" stop-opacity="0"/></radialGradient>
+  <linearGradient id="metal" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#6c8189"/><stop offset=".3" stop-color="#344750"/><stop offset="1" stop-color="#1b2a33"/></linearGradient>
+  <linearGradient id="orange" x2=".3" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffbd75"/><stop offset=".38" stop-color="#f78736"/><stop offset="1" stop-color="#b74f24"/></linearGradient>
+  <linearGradient id="wood" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#b87753"/><stop offset="1" stop-color="#67413a"/></linearGradient>
+  <pattern id="dots" patternUnits="userSpaceOnUse" width="22" height="22"><circle cx="4" cy="4" r="1.15" fill="#a3c0c2" fill-opacity=".17"/></pattern>
+  <pattern id="hatch" patternUnits="userSpaceOnUse" width="17" height="17" patternTransform="skewX(-31)"><path d="M0 0h17M0 0v17" fill="none" stroke="#7fb5b2" stroke-opacity=".12"/></pattern>
+  <clipPath id="left"><rect x="63" y="208" width="562" height="442" rx="23"/></clipPath>
+  <clipPath id="right"><rect x="654" y="208" width="562" height="442" rx="23"/></clipPath>
+</defs>
+<rect width="1280" height="720" fill="url(#page)"/>
+<rect width="1280" height="720" fill="url(#dots)" opacity=".7"/>
+<path d="M63 66h1154M63 677h1154" stroke="#43656c" stroke-opacity=".62"/>
+<g font-family="monospace" font-weight="700" letter-spacing="3.6" font-size="17">
+  <text x="65" y="51" fill="#a1f4d2">KENYANG LUAL / INDUSTRIAL ROBOTICS</text>
+  <text x="1215" y="51" text-anchor="end" fill="#b7c8c8">FIVE LABS / 3D REPLAYS</text>
+</g>
+<text x="62" y="164" font-family="sans-serif" font-size="88" font-weight="800" letter-spacing="-6" fill="#f6f8f6">Robot <tspan fill="#a1f4d2">Playground.</tspan></text>
+<g transform="translate(20 82) scale(.68)"><g clip-path="url(#left)">
+  <rect x="63" y="208" width="562" height="442" fill="#13272e"/>
+  <ellipse cx="342" cy="426" rx="275" ry="235" fill="url(#mint)"/>
+  <path d="M63 542 285 428 625 542V650H63Z" fill="url(#hatch)"/>
+  <path d="M101 281v-26h27m458 0h-27m27 0v26" fill="none" stroke="#82cbc0" stroke-opacity=".5"/>
+  <path d="M159 535 345 458 530 515 348 595Z" fill="#080f16" fill-opacity=".61"/>
+  <path d="M172 528 345 452 519 510 346 583Z" fill="url(#metal)" stroke="#a0acb7" stroke-opacity=".37" stroke-width="2"/>
+  <path d="M172 528 346 583 519 510 519 528 346 603 172 546Z" fill="#1a2630" stroke="#50646b" stroke-width="2"/>
+  <path d="M207 521 344 469 487 510 346 567Z" fill="#283d47" stroke="#758b95" stroke-width="2"/>
+  <path d="M250 510 344 476 446 507 345 543Z" fill="#14252e" stroke="#55737b" stroke-width="2"/>
+  <ellipse cx="349" cy="511" rx="52" ry="17" fill="none" stroke="#a3f9d5" stroke-width="3"/>
+  <ellipse cx="349" cy="511" rx="54" ry="18" fill="none" stroke="#9ff3ce" stroke-opacity=".25" stroke-width="7"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M188 533V308l157-63 156 56v218M345 245v205M188 308l157 50 156-57" stroke="#09131a" stroke-width="19"/>
+   <path d="M188 533V308l157-63 156 56v218M345 245v205M188 308l157 50 156-57" stroke="url(#metal)" stroke-width="11"/>
+   <path d="M195 513V315l149-59 150 52v195M345 279v156" stroke="#95a7ae" stroke-width="2" stroke-opacity=".57"/>
+  </g>
+  <g fill="url(#metal)" stroke="#a2b3bd" stroke-width="2">
+   <rect x="175" y="352" width="30" height="41" rx="6"/><rect x="487" y="339" width="30" height="42" rx="6"/><rect x="333" y="321" width="23" height="29" rx="5"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+   <path d="m186 385 119 69m-107-73 120 67m180-79-99 88m109-94-99 87m-69-109-8 99m18-98 1 93" stroke="#122027" stroke-width="8"/>
+   <path d="m186 385 119 69m-107-73 120 67m180-79-99 88m109-94-99 87m-69-109-8 99m18-98 1 93" stroke="#8fa6ae" stroke-width="3"/>
+  </g>
+  <path d="m301 452 54-26 62 25-56 23Z" fill="#c4d7d5" fill-opacity=".5" stroke="#c6e2da" stroke-width="2.5"/>
+  <path d="m358 459-7 39" stroke="#e5ece6" stroke-width="4" stroke-linecap="round"/><circle cx="351" cy="501" r="4.1" fill="#b1ffe0"/>
+  <path d="m403 547 65-25 32 10-66 27Z" fill="#357161" stroke="#8cb1a7" stroke-width="2"/>
+  <path d="m422 545 41-15 18 5-41 16Z" fill="#66a9ff"/><circle cx="478" cy="531" r="2.4" fill="#ffab6a"/>
+</g>
+</g><g transform="translate(12 82) scale(.68)"><g clip-path="url(#right)">
+  <rect x="654" y="208" width="562" height="442" fill="#21262d"/>
+  <ellipse cx="960" cy="433" rx="305" ry="235" fill="url(#warm)"/>
+  <path d="M655 538 874 437l342 104v109H654Z" fill="url(#hatch)"/>
+  <path d="M691 281v-26h27m459 0h-27m27 0v26" fill="none" stroke="#ffae76" stroke-opacity=".55"/>
+  <path d="m712 515 296-74 202 69-285 98z" fill="url(#wood)" stroke="#a67865" stroke-width="2"/>
+  <path d="m712 515 213 93 285-98v24l-285 94-213-93z" fill="#543a37" stroke="#996655" stroke-width="2"/>
+  <path d="m748 520 107-32 58 22-105 37Z" fill="#376276" fill-opacity=".76"/>
+  <path d="M1064 513c-15-19-45-29-86-29-48 0-81 15-81 34 0 19 35 35 83 35 36 0 66-9 80-23Z" fill="#5e3b34" fill-opacity=".65"/>
+  <path d="M1001 510h-90v15c0 15 43 27 87 27s85-12 85-27v-15Z" fill="#a64c28" stroke="#62332c" stroke-width="3"/>
+  <ellipse cx="999" cy="508" rx="86" ry="25" fill="url(#orange)" stroke="#673e39" stroke-width="3"/>
+  <path d="M951 507c0-13 22-26 47-26s47 13 47 26c0 12-22 21-47 21s-47-9-47-21Z" fill="#963f21" stroke="#673a32" stroke-width="3"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+   <path d="m994 498 14-54-2-78-45-60-66 7-66 36-25 55" fill="none" stroke="#673524" stroke-width="75"/>
+   <path d="m994 498 14-54-2-78-45-60" fill="none" stroke="url(#orange)" stroke-width="57"/>
+   <path d="m961 306-66 7-66 36-18 32" fill="none" stroke="#ff9c54" stroke-width="52"/>
+   <path d="m1008 442-2-76-45-60-66 7-66 36" fill="none" stroke="#ffba79" stroke-opacity=".73" stroke-width="9"/>
+  </g>
+  <g fill="url(#orange)" stroke="#773e2e" stroke-width="3">
+   <circle cx="1008" cy="437" r="45"/><circle cx="968" cy="305" r="44"/><circle cx="831" cy="345" r="37"/>
+  </g>
+  <g fill="#c55a29" stroke="#8b442e" stroke-width="2">
+   <circle cx="1008" cy="437" r="24"/><circle cx="968" cy="305" r="23"/><circle cx="831" cy="345" r="19"/>
+  </g>
+  <g fill="#9baab0" stroke="#523d3b" stroke-width="3">
+   <circle cx="1008" cy="437" r="11"/><circle cx="968" cy="305" r="9"/><circle cx="831" cy="345" r="8"/>
+   <path d="m805 366 30 17-20 36-30-18Z"/>
+  </g>
+  <!-- The photo shows a maker-style googly eye on the ABB shoulder cap. -->
+  <g transform="rotate(13 1010 425)" aria-hidden="true">
+   <ellipse cx="988" cy="419" rx="8" ry="11" fill="#ffe6c6" stroke="#7e482f" stroke-width="2"/>
+   <ellipse cx="990" cy="422" rx="3.8" ry="5.2" fill="#27232e"/>
+   <ellipse cx="1011" cy="420" rx="13" ry="16" fill="#fff7e8" stroke="#a86540" stroke-width="2.5"/>
+   <ellipse cx="1015" cy="425" rx="6.2" ry="8" fill="#27232e"/>
+   <circle cx="1013" cy="421" r="2.4" fill="#fff"/>
+  </g>
+  <path d="M962 284c-21-45-116-25-146 17-15 21-14 40-8 65" fill="none" stroke="#8b4146" stroke-width="6"/>
+  <path d="M962 282c-31-36-123-19-145 25" fill="none" stroke="#db7d7d" stroke-width="2"/>
+  <path d="M801 409v32m-13 2h26" fill="none" stroke="#bec4c0" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="800" cy="445" rx="14" ry="5" fill="#19242d"/>
+  <g stroke="#8b5a45" stroke-width="2">
+    <path d="m772 493 31-11 29 11-30 12Z" fill="#efb988"/><path d="m772 493 30 12v18l-30-12zm30 12 30-12v18l-30 12Z" fill="#ac785b"/>
+    <path d="m772 474 31-11 29 11-30 12Z" fill="#f6ca9e"/><path d="m772 474 30 12v18l-30-12zm30 12 30-12v18l-30 12Z" fill="#b67c5e"/>
+    <path d="m835 511 31-11 29 11-30 12Z" fill="#efb988"/><path d="m835 511 30 12v18l-30-12zm30 12 30-12v18l-30 12Z" fill="#ac785b"/>
+    <path d="m835 492 31-11 29 11-30 12Z" fill="#f6ca9e"/><path d="m835 492 30 12v18l-30-12zm30 12 30-12v18l-30 12Z" fill="#b67c5e"/>
+  </g>
+</g>
+</g>
+<rect x="63" y="223" width="382" height="301" rx="15" fill="none" stroke="#59868b" stroke-width="2"/>
+<rect x="457" y="223" width="382" height="301" rx="15" fill="none" stroke="#94665b" stroke-width="2"/>
+<rect x="851" y="223" width="366" height="301" rx="15" fill="#142d40" stroke="#517d9b" stroke-width="2"/>
+<ellipse cx="1035" cy="367" rx="175" ry="137" fill="url(#mint)" opacity=".5"/>
+<path d="M872 444l154-61 170 48v71H872z" fill="url(#hatch)"/>
+<g transform="translate(810 230) scale(1.03)"><ellipse cx="218" cy="216" rx="155" ry="24" fill="#060c15" opacity=".7"/>
+<path d="M72 137l35-17 219 1 38 18v46l-29 13H91l-19-19z" fill="#1268b5" stroke="#6bc4ff" stroke-width="3"/>
+<path d="M74 136l34-30h205l50 33-37 15H102z" fill="#229fff" stroke="#79cfff" stroke-width="3"/>
+<path d="M101 161v-19h227v19M117 132l30-15h142l23 15z" fill="#1766a6"/>
+<g fill="#151e27" stroke="#484e58" stroke-width="5"><circle cx="135" cy="188" r="35"/><circle cx="301" cy="188" r="35"/></g>
+<g fill="#ffc827" stroke="#ffe078" stroke-width="2"><circle cx="135" cy="188" r="26"/><circle cx="301" cy="188" r="26"/></g>
+<g fill="#7d6020"><circle cx="135" cy="188" r="6"/><circle cx="301" cy="188" r="6"/><path d="M132 168h6v13h-6zm-16 10 4-6 11 8-4 5zm8 21 7-10 6 5-7 10zm16-8 6-4 9 11-6 4zm2-11 10-7 4 6-10 8zM298 168h6v13h-6zm-16 10 4-6 11 8-4 5zm8 21 7-10 6 5-7 10zm16-8 6-4 9 11-6 4zm2-11 10-7 4 6-10 8z"/></g>
+<path d="M105 163a39 39 0 0 1 59 0m107 0a39 39 0 0 1 59 0" fill="none" stroke="#3cb3ff" stroke-width="9"/>
+<path d="m138 106 20-20h110l16 20-18 14H147z" fill="#113747" stroke="#4f8790" stroke-width="3"/><path d="m166 92 21-21h55l19 22z" fill="#188d7a" stroke="#87e1c4" stroke-width="2"/>
+<g fill="none" stroke-width="3" stroke-linecap="round"><path d="M127 131Q115 26 170 38q46 14 79 72" stroke="#ff704c"/><path d="M146 129Q145 31 203 48q48 13 76 59" stroke="#fbcc54"/><path d="M154 103Q177 19 225 46q32 13 42 57" stroke="#5e94f4"/><path d="M173 109Q210 46 293 93l30 44" stroke="#ffc46d"/></g>
+<path d="M318 96h48v28h-48z" fill="#395f68" stroke="#9ba9ad" stroke-width="2"/><g fill="#12191e" stroke="#d9e0d7" stroke-width="4"><circle cx="330" cy="110" r="8"/><circle cx="354" cy="110" r="8"/></g>
+<rect x="215" y="114" width="33" height="17" rx="3" fill="#082433" stroke="#79ebed" stroke-width="2"/><path d="M220 120h21m-21 5h12" stroke="#79ebed" stroke-width="2"/></g>
+<g font-family="monospace" font-size="22" font-weight="700" letter-spacing="2">
+<text x="64" y="570" fill="#a6f6d4">01 / LINEAR DELTA</text>
+<text x="458" y="570" fill="#ffc392">02 / ABB ARM</text>
+<text x="852" y="570" fill="#a4defe">03 / ARDUINO CAR</text>
+</g><g font-family="sans-serif" font-size="20" fill="#c0cfd6"><text x="64" y="607">Circle toolpath</text><text x="458" y="607">Pick-and-place labs</text><text x="852" y="607">Sensor-guided driving</text></g>
+<g font-family="monospace" font-size="15" font-weight="700" letter-spacing="2"><text x="65" y="700" fill="#a6bcc0">FROM LAB CODE TO MOTION</text><text x="1215" y="700" text-anchor="end" fill="#a6bcc0">BROWSER-BASED SIMULATION</text></g></svg>
