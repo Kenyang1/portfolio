@@ -19,9 +19,18 @@
     const status = gallery.querySelector('[role="status"]');
     const cards = [...deck.querySelectorAll('.photo-card')];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const compactDeck = matchMedia('(max-width: 710px), (pointer: coarse)');
     let first = 0, busy = false, gesture;
     const front = () => cards[first];
     const changingPack = () => gallery.classList.contains('is-opening') || gallery.classList.contains('is-closing');
+    const preloadNextFaces = (ordered = cards, start = first) => {
+      for (let n = 0; n < Math.min(4, ordered.length); n++) {
+        const image = ordered[(start + n) % ordered.length]?.querySelector('img');
+        if (!image) continue;
+        image.loading = 'eager';
+        if (typeof image.decode === 'function') void image.decode().catch(() => {});
+      }
+    };
     const paint = (outgoing) => {
       cards.forEach((card, index) => {
         const depth = (index - first + cards.length) % cards.length;
@@ -30,6 +39,7 @@
         if (depth === 0) card.removeAttribute('aria-hidden');
         else card.setAttribute('aria-hidden', 'true');
       });
+      if (gallery.classList.contains('has-open-pack')) preloadNextFaces();
       status.textContent = 'Photo ' + (first + 1) + ' of ' + cards.length;
     };
     function resetDrag(snap = false) {
@@ -49,13 +59,15 @@
       const current = getComputedStyle(card).transform;
       resetDrag();
       if (!reducedMotion.matches && typeof card.animate === 'function') {
-        const distance = Math.min(200, deck.clientWidth * .67);
+        const compact = compactDeck.matches;
+        const distance = compact ? Math.min(112, deck.clientWidth * .38) : Math.min(200, deck.clientWidth * .67);
+        const turn = compact ? 10 : 19;
         card.classList.add('is-outgoing');
         const fly = card.animate([
           { transform: current === 'none' ? 'translateX(0)' : current, opacity: 1 },
-          { transform: 'translate(' + (direction * distance * .73) + 'px, 8px) rotate(' + (direction * 13) + 'deg) scale(.97)', opacity: .95, offset: .55 },
-          { transform: 'translate(' + (direction * distance) + 'px, 18px) rotate(' + (direction * 19) + 'deg) scale(.92)', opacity: 0 }
-        ], { duration: 440, easing: 'cubic-bezier(.22,.7,.22,1)', fill: 'forwards' });
+          { transform: 'translate(' + (direction * distance * .73) + 'px, 8px) rotate(' + (direction * turn * .69) + 'deg) scale(.97)', opacity: .95, offset: .55 },
+          { transform: 'translate(' + (direction * distance) + 'px, 18px) rotate(' + (direction * turn) + 'deg) scale(.92)', opacity: 0 }
+        ], { duration: compact ? 350 : 440, easing: 'cubic-bezier(.22,.7,.22,1)', fill: 'forwards' });
         // Bring the next card forward as the top card leaves, not afterward.
         first = (first + 1) % cards.length;
         paint(card);
@@ -84,7 +96,8 @@
         g.dragging = true;
         g.card.classList.add('is-dragging');
       }
-      const x = Math.sign(dx) * Math.min(175, Math.abs(dx) * .78);
+      const dragLimit = compactDeck.matches ? Math.min(92, deck.clientWidth * .3) : 175;
+      const x = Math.sign(dx) * Math.min(dragLimit, Math.abs(dx) * .78);
       if (!reducedMotion.matches) g.card.style.transform = 'translate(' + x + 'px, 0) rotate(' + (x * .065) + 'deg)';
     });
     deck.addEventListener('pointerup', (e) => {
@@ -128,7 +141,7 @@
         clearTimeout(resealTimer);
         if (!gallery.classList.contains('is-closing')) return;
         drawer.hidden = true;
-        gallery.classList.remove('is-closing');
+        gallery.classList.remove('is-closing', 'has-open-pack');
         pack.inert = false;
         pack.focus({ preventScroll: true });
       };
@@ -148,6 +161,8 @@
       pack.addEventListener('click', (event) => {
         if (!drawer.hidden) return;
         drawer.hidden = false;
+        gallery.classList.add('has-open-pack');
+        preloadNextFaces();
         deck.toggleAttribute('data-opened-by-pointer', event.detail > 0);
         deck.focus({ preventScroll: true });
         if (reducedMotion.matches) pack.hidden = true;
@@ -161,6 +176,7 @@
         resetDrag();
         if (reducedMotion.matches) {
           drawer.hidden = true;
+          gallery.classList.remove('has-open-pack');
           pack.hidden = false;
           pack.focus({ preventScroll: true });
           return;
@@ -182,7 +198,7 @@
         }
         if (shuffled[0] === old) [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
         // Start loading the next faces while the current deck is moving.
-        for (const card of shuffled.slice(0, 3)) card.querySelector('img').loading = 'eager';
+        preloadNextFaces(shuffled, 0);
         const reorder = () => {
           cards.splice(0, cards.length, ...shuffled);
           first = 0;
@@ -196,11 +212,12 @@
           return;
         }
         const visible = () => [0, 1, 2].slice(0, cards.length).map(i => cards[(first + i) % cards.length]);
-        const fan = Math.min(deck.clientWidth * .185, 70);
+        const compact = compactDeck.matches;
+        const fan = compact ? Math.min(deck.clientWidth * .11, 31) : Math.min(deck.clientWidth * .185, 70);
         const gathered = { transform: 'translateY(11px) scale(.92)', opacity: 0 };
         const fanOut = (i) => {
           const [x, y, turn] = [[.1, -20, 3], [.9, 7, 13], [-1, 8, -13]][i];
-          return { transform: 'translate(' + (fan * x) + 'px,' + y + 'px) rotate(' + turn + 'deg) scale(.96)', opacity: 1 };
+          return { transform: 'translate(' + (fan * x) + 'px,' + y + 'px) rotate(' + (compact ? turn * .7 : turn) + 'deg) scale(.96)', opacity: 1 };
         };
         const current = card => {
           const transform = getComputedStyle(card).transform;
@@ -213,7 +230,7 @@
           out = visible().map((card, i) => card.animate(
             [{ ...current(card), easing: 'cubic-bezier(.24,.62,.3,1)' },
               { ...fanOut(i), offset: .52, easing: 'cubic-bezier(.44,0,.78,.57)' }, gathered],
-            { duration: 300, fill: 'both' }
+            { duration: compact ? 240 : 300, fill: 'both' }
           ));
           await finishAnimations(out);
           out.forEach(anim => anim.cancel());
@@ -223,7 +240,7 @@
               [{ ...gathered, easing: 'cubic-bezier(.18,.48,.32,1)' },
                 { ...fanOut(i), offset: .46, opacity: .95, easing: 'cubic-bezier(.2,.72,.24,1)' },
                 current(card)],
-              { duration: 390 + i * 12, fill: 'both' }
+              { duration: (compact ? 315 : 390) + i * 12, fill: 'both' }
             ));
             await finishAnimations(incoming);
           }

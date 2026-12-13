@@ -280,3 +280,21 @@
 @media (prefers-reduced-motion:reduce) {
   .photo-gallery.is-closing :is(.photo-pack-seal,.photo-pack-art,.photo-deck,.photo-pack-controls) { animation: none; }
 }
+
+/* Keep animated cards from increasing the document's scrollable width.
+   The drawer, not the deck outline or the entire page, clips the brief fly-out. */
+@media (max-width: 710px), (pointer: coarse) {
+  .photo-gallery.has-open-pack .photo-pack-cards {
+    inline-size: 100%;
+    min-inline-size: 0;
+    overflow: hidden;
+    overflow: clip;
+    overflow-anchor: none;
+  }
+  .photo-pack-cards .photo-deck {
+    width: min(83%, 25rem);
+    aspect-ratio: 4 / 5;
+    margin-block-start: .85rem;
+  }
+  .photo-pack-cards .photo-card { transition-duration: .35s, .25s; }
+}
