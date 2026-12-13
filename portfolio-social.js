@@ -21,6 +21,7 @@
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let first = 0, busy = false, gesture;
     const front = () => cards[first];
+    const changingPack = () => gallery.classList.contains('is-opening') || gallery.classList.contains('is-closing');
     const paint = (outgoing) => {
       cards.forEach((card, index) => {
         const depth = (index - first + cards.length) % cards.length;
@@ -42,7 +43,7 @@
       return g;
     }
     async function sendToBack(direction = 1) {
-      if (busy || cards.length < 2) return;
+      if (busy || cards.length < 2 || changingPack()) return;
       busy = true;
       const card = front();
       const current = getComputedStyle(card).transform;
@@ -69,7 +70,7 @@
       busy = false;
     }
     deck.addEventListener('pointerdown', (e) => {
-      if (busy || gesture || !e.isPrimary || e.button !== 0 || !front().contains(e.target)) return;
+      if (busy || changingPack() || gesture || !e.isPrimary || e.button !== 0 || !front().contains(e.target)) return;
       gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, card: front() };
       deck.setPointerCapture(e.pointerId);
     });
@@ -92,6 +93,8 @@
       const dx = e.clientX - g.x, dy = e.clientY - g.y;
       if (Math.abs(dx) >= Math.min(60, deck.clientWidth * .2) && Math.abs(dx) > Math.abs(dy)) {
         void sendToBack(Math.sign(dx));
+      } else if (!g.dragging && Math.hypot(dx, dy) < 8 && front().contains(document.elementFromPoint(e.clientX, e.clientY))) {
+        void sendToBack();
       } else resetDrag(true);
     });
     for (const type of ['pointercancel', 'lostpointercapture']) {
@@ -100,10 +103,137 @@
       });
     }
     deck.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (!['ArrowLeft','ArrowRight','Enter',' '].includes(e.key)) return;
       e.preventDefault();
       void sendToBack(e.key === 'ArrowLeft' ? -1 : 1);
     });
+    const pack = gallery.querySelector('.photo-pack-trigger');
+    const drawer = gallery.querySelector('.photo-pack-cards');
+    const shuffle = gallery.querySelector('.photo-pack-shuffle');
+    const close = gallery.querySelector('.photo-pack-close');
+    if (pack && drawer && shuffle && close) {
+      let removeFoil, resealTimer;
+      const seal = pack.querySelector('.photo-pack-seal');
+      const controls = drawer.querySelector('.photo-pack-controls');
+      const finishOpen = () => {
+        clearTimeout(removeFoil);
+        if (!gallery.classList.contains('is-opening')) return;
+        pack.hidden = true;
+        gallery.classList.remove('is-opening');
+      };
+      controls?.addEventListener('animationend', (event) => {
+        if (event.animationName === 'photo-controls-in') finishOpen();
+      });
+      const finishClose = () => {
+        clearTimeout(resealTimer);
+        if (!gallery.classList.contains('is-closing')) return;
+        drawer.hidden = true;
+        gallery.classList.remove('is-closing');
+        pack.inert = false;
+        pack.focus({ preventScroll: true });
+      };
+      seal?.addEventListener('animationend', (event) => {
+        if (event.animationName === 'photo-seal-close') finishClose();
+      });
+      reducedMotion.addEventListener('change', (event) => {
+        if (event.matches) { finishOpen(); finishClose(); }
+      });
+      pack.hidden = false;
+      drawer.hidden = true;
+      shuffle.hidden = false;
+      close.hidden = false;
+      const clearPointerOpen = () => deck.removeAttribute('data-opened-by-pointer');
+      deck.addEventListener('keydown', clearPointerOpen);
+      deck.addEventListener('blur', clearPointerOpen);
+      pack.addEventListener('click', (event) => {
+        if (!drawer.hidden) return;
+        drawer.hidden = false;
+        deck.toggleAttribute('data-opened-by-pointer', event.detail > 0);
+        deck.focus({ preventScroll: true });
+        if (reducedMotion.matches) pack.hidden = true;
+        else {
+          gallery.classList.add('is-opening');
+          removeFoil = setTimeout(finishOpen, 1100);
+        }
+      });
+      close.addEventListener('click', () => {
+        if (busy || changingPack() || drawer.hidden) return;
+        resetDrag();
+        if (reducedMotion.matches) {
+          drawer.hidden = true;
+          pack.hidden = false;
+          pack.focus({ preventScroll: true });
+          return;
+        }
+        gallery.classList.add('is-closing');
+        pack.inert = true;
+        pack.hidden = false;
+        resealTimer = setTimeout(finishClose, 950);
+      });
+      shuffle.addEventListener('click', async () => {
+        if (busy || changingPack() || cards.length < 2) return;
+        busy = true;
+        const old = front();
+        resetDrag();
+        const shuffled = cards.slice();
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        if (shuffled[0] === old) [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+        // Start loading the next faces while the current deck is moving.
+        for (const card of shuffled.slice(0, 3)) card.querySelector('img').loading = 'eager';
+        const reorder = () => {
+          cards.splice(0, cards.length, ...shuffled);
+          first = 0;
+          paint();
+          status.textContent = 'Shuffled. Photo 1 of ' + cards.length;
+        };
+        const visuallyShuffle = !reducedMotion.matches && typeof deck.animate === 'function';
+        if (!visuallyShuffle) {
+          reorder();
+          busy = false;
+          return;
+        }
+        const visible = () => [0, 1, 2].slice(0, cards.length).map(i => cards[(first + i) % cards.length]);
+        const fan = Math.min(deck.clientWidth * .185, 70);
+        const gathered = { transform: 'translateY(11px) scale(.92)', opacity: 0 };
+        const fanOut = (i) => {
+          const [x, y, turn] = [[.1, -20, 3], [.9, 7, 13], [-1, 8, -13]][i];
+          return { transform: 'translate(' + (fan * x) + 'px,' + y + 'px) rotate(' + turn + 'deg) scale(.96)', opacity: 1 };
+        };
+        const current = card => {
+          const transform = getComputedStyle(card).transform;
+          return { transform, opacity: 1 };
+        };
+        const finishAnimations = a => Promise.allSettled(a.map(anim => anim.finished));
+        let out = [], incoming = [];
+        gallery.classList.add('is-shuffling');
+        try {
+          out = visible().map((card, i) => card.animate(
+            [{ ...current(card), easing: 'cubic-bezier(.24,.62,.3,1)' },
+              { ...fanOut(i), offset: .52, easing: 'cubic-bezier(.44,0,.78,.57)' }, gathered],
+            { duration: 300, fill: 'both' }
+          ));
+          await finishAnimations(out);
+          out.forEach(anim => anim.cancel());
+          reorder();
+          if (!reducedMotion.matches) {
+            incoming = visible().map((card, i) => card.animate(
+              [{ ...gathered, easing: 'cubic-bezier(.18,.48,.32,1)' },
+                { ...fanOut(i), offset: .46, opacity: .95, easing: 'cubic-bezier(.2,.72,.24,1)' },
+                current(card)],
+              { duration: 390 + i * 12, fill: 'both' }
+            ));
+            await finishAnimations(incoming);
+          }
+        } finally {
+          [...out, ...incoming].forEach(anim => anim.cancel());
+          gallery.classList.remove('is-shuffling');
+          busy = false;
+        }
+      });
+    }
     paint();
     deck.classList.add('is-ready');
   }
