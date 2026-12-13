@@ -1,6 +1,6 @@
 /* The Mac window stays a comic panel; the hover only adds depth. */
 .hero-stage {
-  width: min(calc(100% - 2rem), 1130px);
+  width: min(calc(100% - 2rem), 840px);
   margin: 7.4rem auto 0;
 }
 .hero-stage > .hero-comic-card {
@@ -9,8 +9,19 @@
   max-width: none;
 }
 /* Keep the original stacked Mac window. Depth does not need a second panel. */
+.hero-comic-card .mac-body {
+  gap: clamp(.85rem, 1.6vw, 1.2rem);
+  padding: clamp(1rem, 2.2vw, 1.65rem) clamp(1rem, 4vw, 2.45rem) clamp(1.15rem, 2.5vw, 1.8rem);
+}
+.hero-comic-card .hero-portrait.hero-illustration {
+  width: min(100%, clamp(164px, 25vw, 228px));
+}
+.hero-comic-card .hero-copy h1 { font-size: clamp(2rem, 6vw, 3.55rem); }
+.hero-comic-card .hero-actions { margin-top: .95rem; }
+.hero-comic-card .hero-links { margin-top: .7rem; }
+
 .hero-comic-card .hero-links { justify-content: center; }
-.hero-comic-card .ask-ai { margin-inline: auto; }
+.hero-comic-card .ask-ai { margin: .95rem auto 0; }
 .hero-comic-card .ask-ai h2,
 .hero-comic-card .ai-prompt { text-align: center; }
 .hero-comic-card .ai-prompt summary { margin-inline: auto; }
