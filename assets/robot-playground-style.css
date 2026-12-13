@@ -21,3 +21,38 @@
  .embedded #speed{grid-area:1 / 4 / 2 / 5}
  .embedded .notes{grid-template-columns:1fr}
 }
+
+/* Replay studio: matte metal, cool edge light, and clear controls. */
+:root { --bg:#0b111d; --surface:#111c2c; --line:#33485d; --soft:#b4c6d6; --mint:#8df1dd; }
+body { background:radial-gradient(110% 65% at 70% 0%,#203858 0%,transparent 59%),#0b111d; }
+.intro h1 span { color:#aaf2e4; }
+.mode { position:relative; min-height:62px; background:#172435; border-color:#34485d; border-radius:12px; }
+.mode small { color:#a8c9e6; font-size:.72rem; }
+.mode[aria-pressed=true] { color:#fff; background:linear-gradient(120deg,#264955,#193746); border-color:#7dd8c8; box-shadow:inset 0 -3px #7dd8c8; }
+.workbench { border-color:#45617a; border-radius:22px; background:#111d2c; box-shadow:0 24px 56px #050a15a6; }
+.stage { background:radial-gradient(ellipse at 50% 64%,#42627b,#233951 52%,#122133 87%); }
+.stage-frame { position:absolute; inset:9px; z-index:1; border:1px solid #bde6ff29; border-radius:12px; pointer-events:none; box-shadow:inset 0 0 34px #12213375; }
+.stage canvas { position:relative; }
+.viewmeta { top:19px; left:20px; color:#e3f4ff; font-size:.68rem; letter-spacing:.09em; }
+.viewkeys button { color:#e5f7ff; border-color:#5a7490; background:#111e30e0; border-radius:9px; }
+.info { background:linear-gradient(150deg,#192b3f,#111d2c 75%); }
+.numbers div { background:#101b29; border-color:#3c526a; }
+.readout { border-color:#425972; }
+.camera-presets { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; padding:4px; border:1px solid #425972; border-radius:12px; background:#0e1a29; }
+.camera-presets button { border:1px solid transparent; border-radius:8px; background:none; color:#d1e5f0; font:650 .83rem/1 system-ui,sans-serif; min-height:44px; cursor:pointer; padding:.2rem; }
+.camera-presets button[aria-pressed=true] { background:#294b56; border-color:#80d6c5; color:#e8fffa; }
+.camera-presets button:disabled { opacity:.55; cursor:default; }
+.transport { background:#0e1928; border-color:#425972; }
+.transport #toggle { background:#a0f4e1; color:#122b35; border-color:#a0f4e1; box-shadow:0 3px 12px #68ddd33d; }
+.notes article { background:#152235; border-color:#34485d; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ .mode,.camera-presets button { transition:background-color .22s,border-color .22s,box-shadow .22s; }
+ .mode:not([aria-pressed=true]):hover,.camera-presets button:not(:disabled):hover { background:#263b51; border-color:#82a9c4; }
+}
+@media(max-width:560px) {
+ .stage-frame { inset:7px; }
+ .viewmeta { top:16px; left:13px; letter-spacing:.04em; font-size:.62rem; }
+ .viewkeys { gap:4px; right:9px; top:9px; }
+ .viewkeys button,.embedded .viewkeys button { width:36px; height:40px; }
+ .camera-presets { max-width:27rem; }
+}

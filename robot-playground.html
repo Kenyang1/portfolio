@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111b21"><title>Robot Playground · Kenyang Lual</title><link rel="stylesheet" href="assets/robot-playground-style.css?v=responsive2"><script>if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("embedded");</script><style>@media(min-width:1100px){.modes{grid-template-columns:repeat(7,minmax(0,1fr))}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111b21"><title>Robot Playground · Kenyang Lual</title><link rel="stylesheet" href="assets/robot-playground-style.css?v=studio1"><script>if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("embedded");</script><style>@media(min-width:1100px){.modes{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(min-width:811px) and (max-width:1099px){.modes{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 
@@ -23,13 +23,16 @@
 <button class="mode" id="water" aria-pressed="false"><small>07</small><span><strong>Water Tracker</strong><em>Ultrasonic level and volume</em></span></button>
 </div>
 <section class="workbench" aria-label="Interactive robot viewer">
-<div class="stage" id="stage">
+<div class="stage" id="stage"><div class="stage-frame" aria-hidden="true"></div>
 <div class="viewmeta" aria-hidden="true"><span class="corner"></span><span id="mode-label">01 / DELTA</span></div>
 <div class="viewkeys" aria-label="Camera controls"><button id="rotate-left" title="Rotate view left" aria-label="Rotate view left">↶</button><button id="rotate-right" title="Rotate view right" aria-label="Rotate view right">↷</button><button id="reset-camera" title="Reset camera" aria-label="Reset camera">⌂</button></div>
 <div class="viewcaption"><div><i></i><span id="scene-status">LOADING</span></div><span class="drag-hint">Drag to orbit · scroll to zoom</span></div>
 <div id="car-poster" hidden><div class="car-track"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYwIDI2IDMyMCAyMTUiPjx0aXRsZT5CbHVlIEFyZHVpbm8gcm9ib3QgY2FyIHdpdGggeWVsbG93IHdoZWVsczwvdGl0bGU+PGVsbGlwc2UgY3g9IjIxOCIgY3k9IjIxNiIgcng9IjE1NSIgcnk9IjI0IiBmaWxsPSIjMDYwYzE1IiBvcGFjaXR5PSIuNyIvPgo8cGF0aCBkPSJNNzIgMTM3bDM1LTE3IDIxOSAxIDM4IDE4djQ2bC0yOSAxM0g5MWwtMTktMTl6IiBmaWxsPSIjMTI2OGI1IiBzdHJva2U9IiM2YmM0ZmYiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNNzQgMTM2bDM0LTMwaDIwNWw1MCAzMy0zNyAxNUgxMDJ6IiBmaWxsPSIjMjI5ZmZmIiBzdHJva2U9IiM3OWNmZmYiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMTAxIDE2MXYtMTloMjI3djE5TTExNyAxMzJsMzAtMTVoMTQybDIzIDE1eiIgZmlsbD0iIzE3NjZhNiIvPgo8ZyBmaWxsPSIjMTUxZTI3IiBzdHJva2U9IiM0ODRlNTgiIHN0cm9rZS13aWR0aD0iNSI+PGNpcmNsZSBjeD0iMTM1IiBjeT0iMTg4IiByPSIzNSIvPjxjaXJjbGUgY3g9IjMwMSIgY3k9IjE4OCIgcj0iMzUiLz48L2c+CjxnIGZpbGw9IiNmZmM4MjciIHN0cm9rZT0iI2ZmZTA3OCIgc3Ryb2tlLXdpZHRoPSIyIj48Y2lyY2xlIGN4PSIxMzUiIGN5PSIxODgiIHI9IjI2Ii8+PGNpcmNsZSBjeD0iMzAxIiBjeT0iMTg4IiByPSIyNiIvPjwvZz4KPGcgZmlsbD0iIzdkNjAyMCI+PGNpcmNsZSBjeD0iMTM1IiBjeT0iMTg4IiByPSI2Ii8+PGNpcmNsZSBjeD0iMzAxIiBjeT0iMTg4IiByPSI2Ii8+PHBhdGggZD0iTTEzMiAxNjhoNnYxM2gtNnptLTE2IDEwIDQtNiAxMSA4LTQgNXptOCAyMSA3LTEwIDYgNS03IDEwem0xNi04IDYtNCA5IDExLTYgNHptMi0xMSAxMC03IDQgNi0xMCA4ek0yOTggMTY4aDZ2MTNoLTZ6bS0xNiAxMCA0LTYgMTEgOC00IDV6bTggMjEgNy0xMCA2IDUtNyAxMHptMTYtOCA2LTQgOSAxMS02IDR6bTItMTEgMTAtNyA0IDYtMTAgOHoiLz48L2c+CjxwYXRoIGQ9Ik0xMDUgMTYzYTM5IDM5IDAgMCAxIDU5IDBtMTA3IDBhMzkgMzkgMCAwIDEgNTkgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2NiM2ZmIiBzdHJva2Utd2lkdGg9IjkiLz4KPHBhdGggZD0ibTEzOCAxMDYgMjAtMjBoMTEwbDE2IDIwLTE4IDE0SDE0N3oiIGZpbGw9IiMxMTM3NDciIHN0cm9rZT0iIzRmODc5MCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0ibTE2NiA5MiAyMS0yMWg1NWwxOSAyMnoiIGZpbGw9IiMxODhkN2EiIHN0cm9rZT0iIzg3ZTFjNCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTI3IDEzMVExMTUgMjYgMTcwIDM4cTQ2IDE0IDc5IDcyIiBzdHJva2U9IiNmZjcwNGMiLz48cGF0aCBkPSJNMTQ2IDEyOVExNDUgMzEgMjAzIDQ4cTQ4IDEzIDc2IDU5IiBzdHJva2U9IiNmYmNjNTQiLz48cGF0aCBkPSJNMTU0IDEwM1ExNzcgMTkgMjI1IDQ2cTMyIDEzIDQyIDU3IiBzdHJva2U9IiM1ZTk0ZjQiLz48cGF0aCBkPSJNMTczIDEwOVEyMTAgNDYgMjkzIDkzbDMwIDQ0IiBzdHJva2U9IiNmZmM0NmQiLz48L2c+CjxwYXRoIGQ9Ik0zMTggOTZoNDh2MjhoLTQ4eiIgZmlsbD0iIzM5NWY2OCIgc3Ryb2tlPSIjOWJhOWFkIiBzdHJva2Utd2lkdGg9IjIiLz48ZyBmaWxsPSIjMTIxOTFlIiBzdHJva2U9IiNkOWUwZDciIHN0cm9rZS13aWR0aD0iNCI+PGNpcmNsZSBjeD0iMzMwIiBjeT0iMTEwIiByPSI4Ii8+PGNpcmNsZSBjeD0iMzU0IiBjeT0iMTEwIiByPSI4Ii8+PC9nPgo8cmVjdCB4PSIyMTUiIHk9IjExNCIgd2lkdGg9IjMzIiBoZWlnaHQ9IjE3IiByeD0iMyIgZmlsbD0iIzA4MjQzMyIgc3Ryb2tlPSIjNzllYmVkIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjIwIDEyMGgyMW0tMjEgNWgxMiIgc3Ryb2tlPSIjNzllYmVkIiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=" alt="Blue Arduino car with yellow wheels" width="320" height="215"></div><p>2D MODEL VIEW</p></div><button type="button" id="car-view" hidden>Switch to 2D</button><div id="fallback" hidden><strong>3D graphics aren’t available here.</strong><p>You can still scrub through the replay and read each step.</p></div>
 </div>
-<aside class="info"><p class="kicker">MOTION BREAKDOWN</p><h2 id="robot-title">Linear Delta</h2><p class="summary" id="robot-summary"></p><div class="readout"><span class="subtle">CURRENT STEP</span><strong id="phase">Loading…</strong><span id="phase-extra"></span></div><div class="numbers"><div><span class="subtle" id="metric1-name">X</span><strong id="metric1">–</strong></div><div><span class="subtle" id="metric2-name">Y</span><strong id="metric2">–</strong></div></div><p class="method" id="method"></p></aside>
+<aside class="info"><p class="kicker">MOTION BREAKDOWN</p><h2 id="robot-title">Linear Delta</h2><p class="summary" id="robot-summary"></p>
+<div class="camera-presets" role="group" aria-label="Camera presets">
+<button type="button" data-view="orbit" aria-pressed="true">Orbit</button><button type="button" data-view="front" aria-pressed="false">Front</button><button type="button" data-view="top" aria-pressed="false">Top</button>
+</div><div class="readout"><span class="subtle">CURRENT STEP</span><strong id="phase">Loading…</strong><span id="phase-extra"></span></div><div class="numbers"><div><span class="subtle" id="metric1-name">X</span><strong id="metric1">–</strong></div><div><span class="subtle" id="metric2-name">Y</span><strong id="metric2">–</strong></div></div><p class="method" id="method"></p></aside>
 <div class="transport" aria-label="Playback controls">
 <button id="toggle" aria-label="Play"><span aria-hidden="true" id="toggle-icon">▶</span><span id="toggle-text">Play</span></button>
 <button id="restart" aria-label="Restart replay">↺</button>
@@ -83,46 +86,80 @@ function alienModel(T){
  const geos=[];const G=x=>{geos.push(x);return x;};
  function add(p,geo,mat,x,y,z){const o=new T.Mesh(geo,mat);o.position.set(x,y,z);p.add(o);return o;}
  const bx=(p,mat,w,h,d,x,y,z)=>add(p,G(new T.BoxGeometry(w,h,d)),mat,x,y,z);
- const desk=M2(0x9a7048,{roughness:.8}),shell=M2(0x4a3a8c),lid=M2(0x6b58b8),trim=M2(0x2a2150),steel=M2(0xb9ccd2,{metalness:.5,roughness:.3});
- bx(g,desk,3.2,.16,2.2,0,-.08,0);
- bx(g,shell,1.9,.86,1.3,0,.43,0);
- bx(g,lid,1.98,.08,1.38,0,.9,0);
- bx(g,trim,.86,.86,.03,-.42,.45,.666);
- // 8x8 matrix on the front
- const dotOff=M2(0x341616,{emissive:0x000000}),dotOn=M2(0xff4a3a,{emissive:0xff2a1a,emissiveIntensity:1.4});
- const dotGeo=G(new T.BoxGeometry(.072,.072,.02)),dots=[];
- for(let r=0;r<8;r++)for(let c=0;c<8;c++){const o=new T.Mesh(dotGeo,dotOff);o.position.set(-.42+(c-3.5)*.092,.45+(3.5-r)*.092,.685);g.add(o);dots.push(o);}
- // ultrasonic sensor
- bx(g,M2(0x1d5f9c),.6,.22,.04,.48,.66,.666);
- for(const x of [.34,.62]){const e=add(g,G(new T.CylinderGeometry(.085,.085,.09,20)),steel,x,.66,.71);e.rotation.x=Math.PI/2;}
- // three distance LEDs
- const ledColors={RED:0xff3b30,YELLOW:0xffc928,GREEN:0x45e08a},leds={};
- Object.entries(ledColors).forEach(([k,c],i)=>{const mat=M2(c,{emissive:c,emissiveIntensity:0,transparent:true,opacity:.95});leds[k]=mat;add(g,G(new T.SphereGeometry(.06,16,10)),mat,.33+i*.15,.3,.69);});
- // buttons on the lid: happy, sad, arrow
- const buttonMats=[M2(0xffd34d),M2(0x4f9cff),M2(0xf2f2f2)],buttons=[];
- buttonMats.forEach((mat,i)=>{const b=add(g,G(new T.CylinderGeometry(.12,.12,.08,24)),mat,-.55+i*.42,.98,.32);buttons.push(b);});
- // servo and waving hand on the right side
- bx(g,M2(0x2b78d4),.16,.3,.34,1.03,.7,0);
- const arm=new T.Group();arm.position.set(1.12,.82,0);g.add(arm);
- const skin=M2(0x8fe3a8);
- bx(arm,steel,.05,.7,.05,0,.35,0);
- bx(arm,skin,.07,.32,.36,0,.84,0);
- for(let k=0;k<3;k++)bx(arm,skin,.06,.2,.07,0,1.08,-.12+k*.12);
- const thumb=bx(arm,skin,.06,.16,.07,0,.85,.24);thumb.rotation.x=-.7;
- // a sample visitor
- const visitor=new T.Group();g.add(visitor);
- const coat=M2(0xd9c7a3),head=M2(0xf0d2b0);
- add(visitor,G(new T.CylinderGeometry(.2,.24,.95,18)),coat,0,.26,0);
- add(visitor,G(new T.SphereGeometry(.17,18,12)),head,0,.92,0);
- const ring=new T.Mesh(G(new T.TorusGeometry(.32,.012,6,32)),M2(0x8bf2c9,{emissive:0x5ae0b0,emissiveIntensity:.6}));ring.rotation.x=-Math.PI/2;ring.position.y=-.2;visitor.add(ring);
- return {g,target:new T.Vector3(.1,.55,1.25),radius:7.6,set(q){
-  visitor.position.set(.15,-.01,.66+.3+q.distance*.012);
-  const on=alienLed(q.distance);for(const k in leds)leds[k].emissiveIntensity=k===on?1.8:0;
+ const bench=M2(0x435064,{roughness:.82}),shell=M2(0xc3c8ca,{roughness:.64,metalness:.12}),edge=M2(0x9ba3a6),tape=M2(0x818b91,{roughness:.86,metalness:.28}),black=M2(0x101419),red=M2(0xb32935),steel=M2(0xb6c5cb,{metalness:.46,roughness:.32});
+ const pale=M2(0xedefea),board=M2(0x223b38),blue=M2(0x1575b8,{emissive:0x126de3,emissiveIntensity:1.3});
+ bx(g,bench,3.6,.13,2.2,0,-.07,0);
+ // The finished shell has a broad upper face and narrower lower handle.
+ const outline=[[-.64,.14],[-.7,.23],[-.7,1.76],[-.94,1.84],[-.94,2.89],[-.87,2.97],[.87,2.97],[.94,2.89],[.94,1.84],[.7,1.76],[.7,.23],[.64,.14]];
+ const shape=new T.Shape(outline.map(([x,y])=>new T.Vector2(x,y)));
+ const cover=add(g,G(new T.ExtrudeGeometry(shape,{depth:.10,bevelEnabled:true,bevelThickness:.035,bevelSize:.027,bevelSegments:2,steps:1})),shell,0,0,.27);
+ // The reverse is an illustrative cutaway of the open tray photo.
+ const rail=(a,b,depth,z)=>{
+  const dx=b[0]-a[0],dy=b[1]-a[1];
+  const o=bx(g,edge,Math.hypot(dx,dy)+.026,.08,depth,(a[0]+b[0])/2,(a[1]+b[1])/2,z);o.rotation.z=Math.atan2(dy,dx);
+ };
+ outline.forEach((a,i)=>rail(a,outline[(i+1)%outline.length],.52,.085));
+ bx(g,black,.29,1.08,.37,.89,2.26,.015);
+ bx(g,red,.30,1.16,.37,1.012,2.27,.035);
+ bx(g,black,.067,.26,.015,1.07,2.36,.224);
+ for(let i=0;i<3;i++)bx(g,blue,.027,.03,.012,1.07,2.28+i*.075,.234);
+ // Tape strips and recessed red, round-pixel display.
+ for(const [x,y,w,h,r] of [[-.68,2.4,.44,.66,-.10],[.70,2.43,.39,.73,.045],[-.51,.67,.38,.74,-.028],[.50,.69,.35,.74,.025],[0,.37,1.16,.25,0]]){
+  const patch=bx(g,tape,w,h,.012,x,y,.42);patch.rotation.z=r;
+  for(let i=1;i<5;i++){const offset=(i/5-.5)*w;const rib=bx(g,edge,.008,h*.9,.004,x+offset,y+offset*r,.427);rib.rotation.z=r;}
+ }
+ const matrixY=2.53;
+ bx(g,black,.66,.66,.034,0,matrixY,.432);
+ const dotOff=M2(0x40353a),dotOn=M2(0xdf182c,{emissive:0xff1232,emissiveIntensity:1.1,toneMapped:false});
+ const dotGeo=G(new T.CylinderGeometry(.034,.034,.014,16)),dots=[];
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+  const dot=add(g,dotGeo,dotOff,(c-3.5)*.078,matrixY+(3.5-r)*.078,.456);dot.rotation.x=Math.PI/2;dots.push(dot);
+ }
+ const leds={},ledGeo=G(new T.SphereGeometry(.044,16,10));
+ for(const [i,[k,color]] of Object.entries(Object.entries({GREEN:0x39de77,YELLOW:0xffc328,RED:0xff303b}))){
+  bx(g,edge,.11,.11,.026,0,1.95-i*.116,.424);
+  const mat=M2(color,{emissive:color,emissiveIntensity:0});leds[k]=mat;
+  add(g,ledGeo,mat,0,1.95-i*.116,.451).scale.z=.48;
+ }
+ const cap=G(new T.CylinderGeometry(.051,.054,.051,18)),buttons=[];
+ for(let i=0;i<3;i++){
+  const b=add(g,cap,black,0,1.48-i*.235,.453);b.rotation.x=Math.PI/2;buttons.push(b);
+ }
+ const arm=new T.Group();arm.position.set(0,2.957,.16);g.add(arm);
+ bx(arm,black,.18,.34,.087,0,.095,0);
+ add(arm,G(new T.SphereGeometry(1,22,14)),black,0,.41,.025).scale.set(.44,.32,.064);
+ for(const [x,y,a,len] of [[-.38,.63,.94,.57],[-.22,.77,.36,.66],[0,.82,0,.72],[.22,.77,-.36,.66],[.38,.63,-.95,.57]]){
+  const finger=add(arm,G(new T.CapsuleGeometry(.067,len-.134,5,12)),black,x,y,.025);finger.rotation.z=a;
+ }
+ // Breadboard, Arduino board, and colored jumper wires visible when orbited from behind.
+ for(const [x,y,w,h] of [[-.17,2.29,1.22,1.02],[0,1.13,1.19,.95]]){
+  bx(g,pale,w,h,.087,x,y,-.17);
+  const holes=G(new T.CircleGeometry(.011,8));
+  const inst=new T.InstancedMesh(holes,black,14*13),mx=new T.Matrix4(),rot=new T.Matrix4().makeRotationY(Math.PI);
+  for(let i=0;i<14*13;i++){mx.copy(rot);mx.setPosition(x+((i%14)-6.5)*w*.061,y+(Math.floor(i/14)-6)*h*.064,-.216);inst.setMatrixAt(i,mx);}
+  g.add(inst);
+ }
+ bx(g,board,.36,1.44,.091,.63,2.23,-.182);
+ bx(g,black,.18,.47,.039,.63,2.18,-.247);
+ bx(g,steel,.15,.16,.106,.64,2.86,-.211);
+ for(const x of [.49,.77])for(let i=0;i<13;i++)bx(g,steel,.035,.036,.024,x,1.62+i*.091,-.239);
+ function wire(color,pts,r=.016){
+  const curve=new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v)));
+  add(g,G(new T.TubeGeometry(curve,24,r,7,false)),M2(color),0,0,0);
+ }
+ wire(0x287bc0,[[.20,2.99,.06],[.55,3.10,-.04],[.85,2.97,-.24],[.69,2.77,-.21]],.033);
+ wire(0x287bc0,[[-.83,1.82,.19],[-.77,1.39,.21],[-.72,.52,.22],[-.42,.22,-.02]],.024);
+ [0xdb4934,0x3ac1a0,0xe3a72e,0x5b65c7,0x20242a,0x6c409f,0xec7940].forEach((c,i)=>{
+  const x=.59+(i%2)*.14,y=1.8+i*.114;
+  wire(c,[[x,y,-.25],[.41-i*.10,y+.25,-.49-(i%3)*.09],[-.55+i*.11,2.05-i*.13,-.45],[-.45+i*.105,1.5-i*.042,-.22]]);
+ });
+ return {g,target:new T.Vector3(.04,2.0,.04),radius:8.35,set(q){
+  const on=alienLed(q.distance);for(const k in leds){leds[k].emissiveIntensity=k===on?1.45:0;leds[k].color.copy(leds[k].emissive).multiplyScalar(k===on?1:.19);}
   const rows=q.face?alienFaces[q.face]:null;
   dots.forEach((o,i)=>{const r=i>>3,c=i&7;o.material=rows&&((rows[r]>>(7-c))&1)?dotOn:dotOff;});
-  arm.rotation.x=-(alienWave(q)-120)*Math.PI/180*1.3;
+  arm.rotation.z=-(alienWave(q)-100)*Math.PI/180*.8;
   const pressed={HAPPY:0,SAD:1,ARROW:2}[q.phase];
-  buttons.forEach((b,i)=>{b.position.y=i===pressed&&((q.t*2)%1)<.5?.95:.98;});
+  buttons.forEach((b,i)=>{b.position.z=i===pressed&&(q.t%1)<.25?.432:.453;});
  },dispose(){mats.forEach(x=>x.dispose());geos.forEach(x=>x.dispose());}};
 }
 
@@ -210,7 +247,7 @@ function waterModel(T){
  },dispose(){mats.forEach(x=>x.dispose());geos.forEach(x=>x.dispose());tex.dispose();}};
 }
 export function carModel(T) {
- const g=new T.Group(),car=new T.Group(),sweep=new T.Group(); g.add(car);car.add(sweep);
+ const g=new T.Group(),car=new T.Group(),sweep=new T.Group(),wheels=[]; g.add(car);car.add(sweep);
  const material=c=>new T.MeshStandardMaterial({color:c,roughness:.55});
  const yellow=material(0xffcf26),dark=material(0x14232b),track=material(0x111820),paper=material(0xb6bec0), wireMats=[0xf54139,0x206bf5,0xffc642,0x161b21].map(material);
  const [floor,chassis,metal,tyre,pcb,cyan,amber]=[0x293940,0x0875ce,0xb9ccd2,0x12171b,0x0e665b,0x8bf2ff,0xffb557].map(material);
@@ -222,9 +259,12 @@ export function carModel(T) {
  box(car,dark,.65,.11,.55,0,.56,-.25);
  box(car,chassis,.72,.16,.33,0,.49,.64);
  for(const x of [-.61,.61]) for(const z of [-.48,.48]){
-  const wheel=new T.Mesh(new T.CylinderGeometry(.26,.26,.18,24),tyre);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.25,z);car.add(wheel);
-  const hub=new T.Mesh(new T.CylinderGeometry(.196,.196,.018,24),yellow);hub.rotation.z=Math.PI/2;hub.position.set(x*1.165,.25,z);car.add(hub);
-  for(let k=0;k<5;k++){const a=k*Math.PI*2/5;const cut=new T.Mesh(new T.CylinderGeometry(.040,.040,.011,10),dark);cut.rotation.z=Math.PI/2;cut.position.set(x*1.182,.25+.118*Math.sin(a),z+.118*Math.cos(a));car.add(cut);}
+  const rig=new T.Group();rig.position.set(x,.25,z);car.add(rig);wheels.push(rig);
+  const sign=Math.sign(x);
+  const wheel=new T.Mesh(new T.CylinderGeometry(.26,.26,.18,32),tyre);wheel.rotation.z=Math.PI/2;rig.add(wheel);
+  const hub=new T.Mesh(new T.CylinderGeometry(.196,.196,.018,32),yellow);hub.rotation.z=Math.PI/2;hub.position.x=sign*.102;rig.add(hub);
+  for(let k=0;k<5;k++){const a=k*Math.PI*2/5;const cut=new T.Mesh(new T.CylinderGeometry(.040,.040,.011,12),dark);cut.rotation.z=Math.PI/2;cut.position.set(sign*.111,.118*Math.sin(a),.118*Math.cos(a));rig.add(cut);}
+  for(let k=0;k<14;k++){const a=k*Math.PI/7;const grip=box(rig,floor,.181,.022,.044,0,.257*Math.cos(a),.257*Math.sin(a));grip.rotation.x=a;}
   const fender=new T.Mesh(new T.CylinderGeometry(.297,.297,.18,32,1,true,0,Math.PI),chassis);fender.rotation.z=Math.PI/2;fender.rotation.x=Math.PI/2;fender.position.set(x*.91,.26,z);car.add(fender);
  }
  box(car,pcb,.62,.065,.58,-.08,.61,-.23);
@@ -239,7 +279,7 @@ export function carModel(T) {
   lens.rotation.x=Math.PI/2;lens.position.set(x,0,.11);sweep.add(lens);
  }
  box(car,amber,.13,.06,.08,-.42,.46,-.71);box(car,amber,.13,.06,.08,.42,.46,-.71);
- return {g,target:new T.Vector3(0,.12,0),radius:8.4,set(q){car.position.z=q.z;sweep.rotation.y=q.phase==='SCAN'?Math.sin((q.t-4.5)*3.4)*.66:0;},dispose(){[floor,chassis,metal,tyre,pcb,cyan,amber,yellow,dark,track,paper,...wireMats].forEach(m=>m.dispose());}};
+ return {g,target:new T.Vector3(0,.12,0),radius:8.4,set(q){car.position.z=q.z;for(const wheel of wheels)wheel.rotation.x=(q.z+1.85)/.26;sweep.rotation.y=q.phase==='SCAN'?Math.sin((q.t-4.5)*3.4)*.66:0;},dispose(){[floor,chassis,metal,tyre,pcb,cyan,amber,yellow,dark,track,paper,...wireMats].forEach(m=>m.dispose());}};
 }
 
 import * as T from './assets/robot-playground-three.module.min.js';
@@ -250,14 +290,17 @@ const motion={...original,...extra};
 let renderer;
 try{renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});}
 catch{ $('fallback').hidden=false; }
-const scene=new T.Scene();const camera=new T.PerspectiveCamera(39,1,.05,120);
+const scene=new T.Scene();const camera=new T.PerspectiveCamera(37,1,.05,120);
+if(renderer){renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;}
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 scene.add(new T.HemisphereLight(0xe5fcff,0x526764,2.15));
 const light=new T.DirectionalLight(0xfff1d3,2.2);light.position.set(-4,9,6);scene.add(light);
-const blue=new T.DirectionalLight(0xafdaff,1.7);blue.position.set(5,3,-5);scene.add(blue);
+const blue=new T.DirectionalLight(0x80baff,3.0);blue.position.set(5,5,-5);scene.add(blue);
+const fill=new T.DirectionalLight(0x8eefff,1.15);fill.position.set(-6,2,4);scene.add(fill);
 const C={metal:0x35434a,rail:0x203039,light:0xa1b3ba,orange:0xe87924,orangeDark:0xac480f,green:0x8df2bf,base:0x4c6267,ink:0x152630};
 const M=(color,roughness=.47,metalness=.09)=>new T.MeshStandardMaterial({color,roughness,metalness});
 const m={rail:M(C.rail,.37,.52),edge:M(C.metal),steel:M(C.light,.28,.58),orange:M(C.orange,.38,.22),orangeDark:M(C.orangeDark),rubber:M(C.ink),mint:M(C.green),desk:M(0x9a7048,.8),pad:M(0x3c6174),box:M(0xdab77a),lcd:new T.MeshStandardMaterial({color:0x3367ba,emissive:0x264dac,emissiveIntensity:.95}),plate:new T.MeshPhysicalMaterial({color:0xd2dfe5,transparent:true,opacity:.58,roughness:.22,metalness:.1})};
-const boxGeo=new T.BoxGeometry(1,1,1),tubeGeo=new T.CylinderGeometry(1,1,1,12),ballGeo=new T.SphereGeometry(1,18,12);
+const boxGeo=new T.BoxGeometry(1,1,1),tubeGeo=new T.CylinderGeometry(1,1,1,24),ballGeo=new T.SphereGeometry(1,24,16);
 const up=new T.Vector3(0,1,0),v=(x,y,z)=>new T.Vector3(x,y,z),between=(a,b)=>a.clone().add(b).multiplyScalar(.5);
 function mesh(g,mat,parent){const o=new T.Mesh(g,mat);parent.add(o);return o;}
 function box(parent,mat,x,y,z,at){const b=mesh(boxGeo,mat,parent);b.scale.set(x,y,z);b.position.copy(at);return b;}
@@ -277,7 +320,23 @@ const floor=new T.GridHelper(24,48,0x3c646b,0x2d464c);floor.position.y=-.22;floo
 let active='delta',model,spec,frames=[],duration=0,cursor=0,playing=false,lastTime,needsDraw=true;
 let angle=.76,elev=.48,dist=1,drag=null,car2d=new URLSearchParams(location.search).get('view')==='2d',contextLost=false;
 const poster=$('car-poster'), carView=$('car-view');
-function showMode(){const car=active==='car',show=car&&(car2d||!renderer||!model||contextLost);poster.hidden=!show;carView.hidden=!car||!renderer||!model||contextLost;carView.textContent=show?'Try 3D':'Switch to 2D';$('fallback').hidden=car||!!model;stage.classList.toggle('car-flat',show);}
+const presets=[...document.querySelectorAll('[data-view]')];
+let view={angle,elev,dist},cameraNow={...view},lastDraw,modeReveal;
+const defaultView=()=>({angle:active==='car'?1.12:active==='alien'?.33:active==='water'?.5:active==='delta'?.72:.70,
+ elev:active==='car'?.41:active==='alien'?.28:active==='water'?.34:active==='delta'?.37:.48,
+ dist:active==='car'?.73:active==='alien'?.86:active==='water'?.9:1});
+function selectView(id,snap=false){
+ const original=defaultView();
+ view=id==='front'?{...original,angle:0,elev:.23}:id==='top'?{...original,angle:0,elev:1.48,dist:Math.max(.86,original.dist)}:original;
+ // Choose the shortest path even after several manual orbits.
+ angle=cameraNow.angle+Math.atan2(Math.sin(view.angle-cameraNow.angle),Math.cos(view.angle-cameraNow.angle));elev=view.elev;dist=view.dist;
+ for(const button of presets)button.setAttribute('aria-pressed',String(button.dataset.view===id));
+ if(snap||reducedMotion.matches)cameraNow={angle,elev,dist};
+ needsDraw=true;
+}
+for(const button of presets)button.addEventListener('click',()=>selectView(button.dataset.view));
+function clearView(){for(const button of presets)button.setAttribute('aria-pressed','false');}
+function showMode(){const car=active==='car',show=car&&(car2d||!renderer||!model||contextLost);poster.hidden=!show;carView.hidden=!car||!renderer||!model||contextLost;carView.textContent=show?'Try 3D':'Switch to 2D';$('fallback').hidden=car||!!model;stage.classList.toggle('car-flat',show);for(const b of presets)b.disabled=show||!model||contextLost;}
 carView.addEventListener('click',()=>{car2d=!car2d;showMode();needsDraw=true;});
 const parsedPhase=s=>String(s||'Ready').replace(/[_-]/g,' ').replace(/^./,x=>x.toUpperCase());
 const modes=['delta','abb','coin','scrabble','car','alien','water'];
@@ -286,7 +345,7 @@ const meta={
  delta:{title:'Linear Delta',summary:'Three vertical carriages move paired linkages so the platform traces a circle.',method:'Circle and carriage positions derived from the Arduino sketch. Frame and pen are illustrative.',metrics:['TOOL X','TOOL Y']},
  abb:{title:'ABB arm',summary:'A suction tool moves four parts from the camera area to two columns with two layers.',method:'Pick sequence and taught slots come from the RAPID exercise. Pickup coordinates are examples and joint poses are illustrative.',metrics:['PARTS PLACED','TOOL YAW']},
  coin:{title:'ABB coin sorting',summary:'The suction cup picks sample coins and drops them in denomination-specific bins.',method:'This replay illustrates the lab’s camera-based classification. Coin detections are examples; joint poses are not controller telemetry.',metrics:['COINS SORTED','CURRENT COIN']},
- alien:{title:'Alien Communicator',summary:'My EG-110 Arduino Mega project. An ultrasonic sensor picks a red, yellow or green LED by distance, three buttons put faces on an 8×8 LED matrix, and a servo waves a hand.',method:'Distances and button presses are sample inputs. The LED thresholds, matrix patterns and 100° to 140° hand range come from the sketch. The wave is sped up and the case is modeled from my CAD drawing.',metrics:['SAMPLE DISTANCE','LIT LED']},
+ alien:{title:'Alien Communicator',summary:'My EG-110 Arduino Mega project. An ultrasonic sensor picks a red, yellow or green LED by distance, three buttons put faces on an 8×8 LED matrix, and a servo waves a hand.',method:'Distances and button presses are sample inputs. The LED thresholds, matrix patterns and 100° to 140° hand range come from the sketch. The wave is sped up. The case and the electronics cutaway are modeled from my prototype photos; the wiring layout is illustrative.',metrics:['SAMPLE DISTANCE','LIT LED']},
  water:{title:'Water Tracker',summary:'My engineering class Arduino project, nicknamed HydroHomie. An ultrasonic sensor on the rim measures the distance down to the water, and a 16×2 LCD shows the distance and the volume in liters.',method:'Water levels are sample inputs. The 24.3 cm tank height, 12 cm radius, volume formula and one-second updates come from the sketch. The tank, pitcher and wiring are illustrative.',metrics:['LCD DISTANCE','LCD VOLUME']},
  scrabble:{title:'ABB Scrabble tiles',summary:'The suction cup lifts letter tiles and places them in the layout from the class exercise.',method:'The layout follows the exercise data. Tile spread, robot body and interpolated joint poses are illustrative.',metrics:['TILES PLACED','CURRENT TILE']},
 
@@ -317,6 +376,15 @@ function getDelta(spec,rows){
   const groove=box(g,m.steel,.035,5.22,.035,v(a.x*.94,2.83,a.z*.94));
   groove.rotation.y=k*2.094;
   const foot=cyl(g,m.edge,.23,.13,v(a.x,.18,a.z));
+  const axis=[m.mint,m.lcd,m.orange][k];
+  const inward=v(-a.x,0,-a.z).normalize(), across=v(-inward.z,0,inward.x);
+  for(const off of [-.062,.062]){
+   const trim=a.clone().addScaledVector(inward,.12).addScaledVector(across,off);trim.y=2.82;
+   box(g,m.edge,.02,5.15,.02,trim);
+  }
+  const endcap=a.clone().addScaledVector(inward,.095);endcap.y=5.48;
+  box(g,axis,.16,.075,.16,endcap);
+  for(const off of [-.13,.13])cyl(g,m.steel,.032,.045,v(a.x+off,.258,a.z));
   const car=box(g,m.steel,.30,.23,.29,v(a.x,3,a.z));cars.push(car);
   ends.push([ball(g,m.edge,.062,v(0,0,0)),ball(g,m.edge,.062,v(0,0,0))]);
   rods.push([rod(g,m.edge),rod(g,m.edge)]);
@@ -366,6 +434,11 @@ function getAbb(spec,rows){
  const lower=cyl(g,m.orangeDark,.55,.24,baseXZ.clone().add(v(0,.115,0)));
  const rot=cyl(g,m.orange,.40,.30,baseXZ.clone().add(v(0,.33,0)));
  const body=box(g,m.orange,.57,.65,.54,baseXZ.clone().add(v(0,.63,0)));
+ const vent=new T.Group();g.add(vent);vent.position.copy(body.position);
+ box(vent,m.orangeDark,.34,.29,.038,v(0,-.06,.274));
+ for(let j=0;j<4;j++)box(vent,m.rubber,.25,.014,.012,v(0,-.145+j*.053,.298));
+ for(const x of [-.129,.129])for(const y of [-.164,.05])ball(vent,m.steel,.025,v(x,y,.300));
+ cyl(g,m.steel,.435,.036,baseXZ.clone().add(v(0,.243,0)));
  const sj=ball(g,m.orange,.39,shoulder);
  // Photo reference: the googly eye stickers are on the large round shoulder housing, not the wrist.
  const disk=ball(g,m.orangeDark,[.285,.28,.095],v(0,0,0));
@@ -461,7 +534,7 @@ function getAbb(spec,rows){
  return {g,target:v(0,1.2,0),radius:10,dispose(){for(const t of topTextures)t.dispose();},set(q){
   const tip=p(q.tcp),wr=tip.clone().add(v(0,.34,0)),ep=elbowPos(shoulder,wr);
   const at=between(shoulder,ep);const sideways=v(wr.z-baseXZ.z,0,-(wr.x-baseXZ.x)).normalize();
-  body.rotation.y=Math.atan2(wr.x-baseXZ.x,wr.z-baseXZ.z);
+  body.rotation.y=Math.atan2(wr.x-baseXZ.x,wr.z-baseXZ.z);vent.rotation.y=body.rotation.y;
   const stickerYaw=.63+.20*Math.sin(body.rotation.y);
   const normal=v(Math.sin(stickerYaw),0,Math.cos(stickerYaw));
   disk.position.copy(shoulder).addScaledVector(normal,.305);disk.rotation.y=stickerYaw;
@@ -526,45 +599,56 @@ function activate(name){
  model=null;
  if(renderer&&frames.length){try{model=name==='delta'?getDelta(spec,frames):name==='car'?carModel(T):name==='alien'?alienModel(T):name==='water'?waterModel(T):getAbb(spec,frames);if(name==='car'||name==='alien'||name==='water')scene.add(model.g);}catch(e){console.error(e);}}
  if(!model){$('fallback').hidden=false;$('fallback').innerHTML=frames.length ? '<strong>3D graphics aren’t available here.</strong><p>You can still scrub through the replay and read each step.</p>' : '<strong>Replay data couldn’t load.</strong><p>Reload the page to try again.</p>';}else $('fallback').hidden=true;
- angle=name==='car'?1.12:name==='alien'?.62:name==='water'?.5:name==='delta'?.72:.70;elev=name==='car'?.41:name==='alien'?.36:name==='water'?.34:name==='delta'?.37:.48;dist=name==='car'?.73:name==='alien'?.86:name==='water'?.9:1;showMode();
+ selectView('orbit',true);showMode();
+ if(renderer&&model&&!(active==='car'&&car2d)&&!reducedMotion.matches&&typeof renderer.domElement.animate==='function'){
+  modeReveal?.cancel();modeReveal=renderer.domElement.animate([{opacity:.28,transform:'scale(1.022)'},{opacity:1,transform:'scale(1)'}],{duration:360,easing:'cubic-bezier(.22,.65,.28,1)'});
+ }
  setPlaying(false);needsDraw=true;
 }
 if(renderer){
  renderer.setPixelRatio(Math.min(1.65,window.devicePixelRatio||1));stage.prepend(renderer.domElement);
  const cv=renderer.domElement;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();contextLost=true;showMode();});cv.addEventListener('webglcontextrestored',()=>{contextLost=false;showMode();needsDraw=true;});cv.setAttribute('aria-label','3D robot model');cv.setAttribute('role','img');cv.tabIndex=0;cv.setAttribute('aria-description','Use arrow keys to orbit and plus or minus to zoom.');
- cv.addEventListener('keydown',e=>{const k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','_'].includes(k))return;e.preventDefault();if(k==='ArrowLeft')angle-=.16;if(k==='ArrowRight')angle+=.16;if(k==='ArrowUp')elev=Math.min(1.28,elev+.1);if(k==='ArrowDown')elev=Math.max(.13,elev-.1);if(k==='+'||k==='=')dist=Math.max(.60,dist-.1);if(k==='-'||k==='_')dist=Math.min(1.55,dist+.1);needsDraw=true;});
+ cv.addEventListener('keydown',e=>{const k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','_'].includes(k))return;e.preventDefault();clearView();if(k==='ArrowLeft')angle-=.16;if(k==='ArrowRight')angle+=.16;if(k==='ArrowUp')elev=Math.min(1.28,elev+.1);if(k==='ArrowDown')elev=Math.max(.13,elev-.1);if(k==='+'||k==='=')dist=Math.max(.60,dist-.1);if(k==='-'||k==='_')dist=Math.min(1.55,dist+.1);needsDraw=true;});
  cv.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);});
  cv.addEventListener('pointermove',e=>{
   if(!drag||drag.id!==e.pointerId)return;
-  angle-=(e.clientX-drag.x)*.009;elev=Math.max(.13,Math.min(1.28,elev+(e.clientY-drag.y)*.007));
+  clearView();angle-=(e.clientX-drag.x)*.009;elev=Math.max(.13,Math.min(1.28,elev+(e.clientY-drag.y)*.007));
   drag={id:drag.id,x:e.clientX,y:e.clientY};needsDraw=true;
  });
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,()=>{drag=null;});
- cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(.60,Math.min(1.55,dist*Math.exp(e.deltaY*.001)));needsDraw=true;},{passive:false});
+ cv.addEventListener('wheel',e=>{e.preventDefault();clearView();dist=Math.max(.60,Math.min(1.55,dist*Math.exp(e.deltaY*.001)));needsDraw=true;},{passive:false});
  function resize(){
   const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);
   camera.aspect=w/h;camera.updateProjectionMatrix();needsDraw=true;
  }
  new ResizeObserver(resize).observe(stage);resize();
 }
-function draw(){
+function draw(now){
  if(!renderer||!model||contextLost||(active==='car'&&car2d))return;
- let r=model.radius*dist*Math.max(1,.97/camera.aspect);
+ const smoothing=reducedMotion.matches?1:1-Math.exp(-Math.min(40,Math.max(1,now-(lastDraw??now-16)))/70);
+ lastDraw=now;
+ const dest={angle,elev,dist};
+ for(const key of Object.keys(dest)){
+  const delta=dest[key]-cameraNow[key];cameraNow[key]+=Math.abs(delta)<.0005?delta:delta*smoothing;
+  if(cameraNow[key]!==dest[key])needsDraw=true;
+ }
+ const {angle:a,elev:e,dist:d}=cameraNow;
+ let r=model.radius*d*Math.max(1,.97/camera.aspect);
  let target=model.target;
- camera.position.set(target.x+Math.sin(angle)*Math.cos(elev)*r,target.y+Math.sin(elev)*r,target.z+Math.cos(angle)*Math.cos(elev)*r);
+ camera.position.set(target.x+Math.sin(a)*Math.cos(e)*r,target.y+Math.sin(e)*r,target.z+Math.cos(a)*Math.cos(e)*r);
  camera.lookAt(target);try{renderer.render(scene,camera);}catch(e){if(active==='car'){contextLost=true;showMode();}else console.error(e);}
 }
 function loop(now){
  requestAnimationFrame(loop);
  if(playing){if(lastTime!==undefined){cursor=Math.min(duration,cursor+(now-lastTime)/1000*Number($('speed').value));if(cursor>=duration)setPlaying(false);else drive();}if(playing)lastTime=now;}
- if(needsDraw){needsDraw=false;draw();}
+ if(needsDraw){needsDraw=false;draw(now);}
 }
 for(const n of modes)$(n).addEventListener('click',()=>activate(n));
 $('toggle').addEventListener('click',()=>{if(!frames.length)return;if(!playing&&cursor>=duration)cursor=0;setPlaying(!playing);});
 $('restart').addEventListener('click',()=>{cursor=0;setPlaying(false);drive();});
 $('scrub').addEventListener('input',e=>{cursor=Number(e.currentTarget.value)/1000*duration;setPlaying(false);});
-for(const [id,d] of [['rotate-left',-1],['rotate-right',1]])$(id).addEventListener('click',()=>{angle+=d*.35;needsDraw=true;});
-$('reset-camera').addEventListener('click',()=>{angle=active==='car'?1.12:active==='alien'?.62:active==='water'?.5:active==='delta'?.72:.70;elev=active==='car'?.41:active==='alien'?.36:active==='water'?.34:active==='delta'?.37:.48;dist=active==='car'?.73:active==='alien'?.86:active==='water'?.9:1;needsDraw=true;});
+for(const [id,d] of [['rotate-left',-1],['rotate-right',1]])$(id).addEventListener('click',()=>{clearView();angle+=d*.35;needsDraw=true;});
+$('reset-camera').addEventListener('click',()=>selectView('orbit'));
 const initial=new URLSearchParams(location.search).get('lab')||location.hash.slice(1);activate(modes.includes(initial)?initial:'delta');document.documentElement.classList.add('replay-ready');
 requestAnimationFrame(loop);
 

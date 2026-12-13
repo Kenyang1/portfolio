@@ -5,8 +5,20 @@
 .ai-links a{background:#fffaf3;border:2px solid #19141d;border-radius:.65rem;box-shadow:3px 3px 0 #19141d;color:#21182b;text-decoration:none;min-width:0;min-height:46px;display:flex;align-items:center;justify-content:center;gap:.3rem;transition:background-color .2s}
 .ai-links a{min-height:clamp(46px,9vw,57px);padding:.4rem}
 .ai-links .ai-brand-logo{display:block;width:clamp(22px,5.5vw,28px);height:clamp(22px,5.5vw,28px);object-fit:contain;flex:none}
-.ai-links a:hover{background:#e6deff}
-.ask-ai a:focus-visible,.ai-prompt button:focus-visible,.photo-deck:focus-visible,.contribution-graph:focus-visible{outline:3px solid #5639aa;outline-offset:4px}
+/* Brand accents are only shown during interaction; keep the comic ink border and shadow. */
+.ai-links [data-ai-brand="chatgpt"]{--ai-highlight:#10a37f}
+.ai-links [data-ai-brand="claude"]{--ai-highlight:#d97757}
+.ai-links [data-ai-brand="gemini"]{--ai-highlight:#4285f4}
+.ai-links [data-ai-brand="perplexity"]{--ai-highlight:#20808d}
+.ai-links [data-ai-brand="grok"]{--ai-highlight:#000}
+.ai-links a[data-ai-brand]:is(:active,:focus-visible){background-color:var(--ai-highlight)}
+.ai-links a[data-ai-brand]:is(:active,:focus-visible) .ai-brand-logo{filter:brightness(0) invert(1)}
+.ai-links a[data-ai-brand]:focus-visible{outline:3px solid #19141d;outline-offset:4px}
+@media (hover:hover){
+  .ai-links a[data-ai-brand]:hover{background-color:var(--ai-highlight)}
+  .ai-links a[data-ai-brand]:hover .ai-brand-logo{filter:brightness(0) invert(1)}
+}
+.ai-prompt button:focus-visible,.photo-deck:focus-visible,.contribution-graph:focus-visible{outline:3px solid #5639aa;outline-offset:4px}
 .ai-prompt{margin-top:.85rem;font-size:.78rem;color:#302446;line-height:1.5}
 .ai-prompt summary{cursor:pointer;display:list-item;width:fit-content}
 .ai-prompt p,.ai-prompt blockquote{margin:.55rem 0}
@@ -76,4 +88,195 @@
 /* Keep Connect cards readable even when an observer misses a reveal update. */
 @media (prefers-reduced-motion:no-preference){
   .can-reveal .connect-section [data-reveal].is-out:not(:focus-within){opacity:.74}
+}
+
+/* Comic-book foil booster that opens into the existing swipe deck. */
+.photo-gallery { position: relative; display: flow-root; }
+.photo-pack-trigger {
+  --pack-art: url("./assets/photo-booster-pack-art.webp");
+  --seal-size: 13.54cqw;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  isolation: isolate;
+  width: min(calc(100% - 1.6rem), 16rem);
+  aspect-ratio: 1012 / 1863;
+  margin: 1.2rem auto 1.45rem;
+  padding: 0;
+  background: transparent;
+  border: 2px solid #1b1620;
+  border-radius: 6px;
+  box-shadow: 5px 6px 0 #1b1620;
+  cursor: pointer;
+}
+.photo-pack-trigger[hidden], .photo-pack-cards[hidden],
+.photo-pack-shuffle[hidden], .photo-pack-close[hidden] { display: none; }
+.photo-pack-trigger:focus-visible, .photo-pack-controls button:focus-visible,
+.photo-pack-cards .photo-deck:focus-visible {
+  outline: 3px solid #1b1620;
+  outline-offset: 5px;
+}
+.photo-pack-cards .photo-deck[data-opened-by-pointer]:focus { outline: none; }
+/* Both slices show the same submitted picture. Only the top strip tears off. */
+.photo-pack-seal, .photo-pack-art {
+  width: 100%;
+  background-image: var(--pack-art);
+  background-repeat: no-repeat;
+  background-size: 126.48% auto;
+  background-color: #1c1638;
+}
+.photo-pack-seal {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 var(--seal-size);
+  border-radius: 4px 4px 0 0;
+  background-position: -6.52cqw -6.03cqw;
+  transform-origin: left bottom;
+}
+.photo-pack-art {
+  flex: 1;
+  border-radius: 0 0 4px 4px;
+  background-position: -6.52cqw calc(-6.03cqw - var(--seal-size));
+}
+.photo-pack-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 7.25rem));
+  align-items: center;
+  justify-content: center;
+  gap: .65rem .8rem;
+  padding: 0 .75rem .85rem;
+}
+.photo-pack-counter {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: .8rem;
+}
+.photo-pack-controls .portfolio-btn {
+  min-height: 44px;
+  padding: .48rem .65rem;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 720;
+  white-space: nowrap;
+  border: 2px solid var(--comic-ink);
+  box-shadow: 2px 3px 0 var(--comic-ink);
+  cursor: pointer;
+}
+.photo-pack-cards .photo-card { background: #fff; }
+/* One staged motion: peel at the seam, lift the cards, then lower the wrapper. */
+.photo-gallery.is-opening .photo-pack-trigger {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 1.2rem;
+  margin: 0;
+  translate: -50% 0;
+  transform: none;
+  pointer-events: none;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.photo-gallery.is-opening .photo-pack-seal {
+  transform-origin: 0 100%;
+  animation: photo-seal-peel 530ms cubic-bezier(.33,.12,.28,1) both;
+}
+.photo-gallery.is-opening .photo-pack-art {
+  box-shadow: 5px 6px 0 #1b1620, inset 0 0 0 1px #1b1620;
+  transform-origin: 50% 12%;
+  animation: photo-wrapper-release 760ms cubic-bezier(.4,.03,.29,1) both;
+}
+.photo-gallery.is-opening .photo-pack-cards { pointer-events: none; }
+.photo-gallery.is-opening .photo-deck {
+  z-index: 7;
+  animation: photo-deck-rise 560ms 230ms cubic-bezier(.19,.72,.28,1) both;
+}
+.photo-gallery.is-opening .photo-pack-controls {
+  animation: photo-controls-in 240ms 570ms ease-out both;
+}
+@keyframes photo-seal-peel {
+  0% { opacity: 1; transform: none; }
+  17% { opacity: 1; transform: perspective(420px) rotateY(-3deg) rotate(-3deg); }
+  54% { opacity: 1; transform: perspective(420px) translate(4px,-6px) rotateX(28deg) rotate(-11deg); }
+  78% { opacity: .88; transform: perspective(420px) translate(28px,-17px) rotateX(40deg) rotate(-16deg); }
+  100% { opacity: 0; transform: perspective(420px) translate(66px,-28px) rotateX(57deg) rotate(-22deg); }
+}
+@keyframes photo-wrapper-release {
+  0%, 31% { opacity: 1; transform: none; }
+  61% { opacity: 1; transform: translateY(8px) rotate(1.5deg); }
+  100% { opacity: 0; transform: translateY(42px) rotate(4deg) scale(.96); }
+}
+@keyframes photo-deck-rise {
+  0% { opacity: 0; transform: perspective(850px) translateY(39px) rotateX(13deg) scale(.88); }
+  35% { opacity: .92; }
+  76% { opacity: 1; transform: perspective(850px) translateY(-3px) rotateX(0deg) scale(1); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes photo-controls-in {
+  0% { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: none; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .photo-pack-trigger { transition: transform .2s ease; }
+  .photo-pack-trigger:hover { transform: translateY(-3px) rotate(-2deg); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .photo-gallery.is-opening :is(.photo-pack-seal,.photo-pack-art,.photo-deck,.photo-pack-controls) { animation: none; }
+}
+
+/* Reseal the printed wrapper while the open deck is still holding the layout. */
+.photo-gallery.is-closing .photo-pack-trigger {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 1.2rem;
+  margin: 0;
+  translate: -50% 0;
+  transform: none;
+  pointer-events: none;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.photo-gallery.is-closing .photo-pack-art {
+  box-shadow: 5px 6px 0 #1b1620, inset 0 0 0 1px #1b1620;
+  transform-origin: center top;
+  animation: photo-wrapper-return 545ms 70ms cubic-bezier(.2,.7,.25,1) both;
+}
+.photo-gallery.is-closing .photo-pack-seal {
+  animation: photo-seal-close 270ms 380ms cubic-bezier(.23,.74,.25,1) both;
+}
+.photo-gallery.is-closing .photo-deck {
+  z-index: 7;
+  animation: photo-deck-tuck 480ms cubic-bezier(.46,.03,.4,1) both;
+}
+.photo-gallery.is-closing .photo-pack-controls {
+  animation: photo-controls-out 160ms ease-out both;
+}
+.photo-gallery.is-closing .photo-pack-cards,
+.photo-gallery.is-shuffling .photo-deck { pointer-events: none; }
+.photo-gallery.is-shuffling .photo-card { transition: none; }
+@keyframes photo-deck-tuck {
+  0% { opacity: 1; transform: none; }
+  30% { opacity: 1; transform: perspective(850px) translateY(-10px) scale(.98); }
+  77% { opacity: .7; transform: perspective(850px) translateY(24px) rotateX(-5deg) scale(.7); }
+  100% { opacity: 0; transform: perspective(850px) translateY(38px) rotateX(-9deg) scale(.58); }
+}
+@keyframes photo-wrapper-return {
+  0% { opacity: 0; transform: translateY(31px) rotate(3deg) scale(.94); }
+  64% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes photo-seal-close {
+  0% { opacity: 0; transform: perspective(420px) translate(27px,-13px) rotateX(39deg) rotate(-13deg); }
+  70% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes photo-controls-out {
+  0% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(4px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .photo-gallery.is-closing :is(.photo-pack-seal,.photo-pack-art,.photo-deck,.photo-pack-controls) { animation: none; }
 }
