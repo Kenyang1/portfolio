@@ -7,7 +7,7 @@
 <title>Robot Playground · Kenyang Lual</title>
 <meta name="description" content="Seven machines from Kenyang Lual's robotics classes, rebuilt in 3D. Watch each program run, or take the controls.">
 <link rel="preload" href="assets/robot-playground-anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/robot-playground-style.css?v=light1">
+<link rel="stylesheet" href="assets/robot-playground-style.css?v=light2">
 <script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embedded');</script>
 </head>
 <body>
@@ -59,8 +59,9 @@
  <div class="views"><button data-view="orbit">Default view</button><button data-view="front">Front</button><button data-view="top">Top</button></div>
  <p class="fine">Simulation only. Nothing here connects to hardware. Drag to turn the table, pinch or scroll to zoom, tap the water for ripples.</p>
 </dialog>
+<aside id="no3d" hidden><p id="no3d-why"></p><p id="no3d-code"></p></aside>
 <p id="live" class="sr" aria-live="polite"></p>
 <noscript><p class="nojs">This page draws its machines with JavaScript. Turn it on to see them.</p></noscript>
-<script type="module" src="assets/robot-playground-app.mjs?v=light1"></script>
+<script type="module" src="assets/robot-playground-app.mjs?v=light2"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@ export function dissolvable(mat,cut){
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vCW;uniform float uCut;uniform vec3 uHot;'+NOISE)
    .replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
  float cutEdge=0.;
- if(uCut<1.9){float cf=vCW.y*.21+(vn(vCW*4.5)*.6+vn(vCW*13.)*.4-.5)*.55+.12;if(cf>uCut)discard;cutEdge=smoothstep(.075,0.,uCut-cf);}`)
+ if(uCut<1.9){float cf=vCW.y*.21+(vn(vCW*4.5)*.6+vn(vCW*13.)*.4-.5)*.55+.12;if(cf>uCut)discard;cutEdge=1.-smoothstep(0.,.075,uCut-cf);}`)
    .replace('#include <opaque_fragment>','outgoingLight+=uHot*cutEdge*3.;\n#include <opaque_fragment>');
  };
  mat.customProgramCacheKey=()=>'cut';
@@ -32,11 +32,11 @@ export function dissolvable(mat,cut){
 const FULL='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 
 export class Stage{
- constructor(canvas,{phone=false,calm=false}={}){
+ constructor(canvas,{phone=false,calm=false,low=false}={}){
   this.phone=phone;this.calm=calm;this.canvas=canvas;
   const r=this.r=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
   r.toneMapping=T.NoToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.shadowMap.autoUpdate=false;
-  this.count=phone?44000:120000;this.scale=1;this.time=0;
+  this.count=phone?44000:120000;this.scale=phone?1:low?.5:.8;this.detail=low?.35:phone?1:.6;this.time=0;
   this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(30,1,.3,90);this.mirror=new T.PerspectiveCamera();
   this.rig={az:0,el:.12,dist:11,yaw:0,ty:1.9,zoom:1,az1:0,el1:.12,dist1:11,ty1:1.9,zoom1:1,vAz:0,vEl:0,halfW:2.4};
   this.pal=null;this.palA=null;this.palB=null;this.model=null;this.old=null;this.morph=1;this.dust=0;this.dust1=0;
@@ -91,13 +91,13 @@ export class Stage{
    vec2 N=swell(vFW.xz)*.0045;float ring=0.;
    for(int i=0;i<6;i++){vec4 q=uRip[i];float age=uT-q.z;if(age<0.||age>7.)continue;
     vec2 v=vFW.xz-q.xy;float r=length(v)+.001,x=r-age*1.5;float w=q.w*exp(-x*x*3.2)*exp(-age*.75)*smoothstep(0.,.25,age+.05);
-    N+=v/r*cos(x*13.)*w*.05;ring+=w*pow(.5+.5*cos(x*13.),5.);}
+    N+=v/r*cos(x*13.)*w*.05;ring+=w*pow(max(.5+.5*cos(x*13.),0.),5.);}
    vec3 V=normalize(cameraPosition-vFW);float vy=max(V.y,.02),far=length(cameraPosition-vFW);
    vec2 uvR=vRC.xy/vRC.w+vec2(dot(N,uR.xz),-dot(N,uF.xz)*2.2);
    float jit=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;vec3 rf=vec3(0.);float lod=1.7+1.6*smoothstep(6.,20.,far),sm=.006+.05*vy;
    for(int i=-3;i<=3;i++){float k=float(i);rf+=textureLod(uRefl,uvR+vec2(0.,(k+jit)*sm*.34),lod).rgb*exp(-k*k*.18);}
    rf/=4.02;
-   float fr=mix(.34,.96,pow(1.-vy,2.4));
+   float fr=mix(.34,.96,pow(max(1.-vy,0.),2.4));
    outgoingLight=rf*fr+uWall*.010+uCore*ring*.12;
    outgoingLight*=1.-smoothstep(14.,30.,length(vFW.xz))*.8;
    #include <opaque_fragment>`);
@@ -131,7 +131,7 @@ export class Stage{
   const o=new T.Points(g,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:this.mu,
    vertexShader:`attribute float aS;uniform float uT,uPx;varying float vA;
    void main(){vec3 p=position;float t=uT*(.05+.06*aS);p.y=mod(p.y+t*1.4,6.5);p.x+=sin(t*2.+aS*40.)*.5;p.z+=cos(t*1.7+aS*70.)*.5;
-    vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;float blur=smoothstep(9.,3.,-m.z);
+    vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;float blur=1.-smoothstep(3.,9.,-m.z);
     gl_PointSize=uPx*(.012+.022*aS*aS+.09*blur)/-m.z;vA=(.32+.3*sin(uT*(.6+aS)+aS*50.))*smoothstep(0.,.7,p.y)*(1.-smoothstep(5.2,6.5,p.y))*mix(1.,.12,blur);}`,
    fragmentShader:'uniform vec3 uCore;varying float vA;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;gl_FragColor=vec4(uCore*vA*(1.-r)*.9,1.);}'}));
   o.frustumCulled=false;o.renderOrder=5;this.scene.add(o);
@@ -166,14 +166,14 @@ export class Stage{
     p+=(n*.22+vec3(0.,.75,0.)+flow(p*1.3+aR.xyz*3.,uT*.4)*.28)*life*loose*life;
     p+=n*(.006+.01*(1.-uSolid)*sin(uT*1.3+aR.x*30.)*uCalm);
     // a tap sends a shell of pressure through the grains
-    vec3 q=p-uShock.xyz;float qr=length(q)+.001,age=uT-uShock.w,w=exp(-pow(qr-age*4.2,2.)*5.)*exp(-age*1.4)*step(0.,age);
+    vec3 q=p-uShock.xyz;float qr=length(q)+.001,age=uT-uShock.w,wx=qr-age*4.2,w=exp(-wx*wx*5.)*exp(-age*1.4)*step(0.,age);
     p+=q/qr*w*.42+vec3(0.,w*.12,0.);
     float on=max(step(aR.x,mix(1.,.16,uSolid)),smoothstep(0.,.2,fly));
     float fade=mix(1.,sin(3.14159*life),loose)*mix(1.,mix(.0,1.,loose),uSolid*(1.-smoothstep(0.,.25,fly)));
     fade=max(fade,w*.9*step(aR.x,.5));
     vec4 v=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;
     vec3 V=normalize(cameraPosition-p);vec4 col=mix(aCA,aCB,s);vec3 base=col.rgb*col.rgb;
-    float nl=max(dot(n,uL),0.),rim=pow(1.-abs(dot(n,V)),2.)*(.35+.65*max(dot(n,uF),0.));
+    float nl=max(dot(n,uL),0.),ed=max(1.-abs(dot(n,V)),0.),rim=ed*ed*(.35+.65*max(dot(n,uF),0.));
     base=max(base,vec3(.045));
     vec3 lit=base*(.30+1.7*nl)+uEdge*rim*.55+uCore*rim*rim*.5+base*col.a*2.6;
     lit=mix(lit,uCore*.95,loose*.85);lit=mix(lit,mix(uEdge,uCore,aR.y)*(.55+.9*aR.z),smoothstep(.0,.9,fly)*.5);
@@ -227,7 +227,7 @@ export class Stage{
   this.fsc=new T.Scene();this.fcam=new T.Camera();this.quad=new T.Mesh(new T.PlaneGeometry(2,2));this.quad.frustumCulled=false;this.fsc.add(this.quad);
   const S=(u,f)=>new T.ShaderMaterial({uniforms:u,vertexShader:FULL,fragmentShader:'varying vec2 vUv;'+f,depthTest:false,depthWrite:false});
   this.down=S({t:{value:null},px:{value:new T.Vector2()},first:{value:0}},`uniform sampler2D t;uniform vec2 px;uniform float first;
-   vec3 s(float x,float y){return min(texture2D(t,vUv+px*vec2(x,y)).rgb,vec3(24.));}
+   vec3 s(float x,float y){return min(max(texture2D(t,vUv+px*vec2(x,y)).rgb,vec3(0.)),vec3(24.));}
    void main(){vec3 c=s(0.,0.)*.25+(s(-1.,-1.)+s(1.,-1.)+s(-1.,1.)+s(1.,1.))*.125+(s(-2.,0.)+s(2.,0.)+s(0.,2.)+s(0.,-2.))*.0625;
     if(first>.5){float l=max(c.r,max(c.g,c.b));c*=.05+.95*smoothstep(1.05,2.2,l);}gl_FragColor=vec4(c,1.);}`);
   this.up=S({t:{value:null},px:{value:new T.Vector2()},k:{value:1}},`uniform sampler2D t;uniform vec2 px;uniform float k;
@@ -237,12 +237,14 @@ export class Stage{
   this.fin=S({t:{value:null},b:{value:null},uT:this.wu.uT,asp:{value:1},fade:{value:0},uWall:this.wu.uWall},`uniform sampler2D t,b;uniform float uT,asp,fade;uniform vec3 uWall;
    float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
    vec3 film(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
-   void main(){vec2 q=vUv-.5;vec3 c=texture2D(t,vUv).rgb+texture2D(b,vUv).rgb*.30;
+   void main(){vec2 q=vUv-.5;vec3 c=max(texture2D(t,vUv).rgb,vec3(0.))+max(texture2D(b,vUv).rgb,vec3(0.))*.30;
     q.x*=mix(1.,asp,.35);c*=1.-smoothstep(.32,1.02,length(q))*.55;
     c=mix(uWall*.25,c,fade);
     c=film(c*.80);c=mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));
     c+=(h(gl_FragCoord.xy+fract(uT)*91.)-.5)*.022;gl_FragColor=vec4(c,1.);}`);
  }
+ /** Let the driver build shaders in the background, so slow desktops don't freeze on the first frame. */
+ warm(model=this.model){const q=this.r;q.setRenderTarget(this.rt);const p=q.compileAsync(model===this.model?this.scene:model.group,this.camera,this.scene);q.setRenderTarget(null);return Promise.race([p,new Promise(r=>setTimeout(r,15000))]);}
  pass(mat,target){this.quad.material=mat;this.r.setRenderTarget(target);this.r.render(this.fsc,this.fcam);}
  resize(w,h,shift={x:0,y:0}){
   this.w=w;this.h=h;const cap=this.phone?1.6:Math.min(2,2400/Math.max(w,1)+.25),dpr=Math.min(devicePixelRatio||1,cap)*this.scale;
@@ -323,10 +325,10 @@ export class Stage{
   const v=this.mirror,q=this.r;v.copy(c,false);v.position.set(c.position.x,-c.position.y,c.position.z);v.up.set(0,-1,0);
   const L=new T.Vector3(0,ty,0);v.lookAt(L.x,-L.y,L.z);v.updateMatrixWorld();v.projectionMatrix.copy(c.projectionMatrix);v.projectionMatrix.elements[8]*=-1;v.projectionMatrixInverse.copy(v.projectionMatrix).invert();
   this.fu.uTM.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(v.projectionMatrix).multiply(v.matrixWorldInverse);
-  this.floor.visible=false;this.cu.uPx.value=px*.75;this.cg.setDrawRange(0,this.count>>1);q.shadowMap.needsUpdate=true;
+  this.floor.visible=false;this.cu.uPx.value=px*.75;this.cg.setDrawRange(0,this.count*this.detail>>1);q.shadowMap.needsUpdate=true;
   q.setRenderTarget(this.refl);q.render(this.scene,v);
   // 2. the scene
-  this.floor.visible=true;this.cu.uPx.value=px*(this.phone?1.35:1);this.cg.setDrawRange(0,this.count);q.setRenderTarget(this.rt);q.render(this.scene,c);
+  this.floor.visible=true;this.cu.uPx.value=px*(this.phone?1.35:1);this.cg.setDrawRange(0,this.count*this.detail|0);q.setRenderTarget(this.rt);q.render(this.scene,c);
   // 3. glow and film
   let src=this.rt;this.mips.forEach((m,i)=>{this.down.uniforms.t.value=src.texture;this.down.uniforms.px.value.set(1/src.width,1/src.height);this.down.uniforms.first.value=i?0:1;this.pass(this.down,m);src=m;});
   q.autoClear=false;for(let i=4;i>0;i--){this.up.uniforms.t.value=this.mips[i].texture;this.up.uniforms.px.value.set(1/this.mips[i].width,1/this.mips[i].height);this.up.uniforms.k.value=.85;this.pass(this.up,this.mips[i-1]);}q.autoClear=true;
