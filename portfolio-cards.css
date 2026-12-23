@@ -315,7 +315,7 @@ button,a,button *,a *{cursor:pointer}button,a{-webkit-tap-highlight-color:transp
   #project-carousel{padding-block:8px 18px}
   .about-panel .about-card,.skills-grid .skill-tile,
   .experience-grid .career-entry .experience-card,#project-carousel .project-card,
-  .online-grid .social-box,.online-grid .social-title{
+  .online-grid .connect-card,.online-grid .social-title{
     position:relative;
     transition:scale .2s cubic-bezier(.4,0,.2,1),box-shadow .2s cubic-bezier(.4,0,.2,1),background-color .2s ease,color .2s ease;
   }
@@ -324,7 +324,7 @@ button,a,button *,a *{cursor:pointer}button,a{-webkit-tap-highlight-color:transp
     z-index:1;
     box-shadow:6px 7px 0 var(--comic-ink);
   }
-  .online-grid .social-box:hover,.online-grid .social-title:hover{
+  .online-grid .connect-card:hover,.online-grid .social-title:hover{
     z-index:1;
     box-shadow:7px 7px 0 #1b1620;
   }
@@ -336,7 +336,7 @@ button,a,button *,a *{cursor:pointer}button,a{-webkit-tap-highlight-color:transp
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .about-panel .about-card:hover,.skills-grid .skill-tile:hover,
   .experience-grid .career-entry .experience-card:hover,#project-carousel .project-card:hover,
-  .online-grid .social-box:hover,.online-grid .social-title:hover{scale:1.02}
+  .online-grid .connect-card:hover,.online-grid .social-title:hover{scale:1.02}
 }
 
 /* A looping row has no useful scrollbar endpoints; arrows and native swipes stay available. */
