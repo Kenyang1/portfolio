@@ -49,9 +49,9 @@ function choose(n,o={}){
  if(pal){const [c,e,w]=pal[n];root.style.setProperty('--core',c);root.style.setProperty('--edge',e);root.style.setProperty('--wall',w);document.querySelector('meta[name=theme-color]').content=w;}
  if(stage){try{kit=made[n]||(made[n]=kits[n]());stage.setMachine(kit,calm.matches);}catch(e){console.error(e);}}
  if(!first&&!o.silent)try{history.replaceState(null,'','#'+n);}catch{}
- clearTimeout(choose.t);setHands(hands&&!!kit,true);
+ still(n);clearTimeout(choose.t);setHands(hands&&!!kit,true);
  // let the dust settle, then run it
- if(!hands){play(false);if(!calm.matches)choose.t=setTimeout(()=>{if(!hands&&!playing&&cursor===0)play(true);},stage?2700:600);}
+ if(!hands){play(false);if(!calm.matches&&(!stage||ready))choose.t=setTimeout(()=>{if(!hands&&!playing&&cursor===0)play(true);},stage?2700:600);}
 }
 function setHands(on,force){
  if(on===hands&&!force)return;hands=on;$('watch').setAttribute('aria-pressed',String(!on));$('drive').setAttribute('aria-pressed',String(on));$('replay').hidden=on;$('hands').hidden=!on;$('stage').classList.toggle('touch',on);
@@ -115,17 +115,20 @@ addEventListener('keydown',e=>{
 });
 
 // ── the loop. It lowers resolution by itself if the device can't keep up.
-let slow=0,fast=0,frames=0;
+let slow=0,fast=0,frames=0,capped=false,ready=false;
 function loop(now){
  requestAnimationFrame(loop);const raw=(now-last)/1000;last=now;if(!(raw>0))return;const dt=Math.min(.05,raw);
  if(playing&&!hands){cursor=Math.min(len(active),cursor+Math.min(.1,raw)*speed);if(cursor>=len(active)){play(false);if(!calm.matches){clearTimeout(choose.t);choose.t=setTimeout(()=>{if(!playing&&!hands){cursor=0;play(true);}},2600);}}else pose();}
- if(!stage)return;
+ if(!stage||!ready)return;
  if(hands&&kit){const s=kit.hands.tick(dt,stage.time);put('line',s.phase+'. '+s.note);readout(s.read);if(slider&&document.activeElement!==slider)slider.value=kit.hands.slider.get();if(slider)slider.style.setProperty('--v',(slider.value-slider.min)/(slider.max-slider.min)*100+'%');}
  hum(dt);
  if(calm.matches&&!playing&&!hands&&dirty<=0)return;dirty--;
  stage.render(dt);
  if(++frames===3){$('stage').classList.add('on');}
- if(frames>40&&raw<.2){if(raw>.030)slow++;else slow=Math.max(0,slow-1.5);if(slow>28&&stage.scale>.5){slow=0;stage.scale*=.84;size();}}
+ // very slow frames count for more; a quick machine earns full resolution and all the dust
+ if(frames>12&&raw<2){if(raw>.030)slow+=Math.min(12,raw/.030);else slow=Math.max(0,slow-1.5);fast=raw<.0185?fast+1:Math.max(0,fast-6);
+  if(slow>26){slow=fast=0;capped=true;if(stage.scale>.45){stage.scale*=.82;size();}else if(stage.detail>.25)stage.detail*=.7;}
+  else if(fast>110&&!capped){fast=0;if(stage.scale<1){stage.scale=Math.min(1,stage.scale+.2);size();}stage.detail=Math.min(1,stage.detail+.2);if(stage.scale>=1&&stage.detail>=1)capped=true;}}
 }
 function size(){if(!stage)return;const w=innerWidth,h=innerHeight,narrow=w<900||h<=520;if(!w||!h)return;
  // keep the machine clear of the text: right of it on wide screens, above it on phones
@@ -148,13 +151,25 @@ document.addEventListener('visibilitychange',()=>{if(audio?.on)document.hidden?a
 const params=new URLSearchParams(location.search),want=[location.hash.slice(1),params.get('lab')].find(n=>order.includes(n))||'delta';
 addEventListener('hashchange',()=>{const n=location.hash.slice(1);if(order.includes(n))choose(n,{silent:true});});
 const phone=matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<900;
-function flat(why){console.warn('3D unavailable',why);root.classList.add('flat');stage=null;kit=null;$('drive').disabled=true;$('drive').parentElement.hidden=true;$('dust').hidden=$('sound').hidden=true;}
+const low=(()=>{try{return sessionStorage.getItem('rp-low')==='1';}catch{return false;}})();
+/** No 3D here: show a picture of each machine, keep the readable replay, and say what to do about it. */
+function flat(why){
+ console.warn('Robot Playground: 3D unavailable.',why);root.classList.add('flat');stage=null;kit=null;$('drive').parentElement.hidden=true;$('dust').hidden=$('sound').hidden=true;
+ const m=String(why?.message||why),off=/webgl|context/i.test(m);$('no3d').hidden=false;$('no3d-why').textContent=off?'Your browser has 3D graphics turned off, so this is a picture. In Chrome or Edge, open Settings, then System, turn on graphics acceleration and restart the browser.':'The 3D view could not start on this computer, so this is a picture.';$('no3d-code').textContent='Detail: '+m.slice(0,140);still(active);
+}
+function still(n){if(n&&root.classList.contains('flat'))$('poster').style.backgroundImage='url(assets/robot-playground-still-'+n+'.webp)';}
 try{
+ if(params.get('flat')==='1')throw new Error('3D switched off by the address');
  const [{Stage},m]=await Promise.all([import('./robot-playground-stage.mjs'),import('./robot-playground-machines.mjs'),document.fonts?.load('800 40px "Playground Sans"').catch(()=>{})]);
- pal=m.palettes;kits=m.build;stage=new Stage($('stage'),{phone,calm:calm.matches});size();pointers($('stage'));
- $('stage').addEventListener('webglcontextlost',e=>{e.preventDefault();flat('context lost');const a=active;active=null;choose(a);});
+ pal=m.palettes;kits=m.build;stage=new Stage($('stage'),{phone,calm:calm.matches,low});size();pointers($('stage'));
+ stage.r.debug.onShaderError=(gl,program,v,f)=>{const e=(gl.getProgramInfoLog(program)||gl.getShaderInfoLog(f)||gl.getShaderInfoLog(v)||'').trim();console.error(e);setTimeout(()=>{if(stage){flat(new Error('shader: '+e));const a=active;active=null;choose(a);}});};
+ $('stage').addEventListener('webglcontextlost',e=>{e.preventDefault();
+  // the graphics driver gave up: come back once in a lighter mode, then settle for pictures
+  if(!low){try{sessionStorage.setItem('rp-low','1');location.reload();return;}catch{}}
+  flat(new Error('context lost'));const a=active;active=null;choose(a);});
 }catch(e){flat(e);}
 choose(want);addEventListener('resize',size);
+if(stage){await stage.warm().catch(()=>{});ready=true;last=performance.now();dirty=3;if(!calm.matches&&!hands&&!playing&&cursor===0)choose.t=setTimeout(()=>{if(!hands&&!playing&&cursor===0)play(true);},2700);}
 // build the rest while nobody is waiting, so switching is instant
-if(stage){const rest=order.filter(n=>n!==want);const next=()=>{const n=rest.shift();if(!n)return;if(!made[n])try{made[n]=kits[n]();stage?.grains(made[n]);}catch(e){console.error(e);}setTimeout(next,350);};setTimeout(next,3600);}
+if(stage){const rest=order.filter(n=>n!==want);const next=()=>{const n=rest.shift();if(!n)return;if(!made[n])try{made[n]=kits[n]();stage?.grains(made[n]);stage?.warm(made[n]).catch(()=>{});}catch(e){console.error(e);}setTimeout(next,500);};setTimeout(next,3600);}
 requestAnimationFrame(loop);

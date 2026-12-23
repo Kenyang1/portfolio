@@ -21,6 +21,11 @@ svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-l
 #stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px;opacity:0;transition:opacity .9s}
 #stage.on{opacity:1}#stage.grab{cursor:grabbing}#stage.touch{cursor:crosshair}
 .flat #stage{display:none}
+.flat .poster{background-size:cover;background-position:50% 40%}
+#no3d{position:fixed;z-index:2;top:calc(70px + env(safe-area-inset-top,0px));left:24px;max-width:min(380px,calc(100% - 48px));padding:14px 16px;border-radius:14px;background:var(--core);color:#14151b;font-size:14.5px}
+#no3d[hidden]{display:none}#no3d-code{margin-top:6px;font-size:13px;opacity:.7;overflow-wrap:anywhere}
+@media(max-width:899px){#no3d{top:calc(112px + env(safe-area-inset-top,0px));left:16px;max-width:calc(100% - 32px)}}
+[hidden]{display:none!important}
 
 #ui{position:fixed;inset:0;pointer-events:none;display:grid;grid-template:auto 1fr auto/minmax(0,1fr) auto minmax(0,1fr);gap:0 20px;
  padding:calc(16px + env(safe-area-inset-top,0px)) calc(24px + env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) calc(24px + env(safe-area-inset-left,0px))}
