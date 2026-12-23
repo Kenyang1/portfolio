@@ -1,0 +1,18 @@
+/* Comic colors and type only; the reading-room grid and motion are unchanged. */
+@font-face{font-family:HeyComic;src:url('./HeyComic.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+:root:not([data-theme=paper]){--paper:#f4e4d1;--cream:#fffaf4;--ink:#241c2e;--muted:#62536b;--violet:#61439b;--rule:#cfc0d5;--lav:#e8dcf7;--line:2px solid var(--ink)}
+:root:not([data-theme=paper]) body{background:radial-gradient(ellipse at 91% 4%,#dfcdf4c9,transparent 49%),radial-gradient(#785a9024 .65px,transparent .8px) 0 0/12px 12px,var(--paper)}
+:root:not([data-theme=paper]) .brand{font-family:HeyComic,'Comic Sans MS',cursive}
+:root:not([data-theme=paper]) .brand-icon{color:var(--violet)}
+:root:not([data-theme=paper]) .intro h1{font-family:HeyComic,'Comic Sans MS',cursive;font-weight:400;letter-spacing:-.025em}
+:root:not([data-theme=paper]) .intro h1 em{font-style:normal}
+:root:not([data-theme=paper]) .hand{font-family:HeyComic,'Comic Sans MS',cursive;font-style:normal}
+:root:not([data-theme=paper]) .feature{background:linear-gradient(145deg,#fffaf4,#efe4fa);border-color:#cbb9df}
+:root:not([data-theme=paper]) :is(.browse,.back,.filters button){border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:700;text-decoration:none;background:var(--cream);color:var(--ink)}
+:root:not([data-theme=paper]) .back{padding-inline:12px;border-radius:11px}
+:root:not([data-theme=paper]) :is(.browse,.filters button[aria-pressed=true]){background:#674c9f;color:white}
+:root:not([data-theme=paper]) :is(.browse,.back,.filters button):hover{background:#e6d7fa;color:#241c2e}
+:root:not([data-theme=paper]) :is(.browse,.back,.filters button):active{box-shadow:1px 1px 0 var(--ink)}
+:root:not([data-theme=paper]) .search{border-color:#a991c5}
+:root:not([data-theme=paper]) .page-kicker{color:var(--violet)}
+@media(max-width:360px){:root:not([data-theme=paper]) .back{padding-inline:8px}}
