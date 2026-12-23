@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6efe3">
+<meta name="description" content="Kenyang’s personal bookshelf for manga and novels.">
+<title>Kenyang’s Bookshelf</title>
+<link rel="stylesheet" href="/bookshelf/shelf.css?v=two-finished">
+<script>
+const shelfParams = new URLSearchParams(location.search);
+if(shelfParams.get('theme')==='paper') document.documentElement.dataset.theme='paper';
+if(shelfParams.get('view')==='collection'||(!shelfParams.has('view')&&['#library','#current-shelf','#finished-reading'].includes(location.hash))) document.documentElement.dataset.view='collection';
+</script>
+<link rel="stylesheet" href="/bookshelf/comic-theme.css?v=comic-preview">
+<script src="/bookshelf/collection.js?v=wonder" defer></script>
+<link rel="stylesheet" href="/bookshelf/reading-desk.css?v=close-focus">
+<link rel="stylesheet" href="/bookshelf/hero-window.css?v=chibi-frame">
+<script src="/bookshelf/shelf.js?v=two-finished" defer></script>
+<script src="/bookshelf/reading-desk.js?v=close-focus" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap"><a class="brand" href="/bookshelf"><span class="brand-icon" aria-hidden="true">✦</span>Kenyang’s Bookshelf</a><a class="back" href="/">Back to portfolio</a></header>
+<main class="wrap" id="main" tabindex="-1">
+<div class="bookshelf-home">
+<section class="hero" aria-labelledby="title">
+ <div class="intro">
+  <div class="book-window">
+   <div class="window-titlebar"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>kenyanglual · bookshelf</span></div>
+   <div class="window-body">
+   <div class="reader-frame"><img class="reader-chibi" src="/bookshelf/covers/naruto-reader-viz72.webp" width="640" height="640" alt="Chibi Kenyang, sitting cross-legged and reading Naruto Volume 72" fetchpriority="high"></div>
+   <div class="intro-copy">
+   <p class="hand">A little reading room</p>
+   <h1 id="title">Kenyang’s <em>Bookshelf</em></h1>
+   <p class="lede">Manga, novels, comics, and more. Here’s what I’m reading now and what I’ve finished.</p>
+   <dl class="shelf-stats" aria-label="Reading stats"><div><dt>Books finished</dt><dd id="finished-count">0</dd></div><div><dt>Reading now</dt><dd id="reading-count">0</dd></div><div><dt>On the shelf</dt><dd id="total-count">0</dd></div></dl>
+   <div class="reading-actions"><a class="browse" data-collection-link href="?view=collection">Browse the shelf</a><a class="reading-link" href="#finished-preview">See finished books</a></div>
+  </div>
+  </div>
+  </div>
+  <aside class="nightstand" id="reading-now" aria-label="Now reading">
+   <p class="hand">Now reading</p><button id="nightstand-cover" class="desk-cover" type="button" aria-label="View featured book details"></button>
+   <h2 id="nightstand-title"></h2><p id="nightstand-credit"></p>
+  </aside>
+ </div>
+</section>
+<section class="home-finished" id="finished-preview" aria-labelledby="finished-preview-title">
+ <div class="section-head"><div><p class="hand">Off the nightstand</p><h2 id="finished-preview-title">Finished Reading</h2></div>
+ <a class="reading-link" data-collection-link href="?view=collection">All books</a></div>
+ <div id="finished-preview-books" class="books home-row" aria-label="Finished books preview"></div>
+</section>
+<a class="collection-teaser" data-collection-link href="?view=collection">
+ <div><p class="hand">More on the shelf</p><h2>Explore the collection</h2><span>Browse manga, novels, comics, and more</span></div>
+ <div class="teaser-covers" id="teaser-covers" aria-hidden="true"></div>
+</a>
+</div>
+<section id="library" class="library collection-page" aria-labelledby="library-title">
+ <a class="reading-link collection-home-link" data-home-link href="/bookshelf">Bookshelf home</a>
+ <div class="section-head"><div><p class="eyebrow">On my shelf</p><h2 id="library-title">The Collection</h2></div><p id="count" aria-live="polite"></p></div>
+ <p class="shelf-hint">Select a book cover to see its details.</p>
+ <div class="toolbar">
+  <div class="filters" role="group" aria-label="Filter by format"><button type="button" aria-pressed="true" data-kind="All">All</button><button type="button" aria-pressed="false" data-kind="Manga">Manga</button><button type="button" aria-pressed="false" data-kind="Novel">Novels</button><button type="button" aria-pressed="false" data-kind="Nonfiction">Nonfiction</button><button type="button" aria-pressed="false" data-kind="Poetry">Poetry</button><button type="button" aria-pressed="false" data-kind="Comic">Comics</button></div>
+  <label class="search" for="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Search titles or authors"></label>
+ </div>
+ <section id="current-shelf" class="shelf-group" aria-labelledby="current-title">
+  <h3 id="current-title">Currently Reading</h3><div id="books" class="books" aria-label="Currently reading books"></div>
+ </section>
+ <section id="finished-reading" class="shelf-group" aria-labelledby="finished-title">
+  <h3 id="finished-title">Finished Reading</h3><div id="finished-books" class="books" aria-label="Finished books"></div>
+ </section>
+ <p id="empty" class="empty" hidden>No books match that search.</p>
+</section>
+</main>
+<dialog id="book-info" aria-labelledby="info-title">
+ <div class="info-sheet" tabindex="-1" autofocus>
+  <div class="sheet-handle" aria-hidden="true"></div><button id="close-info" type="button" aria-label="Close book information">×</button>
+  <div class="desk-cover" id="info-cover"></div>
+  <p id="info-status" class="eyebrow"></p><h2 id="info-title"></h2><p id="info-credit"></p><p id="info-summary"></p>
+  <dl id="info-meta" class="reading-meta"></dl>
+  <a id="info-source" class="reading-link" hidden target="_blank" rel="noopener noreferrer">Publisher’s edition</a>
+ </div>
+</dialog>
+</body></html>
