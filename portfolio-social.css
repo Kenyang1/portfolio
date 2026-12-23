@@ -28,7 +28,7 @@
 .online-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem);align-items:start}
 .online-column{display:grid;gap:clamp(1.65rem,4vw,2.5rem);min-width:0}
 .social-panel{display:grid;gap:.9rem;min-width:0}
-.connect-section .social-title,.social-box{background:#fffdf9;color:#21182b;border:2px solid #1b1620;border-radius:.85rem;box-shadow:5px 5px 0 #1b1620;min-width:0}
+.connect-section .social-title,.connect-card{background:#fffdf9;color:#21182b;border:2px solid #1b1620;border-radius:.85rem;box-shadow:5px 5px 0 #1b1620;min-width:0}
 .connect-section .social-title{margin:0;font-size:1.3rem;line-height:1.25;text-align:left;font-weight:400}
 .social-title,.social-title a{display:flex;align-items:center;gap:.6rem}
 .social-title:has(a){display:block}
@@ -49,10 +49,12 @@
 }
 @media(prefers-reduced-motion:reduce){.social-title a{transition:none}}
 .social-title a:focus-visible{outline:3px solid #5639aa;outline-offset:5px}
-.social-box{padding:clamp(.6rem,2.15vw,1rem)}
-.social-box iframe{display:block;width:100%;border:0;border-radius:.55rem;background:white}
-.linkedin-box iframe{height:628px}
-.spotify-box iframe{height:352px}
+.connect-card{padding:clamp(.6rem,2.15vw,1rem)}
+.connect-reference{margin:0 0 .65rem;font:normal .875rem/1.4 system-ui,sans-serif;color:#40384a;overflow-wrap:anywhere}
+.connect-reference a{color:#4f397e;text-underline-offset:2px;font-weight:650}
+.connect-card iframe{display:block;width:100%;border:0;border-radius:.55rem;background:white}
+.connect-card--post iframe{height:628px}
+.connect-card--playlist iframe{height:352px}
 .contribution-graph{overflow-x:auto;scrollbar-width:thin;border-radius:.4rem;padding:.15rem}
 .contribution-graph svg{display:block;width:100%;height:auto}
 /* GitHub totals and months align with the existing contribution columns. */
